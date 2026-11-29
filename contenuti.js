@@ -250,6 +250,185 @@ const CONTENUTI = {
   }
 };
 
+
+/* ==========================================================
+   ENGLISH VERSION – testi in inglese
+   Contiene solo i testi: foto, video, coordinate e link vengono presi dalla versione italiana.
+   Le voci sono nello stesso ordine della versione italiana.
+   TRADUZIONE PROVVISORIA: da sostituire con i testi revisionati.
+   ========================================================== */
+const CONTENUTI_EN = {
+  apertura: {
+    titoloItinerario: "Itinerary title",
+    data: "19 December 2026",
+    sottotitolo: "A 7-stop itinerary in the heart of the Peligna Valley",
+    video: { didascalia: "Entering a church in Sulmona, up to the statue of the Madonna" }
+  },
+
+  introduzione:
+    "Sulmona lies in the heart of Abruzzo, in the middle of the Peligna Valley between the Vella stream and the Gizio river, overlooked by the Maiella and Morrone mountains. Famous worldwide as the birthplace of the Latin poet Ovid and for its centuries-old tradition of confetti (sugar-coated almonds), it is also the episcopal see of the Diocese of Sulmona-Valva.",
+
+  percorso: {
+    dati: [
+      { etichetta: "Stops" },
+      { etichetta: "Length", valore: "To be added" },
+      { etichetta: "Duration", valore: "To be added" },
+      { etichetta: "Elevation gain", valore: "To be added" },
+      { etichetta: "Difficulty", valore: "To be added" },
+      { etichetta: "Surface", valore: "To be added" }
+    ],
+    arrivo: { luogo: "Monumental Cemetery" }
+  },
+
+  tappe: [
+    {
+      nome: "Statue of Ovid",
+      tempo: "To be added", distanza: "To be added",
+      testo: "Unveiled in 1925 and designed by the sculptor Ettore Ferrari, this bronze statue portrays the famous Latin poet born in Sulmona, caught in a moment of thoughtful meditation.",
+      media: { didascalia: "The bronze statue of Ovid in Piazza XX Settembre, with a bell tower and a dome in the background" }
+    },
+    {
+      nome: "Cathedral of San Panfilo",
+      luogo: "Episcopal see",
+      tempo: "To be added", distanza: "To be added",
+      testo: "The city's main place of worship and episcopal see of the Diocese of Sulmona-Valva. It houses a precious 18th-century marble baptismal font.",
+      media: { didascalia: "A ray of light inside the Cathedral of San Panfilo" }
+    },
+    {
+      nome: "Santissima Annunziata Complex",
+      luogo: "Civic museums",
+      tempo: "To be added", distanza: "To be added",
+      testo: "Founded in 1320 as a hospital for pilgrims, it combines the Baroque church with the Gothic-Renaissance palace that houses the civic museums, flanked by the tallest bell tower in the city.",
+      media: { didascalia: "The Baroque façade and bell gable of the Santissima Annunziata, backlit" }
+    },
+    {
+      nome: "Piazza Garibaldi",
+      luogo: "Formerly the “Market Square”",
+      tempo: "To be added", distanza: "To be added",
+      testo: "Called the “Market Square” until 1880, it is Sulmona's main square, framed by the medieval aqueduct and home to the city's most important events.",
+      media: { didascalia: "The arches of the medieval aqueduct in Piazza Garibaldi" }
+    },
+    {
+      nome: "Monastery of Santa Chiara",
+      luogo: "Diocesan Museum",
+      tempo: "To be added", distanza: "To be added",
+      testo: "Dating back to 1269 and linked to the cloistered nuns' artistic tradition of confetti, it now houses the Diocesan Museum and the Civic-Diocesan Cultural Centre.",
+      media: { didascalia: "The former Monastery of Santa Chiara seen through an arch" }
+    },
+    {
+      nome: "Antica Confetteria Del Corso",
+      luogo: "Historic shop",
+      tempo: "To be added", distanza: "To be added",
+      testo: "Keeper of a craft tradition handed down for over three hundred years, starting with the confectioner Panfilo La Civita, it offers experiences devoted to the history and making of confetti and their artistic compositions.",
+      media: { didascalia: "Video: «Confetteria del Corso – Spot», Wallace Multimedia (YouTube)" }
+    },
+    {
+      nome: "Monumental Cemetery",
+      luogo: "A place of memory",
+      tempo: "To be added", distanza: "To be added",
+      testo: "A symbolic place of the city's collective memory, gathering funerary monuments and architecture that tell the story of Sulmona's families and community.",
+      media: { didascalia: "A wrought-iron post and the large cross of the Monumental Cemetery" }
+    }
+  ],
+
+  prosegui: {
+    ancheInCitta: ["Church of Santa Maria della Tomba", "Maria Caniglia Municipal Theatre", "The historic confetti shops"],
+    neiDintorni: ["Hermitage of Sant'Onofrio al Morrone", "Badia Morronese (Morrone Abbey)", "Sanctuary of Hercules Curinus"]
+  },
+
+  infoUtili: {
+    accessibilita: {
+      titolo: "Accessible itinerary",
+      testo: "To be added: information on the route, slopes, steps, toilets and accessible rest points."
+    },
+    abbigliamento: { titolo: "Clothing", voci: ["To be added", "To be added", "To be added"] },
+    escursione: { titolo: "Excursion", testo: "To be added: practical information about the excursion." },
+    portare: ["To be added", "To be added", "To be added"],
+    nonPortare: ["To be added", "To be added"]
+  },
+
+  confetto: {
+    paragrafi: [
+      "Sulmona's confetti tradition goes back centuries. It is linked to the Poor Clare nuns, who created refined decorative compositions such as flowers, ears of wheat and bunches of grapes, and to old dynasties of master confectioners: Panfilo La Civita, recorded as early as 1698, and the Pelino family factory, documented since 1783.",
+      "Today Sulmona's confetti are a local craft excellence, to be admired through live demonstrations and tastings. They are the symbol par excellence of life's celebrations: from baptisms to weddings and every great occasion."
+    ],
+    punti: [
+      { testo: "Panfilo La Civita, master confectioner" },
+      { testo: "The Pelino family factory" }
+    ],
+    media: { didascalia: "Red flowers made of confetti, with green paper leaves" }
+  },
+
+  eventi: [
+    { quando: "Holy Week", nome: "La Madonna che scappa", testo: "Easter traditions culminate in the evocative Good Friday Procession and the famous rite of “La Madonna che scappa” (the running Madonna) in the square." },
+    { quando: "Early June", nome: "La Cordesca", testo: "The “Joust” for children, who take centre stage in parades and contests: the future of the city's chivalric tradition." },
+    { quando: "Late July – early August", nome: "Knights' Joust", testo: "Revived in 1995 after its 17th-century suspension, it is a spectacular historical parade followed by an exciting contest between knights." }
+  ],
+
+  faq: [
+    { domanda: "Where is Sulmona and what is its natural setting?", risposta: "Sulmona lies in the heart of Abruzzo, in the middle of the Peligna Valley between the Vella stream and the Gizio river, overlooked by the Maiella and Morrone mountains. It is also the administrative seat of the Maiella National Park, which offers many hiking opportunities." },
+    { domanda: "Why is Sulmona famous worldwide?", risposta: "Above all as the birthplace, in 43 BC, of the Latin poet Publius Ovidius Naso, and for its centuries-old tradition of handmade confetti, linked both to the skill of the Poor Clare nuns and to the historic local confectioners." },
+    { domanda: "What other places are worth a visit?", risposta: "Besides the stops on the itinerary: the Church of Santa Maria della Tomba and the Maria Caniglia Municipal Theatre. In the surroundings: the Badia Morronese, the Hermitage of Sant'Onofrio and the Sanctuary of Hercules Curinus." },
+    { domanda: "What are the main events of the year?", risposta: "The Holy Week celebrations, with the Good Friday Procession and “La Madonna che scappa” in the square. In summer, the Knights' Joust of Sulmona, preceded in June by La Cordesca, the joust for children." },
+    { domanda: "What should I taste besides confetti?", risposta: "Maccheroni alla chitarra with lamb sauce, sagne e fagioli (pasta and beans) and arrosticini (lamb skewers), with Sulmona red garlic and the DOC wines of the Peligna Valley. Among the sweets: torroni, scarponi, ceci ripieni, fiadoni and the cassata sulmonese." },
+    { domanda: "Where can I find opening hours and tickets?", risposta: "In the route section, next to the stops that require them, you will find the link to opening hours and tickets." }
+  ],
+
+  notaProgetto: {
+    testo: "This page is an educational project created for a university exam and is not an official website.",
+    crediti: "Photos and videos: all rights reserved to the author, except the video of stop 06 (Wallace Multimedia), included with the author's permission."
+  }
+};
+
+/* Testi fissi dell'interfaccia (pulsanti, etichette, menu) */
+const UI = {
+  it: {
+    successiva: "Tappa successiva", approfondisci: "Approfondisci", portami: "Portami qui ↗",
+    orari: "Orari e biglietti ↗", orariMancanti: "Orari: link da inserire", partenza: "Partenza", arrivo: "Arrivo",
+    tappa: "Tappa", leggi: "Leggi la tappa ↓", tutto: "Tutto il percorso", centro: "Centro storico",
+    mappaAssente: "La mappa non è disponibile: usa il pulsante qui sotto per aprire il percorso in Google Maps.",
+    mapsMancante: "Link Google Maps da inserire", vaiPercorso: "Vai al percorso", foto: "Foto", video: "Video",
+    segnaposto: "Segnaposto", titoloPagina: "Itinerario",
+    descrizione: "Sulmona, la città di Ovidio e dei confetti: un itinerario in 7 tappe nel cuore della Valle Peligna."
+  },
+  en: {
+    successiva: "Next stop", approfondisci: "Discover more", portami: "Take me there ↗",
+    orari: "Opening hours & tickets ↗", orariMancanti: "Hours: link to be added", partenza: "Start", arrivo: "Finish",
+    tappa: "Stop", leggi: "Read about this stop ↓", tutto: "Whole route", centro: "Old town",
+    mappaAssente: "The map is not available: use the button below to open the route in Google Maps.",
+    mapsMancante: "Google Maps link to be added", vaiPercorso: "Go to the route", foto: "Photo", video: "Video",
+    segnaposto: "Placeholder", titoloPagina: "Itinerary",
+    descrizione: "Sulmona, the city of Ovid and confetti: a 7-stop itinerary in the heart of the Peligna Valley.",
+    // testi fissi della pagina (italiano → inglese)
+    pagina: {
+      "Menu": "Menu", "L'itinerario": "The itinerary", "Scopri": "Discover", "Il percorso in breve": "The route at a glance",
+      "Info utili": "Useful info", "Il confetto": "Confetti", "Eventi": "Events", "Domande frequenti": "FAQ",
+      "Apri in Google Maps": "Open in Google Maps", "Scorri": "Scroll", "Benvenuti": "Welcome", "Il percorso": "The route",
+      "in breve": "at a glance",
+      "Tocca un numero per vedere la tappa. La linea tratteggiata indica l'ordine delle tappe, non il tragitto a piedi.":
+        "Tap a number to see the stop. The dashed line shows the order of the stops, not the walking route.",
+      "Percorso completo in Google Maps": "Full route in Google Maps", "Anche in città": "Also in town",
+      "Nei dintorni": "In the surroundings", "Prima di partire": "Before you go", "Cosa portare": "What to bring",
+      "Cosa non portare": "What not to bring", "Continua a scoprire Sulmona": "Keep discovering Sulmona",
+      "↑ Torna al percorso": "↑ Back to the route", "Le tappe": "The stops", "Il simbolo": "The symbol",
+      "Durante l'anno": "Throughout the year", "Eventi e FAQ": "Events & FAQ", "Scorri per continuare": "Scroll to continue",
+      "Approfondisci": "Discover more", "La città oltre": "The city beyond", "l'itinerario": "the itinerary",
+      "Il simbolo della città": "The symbol of the city", "Pronti a partire?": "Ready to go?",
+      "Segui il percorso a piedi direttamente dal telefono.": "Follow the walking route straight from your phone.",
+      "Apri il percorso in Google Maps": "Open the route in Google Maps", "Rivedi l'itinerario in breve": "Review the route at a glance",
+      "Per visualizzare i contenuti di questa pagina è necessario attivare JavaScript.": "Please enable JavaScript to view this page.",
+      "Inizia l'itinerario": "Start the itinerary", "Mappa delle tappe": "Map of the stops", "Altre sezioni": "Other sections"
+    }
+  }
+};
+
+/* Lingua: ?lang=en nell'indirizzo, oppure l'ultima scelta del visitatore. Predefinita: italiano. */
+const LINGUA = (() => {
+  let l = new URLSearchParams(location.search).get("lang");
+  if (!l) { try { l = localStorage.getItem("lingua"); } catch (e) {} }
+  return l === "en" ? "en" : "it";
+})();
+
 /* ==========================================================
    Costruzione della pagina
    ========================================================== */
@@ -259,7 +438,41 @@ const CONTENUTI = {
   const esc = (s) =>
     String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const pad = (n) => String(n).padStart(2, "0");
-  const C = CONTENUTI;
+  // Unisce i testi inglesi a quelli italiani (foto, video e link restano quelli italiani)
+  const unisci = (base, extra) => {
+    if (extra === undefined) return base;
+    if (Array.isArray(base)) return base.map((v, i) => unisci(v, Array.isArray(extra) ? extra[i] : undefined));
+    if (base && typeof base === "object" && extra && typeof extra === "object") {
+      const out = { ...base };
+      Object.keys(extra).forEach((k) => (out[k] = unisci(base[k], extra[k])));
+      return out;
+    }
+    return extra;
+  };
+  const C = LINGUA === "en" ? unisci(CONTENUTI, CONTENUTI_EN) : CONTENUTI;
+  const T = UI[LINGUA];
+  document.documentElement.lang = LINGUA;
+
+  // Traduce i testi fissi della pagina
+  if (LINGUA === "en") {
+    const dz = UI.en.pagina;
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodi = []; while (w.nextNode()) nodi.push(w.currentNode);
+    nodi.forEach((n) => { const k = n.nodeValue.trim(); if (k && dz[k]) n.nodeValue = n.nodeValue.replace(k, dz[k]); });
+    document.querySelectorAll("[aria-label]").forEach((el) => { const k = el.getAttribute("aria-label"); if (dz[k]) el.setAttribute("aria-label", dz[k]); });
+  }
+  const md = document.querySelector('meta[name="description"]'); if (md) md.content = T.descrizione;
+
+  // Selettore lingua
+  document.querySelectorAll(".lingua a").forEach((a) => {
+    a.classList.toggle("attiva", a.dataset.lang === LINGUA);
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      try { localStorage.setItem("lingua", a.dataset.lang); } catch (err) {}
+      const u = new URL(location.href); u.searchParams.set("lang", a.dataset.lang); u.hash = "";
+      location.href = u.toString();
+    });
+  });
   const ridotto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* Riquadro media: video, foto o segnaposto */
@@ -281,8 +494,8 @@ const CONTENUTI = {
       const pos = m.posizione ? ` style="object-position:${esc(m.posizione)}"` : "";
       return `<figure class="media ${extra}"><img src="${esc(m.file)}" alt="${did}" loading="lazy"${pos}><figcaption>${did}</figcaption></figure>`;
     }
-    const etichetta = m.tipo === "video" ? "Video" : "Foto";
-    return `<figure class="media segnaposto ${m.tipo === "video" ? "is-video" : ""} ${extra}" role="img" aria-label="Segnaposto: ${did}">
+    const etichetta = m.tipo === "video" ? T.video : T.foto;
+    return `<figure class="media segnaposto ${m.tipo === "video" ? "is-video" : ""} ${extra}" role="img" aria-label="${T.segnaposto}: ${did}">
       <div class="segnaposto-area"><span class="segnaposto-icona" aria-hidden="true"></span><span class="segnaposto-etichetta">${etichetta}</span></div>
       <figcaption>${did}</figcaption></figure>`;
   }
@@ -333,7 +546,7 @@ const CONTENUTI = {
   /* ---------- L'itinerario in breve ---------- */
   const P = C.percorso;
   const pieno = (x) => x != null && String(x).trim() !== "";
-  const da = (x) => /^da inserire/i.test(String(x).trim());
+  const da = (x) => /^(da inserire|to be added)/i.test(String(x).trim());
   const val = (x) => `<span class="${da(x) ? "da-inserire" : ""}">${esc(x)}</span>`;
   const tratto = (tempo, dist) => {
     const parti = [tempo, dist].filter(pieno);
@@ -342,25 +555,25 @@ const CONTENUTI = {
   const linkOrari = (o, cls = "") => {
     if (!o) return "";
     return o.url
-      ? `<a class="orari ${cls}" href="${esc(o.url)}" target="_blank" rel="noopener">Orari e biglietti ↗</a>`
-      : `<span class="orari da-inserire ${cls}">Orari: link da inserire</span>`;
+      ? `<a class="orari ${cls}" href="${esc(o.url)}" target="_blank" rel="noopener">${T.orari}</a>`
+      : `<span class="orari da-inserire ${cls}">${T.orariMancanti}</span>`;
   };
   const portami = (t, cls = "") => t.pos
-    ? `<a class="portami ${cls}" href="https://www.google.com/maps/dir/?api=1&destination=${t.pos.join(",")}&travelmode=walking" target="_blank" rel="noopener">Portami qui ↗</a>`
+    ? `<a class="portami ${cls}" href="https://www.google.com/maps/dir/?api=1&destination=${t.pos.join(",")}&travelmode=walking" target="_blank" rel="noopener">${T.portami}</a>`
     : "";
   $("#percorso-dati").innerHTML = P.dati.filter((d) => pieno(d.valore))
     .map((d) => `<div><dt>${esc(d.etichetta)}</dt><dd>${val(d.valore)}</dd></div>`).join("");
   $("#percorso-lista").innerHTML =
-    `<li class="estremo"><span class="etichetta-mini">Partenza</span><span class="luogo-estremo">${val(P.partenza.luogo)}</span>${pieno(P.partenza.nota) ? `<span class="nota">${esc(P.partenza.nota)}</span>` : ""}</li>` +
+    `<li class="estremo"><span class="etichetta-mini">${T.partenza}</span><span class="luogo-estremo">${val(P.partenza.luogo)}</span>${pieno(P.partenza.nota) ? `<span class="nota">${esc(P.partenza.nota)}</span>` : ""}</li>` +
     C.tappe.map((t, i) => tratto(t.tempo, t.distanza) +
-      `<li class="fermata ${i === C.tappe.length - 1 && P.arrivo.luogo === t.nome ? "ultima" : ""}">${i === C.tappe.length - 1 && P.arrivo.luogo === t.nome ? `<span class="etichetta-mini arrivo-mini">Arrivo</span>` : ""}<a href="#tappa-${i + 1}"><span class="n">${pad(i + 1)}</span><span class="t">${esc(t.nome)}</span></a><span class="azioni">${portami(t)}${linkOrari(t.orari)}</span></li>`).join("") +
+      `<li class="fermata ${i === C.tappe.length - 1 && P.arrivo.luogo === t.nome ? "ultima" : ""}">${i === C.tappe.length - 1 && P.arrivo.luogo === t.nome ? `<span class="etichetta-mini arrivo-mini">${T.arrivo}</span>` : ""}<a href="#tappa-${i + 1}"><span class="n">${pad(i + 1)}</span><span class="t">${esc(t.nome)}</span></a><span class="azioni">${portami(t)}${linkOrari(t.orari)}</span></li>`).join("") +
     (P.arrivo.luogo === C.tappe[C.tappe.length - 1].nome
       ? "" // l'arrivo coincide con l'ultima tappa: niente riga doppia
       : tratto(P.arrivo.tempo, P.arrivo.distanza) +
-        `<li class="estremo"><span class="etichetta-mini">Arrivo</span><span class="luogo-estremo">${val(P.arrivo.luogo)}</span>${pieno(P.arrivo.nota) ? `<span class="nota">${esc(P.arrivo.nota)}</span>` : ""}</li>`);
+        `<li class="estremo"><span class="etichetta-mini">${T.arrivo}</span><span class="luogo-estremo">${val(P.arrivo.luogo)}</span>${pieno(P.arrivo.nota) ? `<span class="nota">${esc(P.arrivo.nota)}</span>` : ""}</li>`);
   document.querySelectorAll(".link-maps").forEach((a) => {
     if (P.mapsUrl) { a.href = P.mapsUrl; }
-    else { a.removeAttribute("href"); a.classList.add("disattivo"); a.textContent = "Link Google Maps da inserire"; }
+    else { a.removeAttribute("href"); a.classList.add("disattivo"); a.textContent = T.mapsMancante; }
   });
 
   /* ---------- Tappe ---------- */
@@ -374,7 +587,7 @@ const CONTENUTI = {
           <h3>${esc(t.nome)}</h3>
           <p>${esc(t.testo)}</p>
           <p class="azioni-capitolo">${portami(t)}${linkOrari(t.orari)}</p>
-          ${i < tot - 1 ? `<a class="prossima" href="#tappa-${i + 2}">Tappa successiva <span aria-hidden="true">↓</span></a>` : `<a class="prossima" href="#approfondisci">Approfondisci <span aria-hidden="true">↓</span></a>`}
+          ${i < tot - 1 ? `<a class="prossima" href="#tappa-${i + 2}">${T.successiva} <span aria-hidden="true">↓</span></a>` : `<a class="prossima" href="#approfondisci">${T.approfondisci} <span aria-hidden="true">↓</span></a>`}
         </div>
       </article>`)
     .join("");
@@ -422,7 +635,7 @@ const CONTENUTI = {
 
   $("#faq-elenco").innerHTML = C.faq
     .map((f) => `<details><summary>${esc(f.domanda)}</summary><div class="risposta"><p>${esc(f.risposta)}${
-      f.link ? ` <a href="#percorso">Vai al percorso</a>` : ""}</p></div></details>`).join("");
+      f.link ? ` <a href="#percorso">${T.vaiPercorso}</a>` : ""}</p></div></details>`).join("");
 
   $("#piede-titolo").textContent = `${ap.citta} · ${ap.titoloItinerario}`;
 
@@ -441,14 +654,14 @@ const CONTENUTI = {
     const punti = [];
     if (P.partenza.pos) {
       punti.push(P.partenza.pos);
-      L.marker(P.partenza.pos, { icon: icona("P", "pin-partenza"), title: "Partenza" }).addTo(mappa)
-        .bindPopup(`<p class="pop-et">Partenza</p><p class="pop-t">${esc(P.partenza.luogo)}</p>${portami(P.partenza, "pop-link")}`);
+      L.marker(P.partenza.pos, { icon: icona("P", "pin-partenza"), title: T.partenza }).addTo(mappa)
+        .bindPopup(`<p class="pop-et">${T.partenza}</p><p class="pop-t">${esc(P.partenza.luogo)}</p>${portami(P.partenza, "pop-link")}`);
     }
     C.tappe.forEach((t, i) => {
       if (!t.pos) return;
       punti.push(t.pos);
       L.marker(t.pos, { icon: icona(pad(i + 1), i === C.tappe.length - 1 ? "pin-arrivo" : ""), title: t.nome }).addTo(mappa)
-        .bindPopup(`<p class="pop-et">Tappa ${pad(i + 1)}</p><p class="pop-t">${esc(t.nome)}</p><a class="pop-link" href="#tappa-${i + 1}">Leggi la tappa ↓</a>${portami(t, "pop-link")}`);
+        .bindPopup(`<p class="pop-et">${T.tappa} ${pad(i + 1)}</p><p class="pop-t">${esc(t.nome)}</p><a class="pop-link" href="#tappa-${i + 1}">${T.leggi}</a>${portami(t, "pop-link")}`);
     });
     L.polyline(punti, { color: "#0e0e0e", weight: 1.5, dashArray: "4 6", opacity: .8 }).addTo(mappa);
     // Vista iniziale sul centro storico; un pulsante mostra anche le tappe più lontane
@@ -461,12 +674,12 @@ const CONTENUTI = {
       const Ctrl = L.Control.extend({
         onAdd() {
           const b = L.DomUtil.create("button", "mappa-vista");
-          b.type = "button"; b.textContent = "Tutto il percorso";
+          b.type = "button"; b.textContent = T.tutto;
           let tutto = false;
           L.DomEvent.disableClickPropagation(b);
           b.addEventListener("click", () => {
             tutto = !tutto; tutto ? vistaTutto() : vistaCentro();
-            b.textContent = tutto ? "Centro storico" : "Tutto il percorso";
+            b.textContent = tutto ? T.centro : T.tutto;
           });
           return b;
         }
@@ -475,7 +688,7 @@ const CONTENUTI = {
     }
     box.addEventListener("click", (e) => { if (e.target.matches(".pop-link[href^='#']")) mappa.closePopup(); });
   } else if (box) {
-    box.innerHTML = '<p class="mappa-assente">La mappa non è disponibile: usa il pulsante qui sotto per aprire il percorso in Google Maps.</p>';
+    box.innerHTML = `<p class="mappa-assente">${T.mappaAssente}</p>`;
   }
 
   /* ---------- Menu ---------- */

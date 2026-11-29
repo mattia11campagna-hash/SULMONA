@@ -53,6 +53,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .marchio {
   font-family: var(--serif); font-size: 1.35rem; letter-spacing: .3em; text-transform: uppercase; text-decoration: none;
 }
+.barra-destra { display: flex; align-items: center; gap: 1.5rem; }
+.lingua { display: flex; align-items: center; gap: .45rem; font-size: .7rem; letter-spacing: .18em; font-weight: 500; }
+.lingua span { opacity: .4; }
+.lingua a { text-decoration: none; opacity: .55; padding: .5rem .1rem; transition: opacity .2s; }
+.lingua a:hover, .lingua a.attiva { opacity: 1; }
+.lingua a.attiva { border-bottom: 1px solid currentColor; padding-bottom: .2rem; }
 .menu-btn {
   display: flex; align-items: center; gap: .85rem; background: none; border: 0; color: inherit; cursor: pointer;
   padding: .5rem 0; min-height: 44px;

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="leaflet.css">
-  <link rel="stylesheet" href="style.css?v=30">
+  <link rel="stylesheet" href="style.css?v=32">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -18,10 +18,15 @@
   <!-- Barra superiore -->
   <header id="barra" class="barra">
     <a class="marchio" href="#top">Sulmona</a>
+    <div class="barra-destra">
+      <nav class="lingua" aria-label="Lingua / Language">
+        <a href="?lang=it" data-lang="it" hreflang="it">IT</a><span aria-hidden="true">/</span><a href="?lang=en" data-lang="en" hreflang="en">EN</a>
+      </nav>
     <button id="menu-btn" class="menu-btn" aria-expanded="false" aria-controls="menu">
       <span class="menu-testo">Menu</span>
       <span class="menu-linee" aria-hidden="true"><span></span><span></span></span>
     </button>
+    </div>
   </header>
 
   <!-- Menu a tutto schermo -->
@@ -225,6 +230,6 @@
 
   <noscript><p class="noscript">Per visualizzare i contenuti di questa pagina è necessario attivare JavaScript.</p></noscript>
   <script src="leaflet.js"></script>
-  <script src="contenuti.js?v=31"></script>
+  <script src="contenuti.js?v=33"></script>
 </body>
 </html>
