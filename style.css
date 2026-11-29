@@ -143,6 +143,12 @@ body.bloccato .barra { background: var(--bianco); color: var(--nero); border-col
   display: block; font-style: italic; font-size: clamp(1.6rem, 4.6vw, 3rem); line-height: 1.15; max-width: 22ch;
   opacity: 0; transform: translateY(14px); animation: sali 1.2s var(--curva) 1.9s forwards;
 }
+.ap-data {
+  display: inline-block; margin: 1.6rem auto 0; padding: .55rem 1.1rem; border: 1px solid rgba(255,255,255,.7);
+  font-size: .82rem; letter-spacing: .24em; text-transform: uppercase; font-weight: 500; color: var(--bianco);
+  opacity: 0; animation: sali 1.2s var(--curva) 2.2s forwards;
+}
+.ap-data:empty { display: none; }
 .ap-sottotitolo {
   margin: 1.4rem auto 0; max-width: 40ch; font-size: .78rem; letter-spacing: .22em; text-transform: uppercase;
   color: rgba(255,255,255,.85); opacity: 0; animation: sali 1.2s var(--curva) 2.4s forwards;

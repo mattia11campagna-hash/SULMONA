@@ -12,15 +12,17 @@ const CONTENUTI = {
   apertura: {
     citta: "Sulmona",
     titoloItinerario: "Titolo dell'itinerario",           // ← da sostituire con il titolo della locandina
+    data: "19 dicembre 2026",
     sottotitolo: "Un itinerario in 7 tappe nel cuore della Valle Peligna",
     // Collage di foto in apertura (se presente, sostituisce il video).
     // Computer: 3 colonne che cambiano foto a turno. Telefono: una foto alla volta.
     collage: [
-      { file: "apertura-1-panorama.jpg", posizione: "40% 45%" },
       { file: "apertura-3-fontana.jpg", posizione: "50% 45%" },
-      { file: "apertura-2-piazza.jpg", posizione: "65% 60%" },
       { file: "apertura-4-ave-maria.jpg", posizione: "50% 35%" },
+      { file: "apertura-2-piazza.jpg", posizione: "65% 60%" },
+      { file: "apertura-1-panorama.jpg", posizione: "40% 45%" },
       { file: "apertura-5-croce.jpg", posizione: "25% 55%" },
+      { file: "apertura-7-montagna.jpg", posizione: "12% 50%" },
       { file: "apertura-6-pax.jpg", posizione: "55% 65%" }
     ],
     video: {
@@ -290,6 +292,7 @@ const CONTENUTI = {
   $("#ap-citta").innerHTML = [...ap.citta].map((l, i) => `<span style="--i:${i}">${esc(l)}</span>`).join("");
   $("#ap-titolo").textContent = ap.titoloItinerario;
   $("#ap-sottotitolo").textContent = ap.sottotitolo;
+  $("#ap-data").textContent = ap.data || "";
   document.title = `${ap.citta} – ${ap.titoloItinerario}`;
   const fondo = $("#ap-fondo");
   if (ap.collage && ap.collage.length) {
