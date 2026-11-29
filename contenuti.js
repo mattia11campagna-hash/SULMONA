@@ -13,6 +13,16 @@ const CONTENUTI = {
     citta: "Sulmona",
     titoloItinerario: "Titolo dell'itinerario",           // ← da sostituire con il titolo della locandina
     sottotitolo: "Un itinerario in 7 tappe nel cuore della Valle Peligna",
+    // Collage di foto in apertura (se presente, sostituisce il video).
+    // Computer: 3 colonne che cambiano foto a turno. Telefono: una foto alla volta.
+    collage: [
+      { file: "apertura-1-panorama.jpg", posizione: "40% 45%" },
+      { file: "apertura-3-fontana.jpg", posizione: "50% 45%" },
+      { file: "apertura-2-piazza.jpg", posizione: "65% 60%" },
+      { file: "apertura-4-ave-maria.jpg", posizione: "50% 35%" },
+      { file: "apertura-5-croce.jpg", posizione: "25% 55%" },
+      { file: "apertura-6-pax.jpg", posizione: "55% 65%" }
+    ],
     video: {
       tipo: "video",
       file: "apertura-madonna.mp4?v=2",
@@ -132,9 +142,9 @@ const CONTENUTI = {
       testo:
         "Custode di una storia artigianale tramandata da oltre trecento anni a partire dal confettaro Panfilo La Civita, offre esperienze dedicate alla storia e alla lavorazione dei confetti e delle composizioni artistiche.",
       media: {
-        tipo: "foto",
-        file: "confetti-lavorazione.jpg",
-        didascalia: "La lavorazione a mano di un fiore di confetti"
+        tipo: "youtube",
+        id: "l3Qs2N--vy8",          // video YouTube "CONFETTERIA DEL CORSO Spot"
+        didascalia: "Video: «Confetteria del Corso – Spot», Wallace Multimedia (YouTube)"
       }
     },
     {
@@ -234,7 +244,7 @@ const CONTENUTI = {
   notaProgetto: {
     testo: "Questa pagina è un progetto didattico realizzato per un esame universitario e non è un sito ufficiale.",
     dettaglio: "",          // es. "Corso di … – Università di …" (facoltativo)
-    crediti: "Foto e video: tutti i diritti riservati all'autore."
+    crediti: "Foto e video: tutti i diritti riservati all'autore, salvo il video della tappa 06 (Wallace Multimedia), inserito con il permesso dell'autore."
   }
 };
 
@@ -253,6 +263,12 @@ const CONTENUTI = {
   /* Riquadro media: video, foto o segnaposto */
   function media(m, extra = "") {
     const did = esc(m.didascalia || "");
+    if (m.tipo === "youtube" && m.id) {
+      return `<figure class="media media-youtube ${extra}">
+        <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${esc(m.id)}?rel=0&modestbranding=1&playsinline=1"
+          title="${did}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+        <figcaption>${did}</figcaption></figure>`;
+    }
     if (m.tipo === "video" && m.file) {
       return `<figure class="media ${extra}">
         <video class="auto" muted loop playsinline preload="metadata" ${m.poster ? `poster="${esc(m.poster)}"` : ""} aria-label="${did}"${m.posizione ? ` style="object-position:${esc(m.posizione)}"` : ""}>
@@ -276,7 +292,33 @@ const CONTENUTI = {
   $("#ap-sottotitolo").textContent = ap.sottotitolo;
   document.title = `${ap.citta} – ${ap.titoloItinerario}`;
   const fondo = $("#ap-fondo");
-  if (ap.video.file) {
+  if (ap.collage && ap.collage.length) {
+    const img = (c) => `<img src="${esc(c.file)}" alt="" style="object-position:${esc(c.posizione || "50% 50%")}">`;
+    const costruisci = () => {
+      const mobile = window.matchMedia("(max-width: 820px)").matches;
+      const colonne = mobile ? [ap.collage] : [0, 1, 2].map((k) => ap.collage.filter((_, i) => i % 3 === k));
+      fondo.className = "apertura-fondo collage" + (mobile ? " singola" : "");
+      fondo.parentElement.classList.add("con-collage");
+      fondo.innerHTML = colonne.map((col) => `<div class="collage-col">${col.map(img).join("")}</div>`).join("");
+      fondo.querySelectorAll(".collage-col").forEach((col) => col.firstElementChild && col.firstElementChild.classList.add("attiva"));
+    };
+    costruisci();
+    let ultimaLarghezza = window.innerWidth;
+    window.addEventListener("resize", () => {
+      if ((ultimaLarghezza > 820) !== (window.innerWidth > 820)) costruisci();
+      ultimaLarghezza = window.innerWidth;
+    });
+    if (!ridotto) {
+      let giro = 0;
+      setInterval(() => {
+        const cols = fondo.querySelectorAll(".collage-col");
+        const col = cols[giro % cols.length]; giro++;   // una colonna alla volta, a turno
+        const imgs = col.querySelectorAll("img"); if (imgs.length < 2) return;
+        const i = [...imgs].findIndex((x) => x.classList.contains("attiva"));
+        imgs[i].classList.remove("attiva"); imgs[(i + 1) % imgs.length].classList.add("attiva");
+      }, window.matchMedia("(max-width: 820px)").matches ? 4500 : 2600);
+    }
+  } else if (ap.video.file) {
     fondo.innerHTML = `<video autoplay muted loop playsinline ${ap.video.poster ? `poster="${esc(ap.video.poster)}"` : ""} aria-label="${esc(ap.video.didascalia)}"><source src="${esc(ap.video.file)}" type="video/mp4"></video>`;
   } else if (ap.video.poster) {
     fondo.innerHTML = `<img class="kenburns" src="${esc(ap.video.poster)}" alt="${esc(ap.video.didascalia)}">`;
