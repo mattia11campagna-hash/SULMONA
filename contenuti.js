@@ -112,10 +112,9 @@ const CONTENUTI = {
       testo:
         "Chiamata “piazza del Mercato” fino al 1880, è la piazza principale di Sulmona, incorniciata dall'acquedotto medievale e teatro delle più importanti manifestazioni cittadine.",
       media: {
-        tipo: "video",
-        file: "piazza-garibaldi.mp4",
-        poster: "piazza-garibaldi.jpg",
-        posizione: "25% 50%",      // inquadratura spostata a sinistra per includere il campanile
+        tipo: "foto",
+        file: "piazza-garibaldi-foto.jpg?v=2",
+        posizione: "0% 50%",       // campanile a filo del margine sinistro
         didascalia: "Gli archi dell'acquedotto medievale in Piazza Garibaldi"
       }
     },
