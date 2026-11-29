@@ -100,8 +100,10 @@ const CONTENUTI = {
       testo:
         "Chiamata “piazza del Mercato” fino al 1880, è la piazza principale di Sulmona, incorniciata dall'acquedotto medievale e teatro delle più importanti manifestazioni cittadine.",
       media: {
-        tipo: "foto",
-        file: "acquedotto-piazza-garibaldi.jpg",
+        tipo: "video",
+        file: "piazza-garibaldi.mp4",
+        poster: "piazza-garibaldi.jpg",
+        posizione: "25% 50%",      // inquadratura spostata a sinistra per includere il campanile
         didascalia: "Gli archi dell'acquedotto medievale in Piazza Garibaldi"
       }
     },
@@ -208,8 +210,8 @@ const CONTENUTI = {
     ],
     media: {
       tipo: "foto",
-      file: "confetti-fiori.jpg",
-      didascalia: "Composizioni artistiche di confetti a forma di fiori"
+      file: "confetto-stelle.jpg",
+      didascalia: "Fiori rossi composti con i confetti, con foglie di carta verde"
     }
   },
 
@@ -253,7 +255,7 @@ const CONTENUTI = {
     const did = esc(m.didascalia || "");
     if (m.tipo === "video" && m.file) {
       return `<figure class="media ${extra}">
-        <video class="auto" muted loop playsinline preload="metadata" ${m.poster ? `poster="${esc(m.poster)}"` : ""} aria-label="${did}">
+        <video class="auto" muted loop playsinline preload="metadata" ${m.poster ? `poster="${esc(m.poster)}"` : ""} aria-label="${did}"${m.posizione ? ` style="object-position:${esc(m.posizione)}"` : ""}>
           <source src="${esc(m.file)}" type="video/mp4">
         </video><figcaption>${did}</figcaption></figure>`;
     }
