@@ -13,7 +13,7 @@ const CONTENUTI = {
     citta: "Sulmona",
     titoloItinerario: "Titolo dell'itinerario",           // ← da sostituire con il titolo della locandina
     data: "19 dicembre 2026",
-    sottotitolo: "Un itinerario in 7 tappe nel cuore della Valle Peligna",
+    sottotitolo: "Un itinerario in 8 tappe nel cuore della Valle Peligna",
     // Collage di foto in apertura (se presente, sostituisce il video).
     // Computer: 3 colonne che cambiano foto a turno. Telefono: una foto alla volta.
     collage: [
@@ -34,24 +34,24 @@ const CONTENUTI = {
   },
 
   /* ---------- Introduzione all'itinerario ---------- */
-  introduzione:
-    "Sulmona sorge nel cuore dell'Abruzzo, al centro della Valle Peligna tra il torrente Vella e il fiume Gizio, sovrastata dalle montagne della Maiella e del Morrone. Celebre nel mondo per aver dato i natali al poeta latino Ovidio e per la sua secolare tradizione nella produzione dei confetti, è anche sede vescovile della diocesi di Sulmona-Valva.",
+  // Testo di benvenuto: da inserire quando sarà approvato (finché inizia con "Da inserire" compare in grigio)
+  introduzione: "Da inserire: testo di benvenuto.",
 
   /* ---------- L'itinerario in breve (da completare) ----------
      Scrivi i dati al posto di "Da inserire". */
   percorso: {
     dati: [
-      { etichetta: "Tappe", valore: "7" },
-      { etichetta: "Lunghezza", valore: "Da inserire" },
+      { etichetta: "Tappe", valore: "8" },
+      { etichetta: "Lunghezza", valore: "2,7 km a piedi" },
       { etichetta: "Durata", valore: "Da inserire" },
       { etichetta: "Dislivello", valore: "Da inserire" },
       { etichetta: "Difficoltà", valore: "Da inserire" },
       { etichetta: "Fondo", valore: "Da inserire" }
     ],
-    partenza: { luogo: "Viale Roosevelt, 3", nota: "", pos: [42.05086, 13.9220628] },
+    partenza: { luogo: "Villa Comunale – Viale Roosevelt, 17", nota: "Qui ci lascia il pullman: è il punto di inizio del percorso per tutti, sia per chi parte da Teramo sia per chi parte da Pescara.", pos: [42.0529098, 13.9210634] },
     arrivo: { luogo: "Cimitero Monumentale", nota: "", tempo: "", distanza: "" }, // l'arrivo coincide con l'ultima tappa
     // percorso completo (sul telefono Google apre solo alcune tappe intermedie)
-    mapsUrl: "https://www.google.com/maps/dir/Viale+Roosevelt,+3,+67039+Sulmona+AQ/Statua+di+Ovidio,+Piazza+20+Settembre,+67039+Sulmona+AQ/Cattedrale+di+San+Panfilo,+Viale+Giacomo+Matteotti,+67039+Sulmona+AQ/Complesso+della+Santissima+Annunziata,+Corso+Ovidio,+231,+67039+Sulmona+AQ/Piazza+Garibaldi,+67039+Sulmona+AQ/Uscita+Pedonale+Parcheggio+Coperto+%22Santa+Chiara%22,+Piazza+Giuseppe+Garibaldi,+54,+67039+Sulmona+AQ/Corso+Ovidio,+183,+67039+Sulmona+AQ/Cimitero,+SR487,+1,+67039+Sulmona+AQ/@42.0442478,13.9273916,14.54z/data=!4m52!4m51!1m5!1m1!1s0x1330407d9662c013:0xca50ff0332d1d1f3!2m2!1d13.9220628!2d42.05086!1m5!1m1!1s0x1330407ce600cf33:0xeff0533ba4649be4!2m2!1d13.92421!2d42.0486735!1m5!1m1!1s0x1330408732fe3e7f:0x9e8afeacabeee3af!2m2!1d13.9205357!2d42.0537816!1m5!1m1!1s0x1330407cdb09997f:0x70dc9b48714c9a28!2m2!1d13.9234808!2d42.049282!1m5!1m1!1s0x1330406334e777e7:0x66b0b7778e4832f3!2m2!1d13.9260939!2d42.0479678!1m5!1m1!1s0x13304100695212ef:0xf119497e88f70a77!2m2!1d13.926524!2d42.0477082!1m5!1m1!1s0x1330407cc6fffa3f:0x64213d84da32b34e!2m2!1d13.9249979!2d42.0481114!1m5!1m1!1s0x133041abef70a13f:0x3e2297018dffcd06!2m2!1d13.9434707!2d42.0355781!2m1!10b1!3e2",
+    mapsUrl: "https://www.google.com/maps/dir/Villa+Comunale,+Viale+Roosevelt,+17,+67039+Sulmona+AQ/Statua+di+Ovidio,+Piazza+20+Settembre,+67039+Sulmona+AQ/Cattedrale+di+San+Panfilo,+Viale+Giacomo+Matteotti,+67039+Sulmona+AQ/Complesso+della+Santissima+Annunziata,+Corso+Ovidio,+231,+67039+Sulmona+AQ/Piazza+Garibaldi,+67039+Sulmona+AQ/Uscita+Pedonale+Parcheggio+Coperto+%22Santa+Chiara%22,+Piazza+Giuseppe+Garibaldi,+54,+67039+Sulmona+AQ/Corso+Ovidio,+183,+67039+Sulmona+AQ/Italian+Bar,+Piazza+Santissima+Annunziata,+2,+67039+Sulmona+AQ/Cimitero,+SR487,+1,+67039+Sulmona+AQ/@42.0446953,13.9216606,15z/data=!3m1!4b1!4m58!4m57!1m5!1m1!1s0x133040874fa3826b:0x33f455697cf61564!2m2!1d13.9210634!2d42.0529098!1m5!1m1!1s0x1330407ce600cf33:0xeff0533ba4649be4!2m2!1d13.92421!2d42.0486735!1m5!1m1!1s0x1330408732fe3e7f:0x9e8afeacabeee3af!2m2!1d13.9205357!2d42.0537816!1m5!1m1!1s0x1330407cdb09997f:0x70dc9b48714c9a28!2m2!1d13.9234808!2d42.049282!1m5!1m1!1s0x1330406334e777e7:0x66b0b7778e4832f3!2m2!1d13.9260939!2d42.0479678!1m5!1m1!1s0x13304100695212ef:0xf119497e88f70a77!2m2!1d13.926524!2d42.0477082!1m5!1m1!1s0x1330407cc6fffa3f:0x64213d84da32b34e!2m2!1d13.9249979!2d42.0481114!1m5!1m1!1s0x1330411db1a4fced:0xc30010f332d5ddb4!2m2!1d13.9235152!2d42.049644!1m5!1m1!1s0x133041abef70a13f:0x3e2297018dffcd06!2m2!1d13.9434707!2d42.0355781!2m1!10b1!3e2",
   },
 
   /* ---------- Le tappe dell'itinerario ---------- */
@@ -60,9 +60,9 @@ const CONTENUTI = {
       nome: "Statua di Ovidio",
       pos: [42.0486735, 13.92421],            // coordinate sulla mappa
       luogo: "Piazza XX Settembre",
-      tempo: "Da inserire",        // a piedi dal punto precedente
-      distanza: "Da inserire",
-      orari: null,                  // link a orari e biglietti (null se non servono)
+      tempo: "9 min",        // dal punto precedente
+      distanza: "550 m",
+      orari: null,
       testo:
         "Inaugurata nel 1925 su progetto dello scultore Ettore Ferrari, raffigura in bronzo il celebre poeta latino nato a Sulmona, nell'atto pensoso di meditare.",
       media: {
@@ -75,9 +75,9 @@ const CONTENUTI = {
       nome: "Cattedrale di San Panfilo",
       pos: [42.0537816, 13.9205357],            // coordinate sulla mappa
       luogo: "Sede vescovile",
-      tempo: "Da inserire",        // a piedi dal punto precedente
-      distanza: "Da inserire",
-      orari: null,                  // link a orari e biglietti (null se non servono)
+      tempo: "12 min",        // dal punto precedente
+      distanza: "700 m",
+      orari: null,
       testo:
         "È il principale luogo di culto della città e sede vescovile della diocesi di Sulmona-Valva. Custodisce un prezioso fonte battesimale marmoreo del XVIII secolo.",
       media: {
@@ -90,9 +90,9 @@ const CONTENUTI = {
       nome: "Complesso della Santissima Annunziata",
       pos: [42.049282, 13.9234808],            // coordinate sulla mappa
       luogo: "Musei civici",
-      tempo: "Da inserire",        // a piedi dal punto precedente
-      distanza: "Da inserire",
-      orari: { url: "" },                  // link a orari e biglietti (null se non servono)
+      tempo: "10 min",        // dal punto precedente
+      distanza: "550 m",
+      orari: null,
       testo:
         "Fondato nel 1320 come ospedale per pellegrini, unisce la chiesa barocca al palazzo gotico-rinascimentale, sede dei musei civici, affiancato dal campanile più alto della città.",
       media: {
@@ -106,9 +106,9 @@ const CONTENUTI = {
       nome: "Piazza Garibaldi",
       pos: [42.0479678, 13.9260939],            // coordinate sulla mappa
       luogo: "Già “piazza del Mercato”",
-      tempo: "Da inserire",        // a piedi dal punto precedente
-      distanza: "Da inserire",
-      orari: null,                  // link a orari e biglietti (null se non servono)
+      tempo: "7 min",        // dal punto precedente
+      distanza: "350 m",
+      orari: null,
       testo:
         "Chiamata “piazza del Mercato” fino al 1880, è la piazza principale di Sulmona, incorniciata dall'acquedotto medievale e teatro delle più importanti manifestazioni cittadine.",
       media: {
@@ -123,9 +123,9 @@ const CONTENUTI = {
       nome: "Monastero di Santa Chiara",
       pos: [42.0477082, 13.926524],            // coordinate sulla mappa
       luogo: "Museo Diocesano",
-      tempo: "Da inserire",        // a piedi dal punto precedente
-      distanza: "Da inserire",
-      orari: { url: "" },                  // link a orari e biglietti (null se non servono)
+      tempo: "2 min",        // dal punto precedente
+      distanza: "160 m",
+      orari: null,
       testo:
         "Risalente al 1269 e legato alla tradizione artistica dei confetti delle monache di clausura, ospita oggi il Museo Diocesano e il Polo Culturale Civico Diocesano.",
       media: {
@@ -138,9 +138,9 @@ const CONTENUTI = {
       nome: "Antica Confetteria Del Corso",
       pos: [42.0481114, 13.9249979],            // coordinate sulla mappa
       luogo: "Bottega storica",
-      tempo: "Da inserire",        // a piedi dal punto precedente
-      distanza: "Da inserire",
-      orari: { url: "" },                  // link a orari e biglietti (null se non servono)
+      tempo: "3 min",        // dal punto precedente
+      distanza: "170 m",
+      orari: null,
       testo:
         "Custode di una storia artigianale tramandata da oltre trecento anni a partire dal confettaro Panfilo La Civita, offre esperienze dedicate alla storia e alla lavorazione dei confetti e delle composizioni artistiche.",
       media: {
@@ -150,12 +150,27 @@ const CONTENUTI = {
       }
     },
     {
+      nome: "Aperitivo",
+      pos: [42.049644, 13.9235152],            // Italian Bar, Piazza Santissima Annunziata 2
+      luogo: "Italian Bar – di fronte alla Santissima Annunziata",
+      tempo: "3 min",        // dal punto precedente
+      distanza: "210 m",
+      orari: null,
+      testo: "Da inserire: descrizione della tappa dell'aperitivo.",
+      media: {
+        tipo: "foto",
+        file: "",
+        didascalia: "Foto dell'aperitivo (da inserire)"
+      }
+    },
+    {
       nome: "Cimitero Monumentale",
       pos: [42.0355781, 13.9434707],            // coordinate sulla mappa
       luogo: "Luogo della memoria",
-      tempo: "Da inserire",        // a piedi dal punto precedente
-      distanza: "Da inserire",
-      orari: null,                  // link a orari e biglietti (null se non servono)
+      tempo: "15–20 min in pullman o in auto",        // dal punto precedente
+      distanza: "2,5 km",
+      mezzo: "auto",               // ultimo tratto in pullman/auto: "Portami qui" apre il percorso in auto
+      orari: null,
       testo:
         "Luogo simbolico della memoria collettiva cittadina, raccoglie monumenti funerari e architetture che raccontano la storia delle famiglie e della comunità sulmonese.",
       media: {
@@ -212,14 +227,9 @@ const CONTENUTI = {
 
   /* ---------- Approfondimenti ---------- */
   confetto: {
-    paragrafi: [
-      "La tradizione confettiera di Sulmona ha origini secolari. È legata alle monache clarisse, alle quali si devono raffinate composizioni decorative come fiori, spighe e grappoli, e ad antiche dinastie di maestri confettieri: Panfilo La Civita, attestato già nel 1698, e lo stabilimento della famiglia Pelino, documentato dal 1783.",
-      "Oggi il confetto sulmonese è un'eccellenza dell'artigianato locale, da ammirare attraverso dimostrazioni pratiche e degustazioni. È il simbolo per eccellenza delle celebrazioni della vita: dai battesimi ai matrimoni, fino a ogni grande ricorrenza."
-    ],
-    punti: [
-      { numero: "1698", testo: "Panfilo La Civita, maestro confettiere" },
-      { numero: "1783", testo: "Lo stabilimento della famiglia Pelino" }
-    ],
+    // Testo da scrivere: finché inizia con "Da inserire" compare in grigio
+    paragrafi: ["Da inserire: testo sul confetto."],
+    punti: [],
     media: {
       tipo: "foto",
       file: "confetto-stelle.jpg",
@@ -237,9 +247,7 @@ const CONTENUTI = {
     { domanda: "Dove si trova Sulmona e qual è il suo contesto naturale?", risposta: "Sulmona sorge nel cuore dell'Abruzzo, al centro della Valle Peligna tra il torrente Vella e il fiume Gizio, ed è sovrastata dalle montagne della Maiella e del Morrone. È inoltre sede amministrativa del Parco Nazionale della Maiella, che offre numerose opportunità per l'escursionismo." },
     { domanda: "Perché Sulmona è così famosa nel mondo?", risposta: "Soprattutto per aver dato i natali, nel 43 a.C., al poeta latino Publio Ovidio Nasone e per la sua secolare tradizione nella produzione artigianale dei confetti, legata sia al sapere delle monache clarisse sia alle storiche confetterie locali." },
     { domanda: "Quali altri luoghi meritano una visita?", risposta: "Oltre alle tappe dell'itinerario: la Chiesa di Santa Maria della Tomba e il Teatro Comunale Maria Caniglia. Nei dintorni: la Badia Morronese, l'Eremo di Sant'Onofrio e il Santuario di Ercole Curino." },
-    { domanda: "Quali sono gli eventi più importanti dell'anno?", risposta: "Le celebrazioni della Settimana Santa, con la Processione del Venerdì Santo e La Madonna che scappa in piazza. In estate la Giostra Cavalleresca di Sulmona, preceduta a giugno da La Cordesca dedicata ai bambini." },
-    { domanda: "Cosa assaggiare oltre ai confetti?", risposta: "Maccheroni alla chitarra con sugo d'agnello, sagne e fagioli e arrosticini, con l'aglio rosso di Sulmona e i vini DOC della Valle Peligna. Tra i dolci: torroni, scarponi, ceci ripieni, fiadoni e la cassata sulmonese." },
-    { domanda: "Dove trovo orari e biglietti?", risposta: "Nel percorso, accanto alle tappe che li prevedono, trovi il link a orari e biglietti.", link: true }
+    { domanda: "Quali sono gli eventi più importanti dell'anno?", risposta: "Le celebrazioni della Settimana Santa, con la Processione del Venerdì Santo e La Madonna che scappa in piazza. In estate la Giostra Cavalleresca di Sulmona, preceduta a giugno da La Cordesca dedicata ai bambini." }
   ],
 
   /* ---------- Nota sul progetto ---------- */
@@ -261,71 +269,71 @@ const CONTENUTI_EN = {
   apertura: {
     titoloItinerario: "Itinerary title",
     data: "19 December 2026",
-    sottotitolo: "A 7-stop itinerary in the heart of the Peligna Valley",
+    sottotitolo: "An 8-stop itinerary in the heart of the Peligna Valley",
     video: { didascalia: "Entering a church in Sulmona, up to the statue of the Madonna" }
   },
 
-  introduzione:
-    "Sulmona lies in the heart of Abruzzo, in the middle of the Peligna Valley between the Vella stream and the Gizio river, overlooked by the Maiella and Morrone mountains. Famous worldwide as the birthplace of the Latin poet Ovid and for its centuries-old tradition of confetti (sugar-coated almonds), it is also the episcopal see of the Diocese of Sulmona-Valva.",
+  introduzione: "To be added: welcome text.",
 
   percorso: {
     dati: [
       { etichetta: "Stops" },
-      { etichetta: "Length", valore: "To be added" },
+      { etichetta: "Length", valore: "2.7 km on foot" },
       { etichetta: "Duration", valore: "To be added" },
       { etichetta: "Elevation gain", valore: "To be added" },
       { etichetta: "Difficulty", valore: "To be added" },
       { etichetta: "Surface", valore: "To be added" }
     ],
+    partenza: { nota: "This is where the coach drops us off: the starting point of the route for everyone, whether departing from Teramo or from Pescara." },
     arrivo: { luogo: "Monumental Cemetery" }
   },
 
   tappe: [
     {
       nome: "Statue of Ovid",
-      tempo: "To be added", distanza: "To be added",
       testo: "Unveiled in 1925 and designed by the sculptor Ettore Ferrari, this bronze statue portrays the famous Latin poet born in Sulmona, caught in a moment of thoughtful meditation.",
       media: { didascalia: "The bronze statue of Ovid in Piazza XX Settembre, with a bell tower and a dome in the background" }
     },
     {
       nome: "Cathedral of San Panfilo",
       luogo: "Episcopal see",
-      tempo: "To be added", distanza: "To be added",
       testo: "The city's main place of worship and episcopal see of the Diocese of Sulmona-Valva. It houses a precious 18th-century marble baptismal font.",
       media: { didascalia: "A ray of light inside the Cathedral of San Panfilo" }
     },
     {
       nome: "Santissima Annunziata Complex",
       luogo: "Civic museums",
-      tempo: "To be added", distanza: "To be added",
       testo: "Founded in 1320 as a hospital for pilgrims, it combines the Baroque church with the Gothic-Renaissance palace that houses the civic museums, flanked by the tallest bell tower in the city.",
       media: { didascalia: "The Baroque façade and bell gable of the Santissima Annunziata, backlit" }
     },
     {
       nome: "Piazza Garibaldi",
       luogo: "Formerly the “Market Square”",
-      tempo: "To be added", distanza: "To be added",
       testo: "Called the “Market Square” until 1880, it is Sulmona's main square, framed by the medieval aqueduct and home to the city's most important events.",
       media: { didascalia: "The arches of the medieval aqueduct in Piazza Garibaldi" }
     },
     {
       nome: "Monastery of Santa Chiara",
       luogo: "Diocesan Museum",
-      tempo: "To be added", distanza: "To be added",
       testo: "Dating back to 1269 and linked to the cloistered nuns' artistic tradition of confetti, it now houses the Diocesan Museum and the Civic-Diocesan Cultural Centre.",
       media: { didascalia: "The former Monastery of Santa Chiara seen through an arch" }
     },
     {
       nome: "Antica Confetteria Del Corso",
       luogo: "Historic shop",
-      tempo: "To be added", distanza: "To be added",
       testo: "Keeper of a craft tradition handed down for over three hundred years, starting with the confectioner Panfilo La Civita, it offers experiences devoted to the history and making of confetti and their artistic compositions.",
       media: { didascalia: "Video: «Confetteria del Corso – Spot», Wallace Multimedia (YouTube)" }
     },
     {
+      nome: "Aperitif",
+      luogo: "Italian Bar – opposite the Santissima Annunziata",
+      testo: "To be added: description of the aperitif stop.",
+      media: { didascalia: "Photo of the aperitif (to be added)" }
+    },
+    {
       nome: "Monumental Cemetery",
+      tempo: "15–20 min by coach or car", distanza: "2.5 km",
       luogo: "A place of memory",
-      tempo: "To be added", distanza: "To be added",
       testo: "A symbolic place of the city's collective memory, gathering funerary monuments and architecture that tell the story of Sulmona's families and community.",
       media: { didascalia: "A wrought-iron post and the large cross of the Monumental Cemetery" }
     }
@@ -348,14 +356,8 @@ const CONTENUTI_EN = {
   },
 
   confetto: {
-    paragrafi: [
-      "Sulmona's confetti tradition goes back centuries. It is linked to the Poor Clare nuns, who created refined decorative compositions such as flowers, ears of wheat and bunches of grapes, and to old dynasties of master confectioners: Panfilo La Civita, recorded as early as 1698, and the Pelino family factory, documented since 1783.",
-      "Today Sulmona's confetti are a local craft excellence, to be admired through live demonstrations and tastings. They are the symbol par excellence of life's celebrations: from baptisms to weddings and every great occasion."
-    ],
-    punti: [
-      { testo: "Panfilo La Civita, master confectioner" },
-      { testo: "The Pelino family factory" }
-    ],
+    paragrafi: ["To be added: text about confetti."],
+    punti: [],
     media: { didascalia: "Red flowers made of confetti, with green paper leaves" }
   },
 
@@ -370,8 +372,6 @@ const CONTENUTI_EN = {
     { domanda: "Why is Sulmona famous worldwide?", risposta: "Above all as the birthplace, in 43 BC, of the Latin poet Publius Ovidius Naso, and for its centuries-old tradition of handmade confetti, linked both to the skill of the Poor Clare nuns and to the historic local confectioners." },
     { domanda: "What other places are worth a visit?", risposta: "Besides the stops on the itinerary: the Church of Santa Maria della Tomba and the Maria Caniglia Municipal Theatre. In the surroundings: the Badia Morronese, the Hermitage of Sant'Onofrio and the Sanctuary of Hercules Curinus." },
     { domanda: "What are the main events of the year?", risposta: "The Holy Week celebrations, with the Good Friday Procession and “La Madonna che scappa” in the square. In summer, the Knights' Joust of Sulmona, preceded in June by La Cordesca, the joust for children." },
-    { domanda: "What should I taste besides confetti?", risposta: "Maccheroni alla chitarra with lamb sauce, sagne e fagioli (pasta and beans) and arrosticini (lamb skewers), with Sulmona red garlic and the DOC wines of the Peligna Valley. Among the sweets: torroni, scarponi, ceci ripieni, fiadoni and the cassata sulmonese." },
-    { domanda: "Where can I find opening hours and tickets?", risposta: "In the route section, next to the stops that require them, you will find the link to opening hours and tickets." }
   ],
 
   notaProgetto: {
@@ -383,22 +383,22 @@ const CONTENUTI_EN = {
 /* Testi fissi dell'interfaccia (pulsanti, etichette, menu) */
 const UI = {
   it: {
-    successiva: "Tappa successiva", approfondisci: "Approfondisci", portami: "Portami qui ↗",
+    successiva: "Tappa successiva", approfondisci: "Approfondisci", infoUtili: "Info utili", portami: "Portami qui ↗",
     orari: "Orari e biglietti ↗", orariMancanti: "Orari: link da inserire", partenza: "Partenza", arrivo: "Arrivo",
     tappa: "Tappa", leggi: "Leggi la tappa ↓", tutto: "Tutto il percorso", centro: "Centro storico",
     mappaAssente: "La mappa non è disponibile: usa il pulsante qui sotto per aprire il percorso in Google Maps.",
     mapsMancante: "Link Google Maps da inserire", vaiPercorso: "Vai al percorso", foto: "Foto", video: "Video",
     segnaposto: "Segnaposto", titoloPagina: "Itinerario",
-    descrizione: "Sulmona, la città di Ovidio e dei confetti: un itinerario in 7 tappe nel cuore della Valle Peligna."
+    descrizione: "Sulmona, la città di Ovidio e dei confetti: un itinerario in 8 tappe nel cuore della Valle Peligna."
   },
   en: {
-    successiva: "Next stop", approfondisci: "Discover more", portami: "Take me there ↗",
+    successiva: "Next stop", approfondisci: "Discover more", infoUtili: "Useful info", portami: "Take me there ↗",
     orari: "Opening hours & tickets ↗", orariMancanti: "Hours: link to be added", partenza: "Start", arrivo: "Finish",
     tappa: "Stop", leggi: "Read about this stop ↓", tutto: "Whole route", centro: "Old town",
     mappaAssente: "The map is not available: use the button below to open the route in Google Maps.",
     mapsMancante: "Google Maps link to be added", vaiPercorso: "Go to the route", foto: "Photo", video: "Video",
     segnaposto: "Placeholder", titoloPagina: "Itinerary",
-    descrizione: "Sulmona, the city of Ovid and confetti: a 7-stop itinerary in the heart of the Peligna Valley.",
+    descrizione: "Sulmona, the city of Ovid and confetti: an 8-stop itinerary in the heart of the Peligna Valley.",
     // testi fissi della pagina (italiano → inglese)
     pagina: {
       "Menu": "Menu", "L'itinerario": "The itinerary", "Scopri": "Discover", "Il percorso in breve": "The route at a glance",
@@ -542,6 +542,7 @@ const LINGUA = (() => {
 
   /* ---------- Introduzione ---------- */
   $("#intro-testo").textContent = C.introduzione;
+  $("#intro-testo").classList.toggle("da-inserire", /^(da inserire|to be added)/i.test(C.introduzione.trim()));
 
   /* ---------- L'itinerario in breve ---------- */
   const P = C.percorso;
@@ -559,7 +560,7 @@ const LINGUA = (() => {
       : `<span class="orari da-inserire ${cls}">${T.orariMancanti}</span>`;
   };
   const portami = (t, cls = "") => t.pos
-    ? `<a class="portami ${cls}" href="https://www.google.com/maps/dir/?api=1&destination=${t.pos.join(",")}&travelmode=walking" target="_blank" rel="noopener">${T.portami}</a>`
+    ? `<a class="portami ${cls}" href="https://www.google.com/maps/dir/?api=1&destination=${t.pos.join(",")}&travelmode=${t.mezzo === "auto" ? "driving" : "walking"}" target="_blank" rel="noopener">${T.portami}</a>`
     : "";
   $("#percorso-dati").innerHTML = P.dati.filter((d) => pieno(d.valore))
     .map((d) => `<div><dt>${esc(d.etichetta)}</dt><dd>${val(d.valore)}</dd></div>`).join("");
@@ -583,11 +584,11 @@ const LINGUA = (() => {
         <div class="capitolo-media rivela-media">${media(t.media)}</div>
         <div class="capitolo-testo rivela">
           <p class="capitolo-num"><span>${pad(i + 1)}</span><span class="di">/ ${pad(tot)}</span></p>
-          <p class="etichetta">${esc(t.luogo)}</p>
+          <p class="etichetta ${da(t.luogo) ? "da-inserire" : ""}">${esc(t.luogo)}</p>
           <h3>${esc(t.nome)}</h3>
-          <p>${esc(t.testo)}</p>
+          <p class="${da(t.testo) ? "da-inserire" : ""}">${esc(t.testo)}</p>
           <p class="azioni-capitolo">${portami(t)}${linkOrari(t.orari)}</p>
-          ${i < tot - 1 ? `<a class="prossima" href="#tappa-${i + 2}">${T.successiva} <span aria-hidden="true">↓</span></a>` : `<a class="prossima" href="#approfondisci">${T.approfondisci} <span aria-hidden="true">↓</span></a>`}
+          ${i < tot - 1 ? `<a class="prossima" href="#tappa-${i + 2}">${T.successiva} <span aria-hidden="true">↓</span></a>` : `<a class="prossima" href="#info">${T.infoUtili} <span aria-hidden="true">↓</span></a>`}
         </div>
       </article>`)
     .join("");
@@ -625,7 +626,7 @@ const LINGUA = (() => {
   $("#info-non-portare").innerHTML = iu.nonPortare.filter(pieno).map(voce).join("");
 
   /* ---------- Approfondimenti ---------- */
-  $("#confetto-testo").innerHTML = C.confetto.paragrafi.map((p) => `<p>${esc(p)}</p>`).join("");
+  $("#confetto-testo").innerHTML = C.confetto.paragrafi.map((p) => `<p class="${/^(da inserire|to be added)/i.test(p.trim()) ? "da-inserire" : ""}">${esc(p)}</p>`).join("");
   $("#confetto-punti").innerHTML = C.confetto.punti
     .map((p) => `<li><strong>${esc(p.numero)}</strong><span>${esc(p.testo)}</span></li>`).join("");
   $("#confetto-media").innerHTML = media(C.confetto.media);
@@ -655,7 +656,7 @@ const LINGUA = (() => {
     if (P.partenza.pos) {
       punti.push(P.partenza.pos);
       L.marker(P.partenza.pos, { icon: icona("P", "pin-partenza"), title: T.partenza }).addTo(mappa)
-        .bindPopup(`<p class="pop-et">${T.partenza}</p><p class="pop-t">${esc(P.partenza.luogo)}</p>${portami(P.partenza, "pop-link")}`);
+        .bindPopup(`<p class="pop-et">${T.partenza}</p><p class="pop-t">${esc(P.partenza.luogo)}</p>${pieno(P.partenza.nota) ? `<p class="pop-nota">${esc(P.partenza.nota)}</p>` : ""}${portami(P.partenza, "pop-link")}`);
     }
     C.tappe.forEach((t, i) => {
       if (!t.pos) return;

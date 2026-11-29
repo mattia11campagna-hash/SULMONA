@@ -289,6 +289,7 @@ body.bloccato .barra { background: var(--bianco); color: var(--nero); border-col
 .leaflet-container a.leaflet-popup-close-button { color: var(--nero); }
 .pop-et { margin: 0 0 .2rem !important; font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 500; color: var(--accento); }
 .pop-t { margin: 0 0 .6rem !important; font-family: var(--serif); font-size: 1.2rem; line-height: 1.2; color: var(--nero); }
+.pop-nota { margin: 0 0 .5rem !important; font-size: .78rem; line-height: 1.45; color: var(--tenue); }
 .leaflet-container a.pop-link { display: block; margin-top: .35rem; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; color: var(--nero); text-decoration: none; }
 .leaflet-container a.pop-link:hover { color: var(--accento); }
 .leaflet-bar a { border-radius: 0 !important; color: var(--nero); }
@@ -570,3 +571,4 @@ body.bloccato .barra { background: var(--bianco); color: var(--nero); border-col
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition: none !important; }
   .rivela, .rivela-media { opacity: 1; transform: none; clip-path: none; }
 }
+.punti:empty { display: none; }
