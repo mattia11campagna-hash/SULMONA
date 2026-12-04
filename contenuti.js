@@ -623,7 +623,7 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
   $("#percorso-lista").innerHTML =
     `<li class="estremo"><span class="etichetta-mini">${T.partenza}</span><span class="luogo-estremo">${val(P.partenza.luogo)}</span>${pieno(P.partenza.nota) ? `<span class="nota">${esc(P.partenza.nota)}</span>` : ""}</li>` +
     S.map((t, i) => tratto(t.tempo, t.distanza) +
-      `<li class="fermata ${t.sosta ? "sosta" : ""} ${i === S.length - 1 && P.arrivo.luogo === t.nome ? "ultima" : ""}">${i === S.length - 1 && P.arrivo.luogo === t.nome ? `<span class="etichetta-mini arrivo-mini">${T.arrivo}</span>` : t.sosta ? `<span class="etichetta-mini arrivo-mini">${T.sosta}</span>` : ""}<a href="#${t.id}"><span class="n">${t.rom}</span><span class="t">${t.latino ? `${esc(t.nome)} <span class="luogo-lista">${esc(t.latino)}</span>` : esc(t.nome)}</span></a><span class="azioni">${portami(t)}${linkOrari(t.orari)}</span></li>`).join("") +
+      `<li ${t.sosta ? `id="${t.id}"` : ""} class="fermata ${t.sosta ? "sosta" : ""} ${i === S.length - 1 && P.arrivo.luogo === t.nome ? "ultima" : ""}">${i === S.length - 1 && P.arrivo.luogo === t.nome ? `<span class="etichetta-mini arrivo-mini">${T.arrivo}</span>` : t.sosta ? `<span class="etichetta-mini arrivo-mini">${T.sosta}</span>` : ""}<a href="#${t.id}"><span class="n">${t.rom}</span><span class="t">${t.latino ? `${esc(t.nome)} <span class="luogo-lista">${esc(t.latino)}</span>` : esc(t.nome)}</span></a><span class="azioni">${portami(t)}${linkOrari(t.orari)}</span></li>`).join("") +
     (P.arrivo.luogo === C.tappe[C.tappe.length - 1].nome
       ? "" // l'arrivo coincide con l'ultima tappa: niente riga doppia
       : tratto(P.arrivo.tempo, P.arrivo.distanza) +
@@ -634,7 +634,9 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
   });
 
   /* ---------- Tappe ---------- */
-  $("#tappe").innerHTML = S
+  // Nei capitoli compaiono solo le tappe numerate: la sosta resta nell'elenco del percorso
+  const CAP = S.filter((t) => !t.sosta);
+  $("#tappe").innerHTML = CAP
     .map((t, i) => `<article class="capitolo ${i % 2 ? "inverso" : ""} ${t.sosta ? "capitolo-sosta" : ""}" id="${t.id}" data-pos="${i + 1}" data-num="${t.sosta ? T.sosta : `${t.rom} / ${totRom}`}" data-nome="${esc(t.latino || t.nome)}">
         <div class="capitolo-media rivela-media">${media(t.media)}</div>
         <div class="capitolo-testo rivela">
@@ -644,7 +646,7 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
           ${t.latino ? `<p class="capitolo-luogo">${esc(t.nome)}</p>` : ""}
           <p class="${da(t.testo) ? "da-inserire" : ""}">${esc(t.testo)}</p>
           <p class="azioni-capitolo">${portami(t)}${linkOrari(t.orari)}</p>
-          ${i < S.length - 1 ? `<a class="prossima" href="#${S[i + 1].id}">${T.successiva} <span aria-hidden="true">↓</span></a>` : `<a class="prossima" href="#info">${T.infoUtili} <span aria-hidden="true">↓</span></a>`}
+          ${i < CAP.length - 1 ? `<a class="prossima" href="#${CAP[i + 1].id}">${T.successiva} <span aria-hidden="true">↓</span></a>` : `<a class="prossima" href="#info">${T.infoUtili} <span aria-hidden="true">↓</span></a>`}
         </div>
       </article>`)
     .join("");
@@ -724,7 +726,7 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
       if (!t.pos) return;
       punti.push(t.pos);
       L.marker(t.pos, { icon: icona(t.sosta ? "·" : t.rom, t.sosta ? "pin-sosta" : i === S.length - 1 ? "pin-arrivo" : ""), title: t.latino ? titoloLat(t) : t.nome }).addTo(mappa)
-        .bindPopup(`<p class="pop-et">${t.sosta ? T.sosta : `${T.tappa} ${titoloLat(t)}`}</p><p class="pop-t">${esc(t.nome)}</p><a class="pop-link" href="#${t.id}">${T.leggi}</a>${portami(t, "pop-link")}`);
+        .bindPopup(`<p class="pop-et">${t.sosta ? T.sosta : `${T.tappa} ${titoloLat(t)}`}</p><p class="pop-t">${esc(t.nome)}</p>${t.sosta ? "" : `<a class="pop-link" href="#${t.id}">${T.leggi}</a>`}${portami(t, "pop-link")}`);
     });
     L.polyline(punti, { color: "#0e0e0e", weight: 1.5, dashArray: "4 6", opacity: .8 }).addTo(mappa);
     // Vista iniziale sul centro storico; un pulsante mostra anche le tappe più lontane
@@ -798,7 +800,7 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
       if (v.isIntersecting) {
         indN.textContent = v.target.dataset.num;
         indNome.textContent = v.target.dataset.nome;
-        linea.style.transform = `scaleX(${+v.target.dataset.pos / S.length})`;
+        linea.style.transform = `scaleX(${+v.target.dataset.pos / CAP.length})`;
       }
     }), { rootMargin: "-45% 0px -45% 0px" });
     capitoli.forEach((c) => ic.observe(c));
