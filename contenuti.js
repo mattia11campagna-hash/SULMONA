@@ -27,8 +27,8 @@ const CONTENUTI = {
     ],
     video: {
       tipo: "video",
-      file: "apertura-madonna.mp4?v=2",
-      poster: "apertura-madonna.jpg?v=2",
+      file: "",          // video di riserva (non usato finché c'è il collage)
+      poster: "",
       didascalia: "L'ingresso in una chiesa di Sulmona fino alla statua della Madonna"
     }
   },
