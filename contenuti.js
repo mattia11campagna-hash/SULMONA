@@ -536,7 +536,7 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
     }
     if (m.file) {
       const pos = m.posizione ? ` style="object-position:${esc(m.posizione)}"` : "";
-      return `<figure class="media ${extra}"><img src="${esc(m.file)}" alt="${did}" loading="lazy"${pos}><figcaption>${did}</figcaption></figure>`;
+      return `<figure class="media ${extra}"><img src="${esc(m.file)}" alt="" loading="lazy"${pos}><figcaption>${did}</figcaption></figure>`;
     }
     const etichetta = m.tipo === "video" ? T.video : T.foto;
     return `<figure class="media segnaposto ${m.tipo === "video" ? "is-video" : ""} ${extra}" role="img" aria-label="${T.segnaposto}: ${did}">
@@ -640,7 +640,7 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
     .map((t, i) => `<article class="capitolo ${i % 2 ? "inverso" : ""} ${t.sosta ? "capitolo-sosta" : ""}" id="${t.id}" data-pos="${i + 1}" data-num="${t.sosta ? T.sosta : `${t.rom} / ${totRom}`}" data-nome="${esc(t.latino || t.nome)}">
         <div class="capitolo-media rivela-media">${media(t.media)}</div>
         <div class="capitolo-testo rivela">
-          ${t.sosta ? `<p class="capitolo-num sosta-num"><span>${T.sosta}</span></p>` : `<p class="capitolo-num"><span>${t.rom}</span><span class="di">/ ${totRom}</span></p>`}
+          ${t.sosta ? `<p class="capitolo-num sosta-num" aria-hidden="true"><span>${T.sosta}</span></p>` : `<p class="capitolo-num" aria-hidden="true"><span>${t.rom}</span><span class="di">/ ${totRom}</span></p>`}
           <p class="etichetta ${da(t.luogo) ? "da-inserire" : ""}">${esc(t.luogo)}</p>
           <h3>${esc(t.latino || t.nome)}</h3>
           ${t.latino ? `<p class="capitolo-luogo">${esc(t.nome)}</p>` : ""}
@@ -699,7 +699,7 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
   $("#confetto-media").innerHTML = media(C.confetto.media);
 
   $("#eventi-elenco").innerHTML = C.eventi
-    .map((e) => `<article class="evento rivela"><p class="etichetta">${esc(e.quando)}</p><h4>${esc(e.nome)}</h4><p>${esc(e.testo)}</p></article>`).join("");
+    .map((e) => `<article class="evento rivela"><p class="etichetta">${esc(e.quando)}</p><h3>${esc(e.nome)}</h3><p>${esc(e.testo)}</p></article>`).join("");
 
 
   $("#piede-titolo").textContent = `${ap.citta} · ${ap.titoloItinerario}`;
@@ -725,7 +725,7 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
     S.forEach((t, i) => {
       if (!t.pos) return;
       punti.push(t.pos);
-      L.marker(t.pos, { icon: icona(t.sosta ? "·" : t.rom, t.sosta ? "pin-sosta" : i === S.length - 1 ? "pin-arrivo" : ""), title: t.latino ? titoloLat(t) : t.nome }).addTo(mappa)
+      L.marker(t.pos, { icon: icona(t.sosta ? "" : t.rom, t.sosta ? "pin-sosta" : i === S.length - 1 ? "pin-arrivo" : ""), title: t.latino ? titoloLat(t) : t.nome }).addTo(mappa)
         .bindPopup(`<p class="pop-et">${t.sosta ? T.sosta : `${T.tappa} ${titoloLat(t)}`}</p><p class="pop-t">${esc(t.nome)}</p>${t.sosta ? "" : `<a class="pop-link" href="#${t.id}">${T.leggi}</a>`}${portami(t, "pop-link")}`);
     });
     L.polyline(punti, { color: "#0e0e0e", weight: 1.5, dashArray: "4 6", opacity: .8 }).addTo(mappa);
