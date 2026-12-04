@@ -11,7 +11,7 @@ const CONTENUTI = {
   /* ---------- Apertura a tutto schermo ---------- */
   apertura: {
     citta: "Sulmona",
-    titoloItinerario: "Titolo dell'itinerario",           // ← da sostituire con il titolo della locandina
+    titoloItinerario: "Tempora Vitae",
     data: "19 dicembre 2026",
     sottotitolo: "Un itinerario in 8 tappe nel cuore della Valle Peligna",
     // Collage di foto in apertura (se presente, sostituisce il video).
@@ -43,10 +43,12 @@ const CONTENUTI = {
     dati: [
       { etichetta: "Tappe", valore: "8" },
       { etichetta: "Lunghezza", valore: "2,7 km a piedi" },
-      { etichetta: "Durata", valore: "Da inserire" },
-      { etichetta: "Dislivello", valore: "Da inserire" },
-      { etichetta: "Difficoltà", valore: "Da inserire" },
-      { etichetta: "Fondo", valore: "Da inserire" }
+      { etichetta: "Durata", valore: "5 ore" },
+      { etichetta: "Difficoltà", valore: "Facile" },
+      { etichetta: "Dislivello", valore: "+40 / −30 m" },
+      { etichetta: "Profilo", valore: "Quasi pianeggiante" },
+      { etichetta: "Pendenza massima", valore: "Circa 8%" },
+      { etichetta: "Altitudine", valore: "385–407 m s.l.m." }
     ],
     partenza: { luogo: "Villa Comunale – Viale Roosevelt, 17", nota: "Qui ci lascia il pullman: è il punto di inizio del percorso per tutti, sia per chi parte da Teramo sia per chi parte da Pescara.", pos: [42.0529098, 13.9210634] },
     arrivo: { luogo: "Cimitero Monumentale", nota: "", tempo: "", distanza: "" }, // l'arrivo coincide con l'ultima tappa
@@ -208,21 +210,44 @@ const CONTENUTI = {
   /* ---------- Info utili (da completare) ----------
      Scrivi i testi al posto di "Da inserire". Le voci vuote non vengono mostrate. */
   infoUtili: {
+    // Ogni blocco: titolo, testo (uno o più paragrafi) e/o voci (elenco puntato)
     accessibilita: {
-      titolo: "Itinerario accessibile",
-      testo: "Da inserire: informazioni su percorso, pendenze, gradini, bagni e punti di sosta accessibili."
+      titolo: "Accessibilità del percorso",
+      testo: ["L'itinerario si sviluppa prevalentemente lungo le vie del centro storico, con un percorso quasi pianeggiante, lievi variazioni di quota e possibili tratti di pavimentazione irregolare."],
+      voci: ["Difficoltà: facile.", "Dislivello: +40 / −30 m.", "Pendenza massima: circa 8%.", "Altitudine: 385–407 m s.l.m."]
     },
     abbigliamento: {
       titolo: "Abbigliamento",
-      voci: ["Da inserire", "Da inserire", "Da inserire"]
+      voci: ["Scarpe comode e antiscivolo.", "Abbigliamento adeguato alla stagione.", "Abbigliamento rispettoso dei luoghi di culto."]
     },
     escursione: {
       titolo: "Escursione",
-      testo: "Da inserire: indicazioni pratiche sull'escursione."
+      testo: [
+        "Itinerario urbano a piedi della durata complessiva di circa 5 ore, alternato a visite culturali, momenti di sosta ed esperienze legate alle tradizioni locali.",
+        "Si raccomanda di rispettare la sacralità dei luoghi visitati e le indicazioni degli accompagnatori."
+      ]
     },
-    portare: ["Da inserire", "Da inserire", "Da inserire"],
-    nonPortare: ["Da inserire", "Da inserire"]
+    portare: ["Acqua.", "Zaino leggero.", "Smartphone carico o fotocamera.", "Protezione in caso di pioggia."],
+    nonPortare: ["Borse e zaini ingombranti.", "Oggetti non necessari.", "Attrezzature inutilmente pesanti.", "Scarpe con il tacco o calzature poco adatte alla camminata."],
+    scheda: {
+      titolo: "Scheda tecnica dell'itinerario",
+      voci: [
+        { etichetta: "Distanza totale", valore: "Da definire" },
+        { etichetta: "Durata complessiva", valore: "5 ore" },
+        { etichetta: "Numero di tappe", valore: "8, oltre al punto di ritrovo" },
+        { etichetta: "Difficoltà", valore: "Facile" },
+        { etichetta: "Dislivello positivo", valore: "+40 m" },
+        { etichetta: "Dislivello negativo", valore: "−30 m" },
+        { etichetta: "Profilo altimetrico", valore: "Quasi pianeggiante" },
+        { etichetta: "Pendenza massima", valore: "Circa 8%" },
+        { etichetta: "Altitudine minima", valore: "385 m s.l.m." },
+        { etichetta: "Altitudine massima", valore: "407 m s.l.m." },
+        { etichetta: "Modalità di fruizione", valore: "A piedi" },
+        { etichetta: "Periodo consigliato", valore: "Tutto l'anno, salvo condizioni meteorologiche avverse" }
+      ]
+    }
   },
+
 
   /* ---------- Approfondimenti ---------- */
   confetto: {
@@ -266,7 +291,7 @@ const CONTENUTI = {
    ========================================================== */
 const CONTENUTI_EN = {
   apertura: {
-    titoloItinerario: "Itinerary title",
+    titoloItinerario: "Tempora Vitae",
     data: "19 December 2026",
     sottotitolo: "An 8-stop itinerary in the heart of the Peligna Valley",
     video: { didascalia: "Entering a church in Sulmona, up to the statue of the Madonna" }
@@ -278,10 +303,12 @@ const CONTENUTI_EN = {
     dati: [
       { etichetta: "Stops" },
       { etichetta: "Length", valore: "2.7 km on foot" },
-      { etichetta: "Duration", valore: "To be added" },
-      { etichetta: "Elevation gain", valore: "To be added" },
-      { etichetta: "Difficulty", valore: "To be added" },
-      { etichetta: "Surface", valore: "To be added" }
+      { etichetta: "Duration", valore: "5 hours" },
+      { etichetta: "Difficulty", valore: "Easy" },
+      { etichetta: "Elevation", valore: "+40 / −30 m" },
+      { etichetta: "Profile", valore: "Almost flat" },
+      { etichetta: "Maximum gradient", valore: "About 8%" },
+      { etichetta: "Altitude", valore: "385–407 m a.s.l." }
     ],
     partenza: { nota: "This is where the coach drops us off: the starting point of the route for everyone, whether departing from Teramo or from Pescara." },
     arrivo: { luogo: "Monumental Cemetery" }
@@ -345,14 +372,42 @@ const CONTENUTI_EN = {
 
   infoUtili: {
     accessibilita: {
-      titolo: "Accessible itinerary",
-      testo: "To be added: information on the route, slopes, steps, toilets and accessible rest points."
+      titolo: "Route accessibility",
+      testo: ["The itinerary runs mainly through the streets of the old town, on an almost flat route with slight changes in elevation and possibly uneven paving in places."],
+      voci: ["Difficulty: easy.", "Elevation: +40 / −30 m.", "Maximum gradient: about 8%.", "Altitude: 385–407 m a.s.l."]
     },
-    abbigliamento: { titolo: "Clothing", voci: ["To be added", "To be added", "To be added"] },
-    escursione: { titolo: "Excursion", testo: "To be added: practical information about the excursion." },
-    portare: ["To be added", "To be added", "To be added"],
-    nonPortare: ["To be added", "To be added"]
+    abbigliamento: {
+      titolo: "Clothing",
+      voci: ["Comfortable, non-slip shoes.", "Clothing suitable for the season.", "Clothing respectful of places of worship."]
+    },
+    escursione: {
+      titolo: "Excursion",
+      testo: [
+        "An urban walking itinerary lasting about 5 hours in total, alternating cultural visits, breaks and experiences linked to local traditions.",
+        "Please respect the sacred nature of the places visited and follow the guides' instructions."
+      ]
+    },
+    portare: ["Water.", "A light backpack.", "A charged smartphone or a camera.", "Rain protection."],
+    nonPortare: ["Bulky bags and backpacks.", "Unnecessary items.", "Needlessly heavy equipment.", "High heels or footwear unsuitable for walking."],
+    scheda: {
+      titolo: "Itinerary fact sheet",
+      voci: [
+        { etichetta: "Total distance", valore: "To be defined" },
+        { etichetta: "Total duration", valore: "5 hours" },
+        { etichetta: "Number of stops", valore: "8, plus the meeting point" },
+        { etichetta: "Difficulty", valore: "Easy" },
+        { etichetta: "Elevation gain", valore: "+40 m" },
+        { etichetta: "Elevation loss", valore: "−30 m" },
+        { etichetta: "Elevation profile", valore: "Almost flat" },
+        { etichetta: "Maximum gradient", valore: "About 8%" },
+        { etichetta: "Minimum altitude", valore: "385 m a.s.l." },
+        { etichetta: "Maximum altitude", valore: "407 m a.s.l." },
+        { etichetta: "Way to visit", valore: "On foot" },
+        { etichetta: "Recommended period", valore: "All year round, weather permitting" }
+      ]
+    }
   },
+
 
   confetto: {
     paragrafi: ["To be added: text about confetti."],
@@ -386,7 +441,7 @@ const UI = {
     orari: "Orari e biglietti ↗", orariMancanti: "Orari: link da inserire", partenza: "Partenza", arrivo: "Arrivo",
     tappa: "Tappa", leggi: "Leggi la tappa ↓", tutto: "Tutto il percorso", centro: "Centro storico",
     mappaAssente: "La mappa non è disponibile: usa il pulsante qui sotto per aprire il percorso in Google Maps.",
-    mapsMancante: "Link Google Maps da inserire", vaiPercorso: "Vai al percorso", foto: "Foto", video: "Video",
+    mapsMancante: "Link Google Maps da inserire", vaiPercorso: "Vai al percorso", guardaYT: "Guarda su YouTube ↗", foto: "Foto", video: "Video",
     segnaposto: "Segnaposto", titoloPagina: "Itinerario",
     descrizione: "Sulmona, la città di Ovidio e dei confetti: un itinerario in 8 tappe nel cuore della Valle Peligna."
   },
@@ -395,7 +450,7 @@ const UI = {
     orari: "Opening hours & tickets ↗", orariMancanti: "Hours: link to be added", partenza: "Start", arrivo: "Finish",
     tappa: "Stop", leggi: "Read about this stop ↓", tutto: "Whole route", centro: "Old town",
     mappaAssente: "The map is not available: use the button below to open the route in Google Maps.",
-    mapsMancante: "Google Maps link to be added", vaiPercorso: "Go to the route", foto: "Photo", video: "Video",
+    mapsMancante: "Google Maps link to be added", vaiPercorso: "Go to the route", guardaYT: "Watch on YouTube ↗", foto: "Photo", video: "Video",
     segnaposto: "Placeholder", titoloPagina: "Itinerary",
     descrizione: "Sulmona, the city of Ovid and confetti: an 8-stop itinerary in the heart of the Peligna Valley.",
     // testi fissi della pagina (italiano → inglese)
@@ -479,9 +534,10 @@ const LINGUA = (() => {
     const did = esc(m.didascalia || "");
     if (m.tipo === "youtube" && m.id) {
       return `<figure class="media media-youtube ${extra}">
-        <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${esc(m.id)}?rel=0&modestbranding=1&playsinline=1"
-          title="${did}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-        <figcaption>${did}</figcaption></figure>`;
+        <div class="yt"><iframe src="https://www.youtube.com/embed/${esc(m.id)}?rel=0&playsinline=1"
+          title="${did}" referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe></div>
+        <figcaption>${did} · <a class="yt-link" href="https://www.youtube.com/watch?v=${esc(m.id)}" target="_blank" rel="noopener">${T.guardaYT}</a></figcaption></figure>`;
     }
     if (m.tipo === "video" && m.file) {
       return `<figure class="media ${extra}">
@@ -618,9 +674,18 @@ const LINGUA = (() => {
   /* ---------- Info utili ---------- */
   const iu = C.infoUtili;
   const voce = (x) => `<li class="${da(x) ? "da-inserire" : ""}">${esc(x)}</li>`;
-  $("#info-accessibile").innerHTML = `<p class="etichetta">${esc(iu.accessibilita.titolo)}</p><p class="${da(iu.accessibilita.testo) ? "da-inserire" : ""}">${esc(iu.accessibilita.testo)}</p>`;
-  $("#info-abbigliamento").innerHTML = `<p class="etichetta">${esc(iu.abbigliamento.titolo)}</p><ul>${iu.abbigliamento.voci.filter(pieno).map(voce).join("")}</ul>`;
-  $("#info-escursione").innerHTML = `<p class="etichetta">${esc(iu.escursione.titolo)}</p><p class="${da(iu.escursione.testo) ? "da-inserire" : ""}">${esc(iu.escursione.testo)}</p>`;
+  const lista = (x) => (Array.isArray(x) ? x : x ? [x] : []).filter(pieno);
+  const blocco = (b) => `<p class="etichetta">${esc(b.titolo)}</p>` +
+    lista(b.testo).map((t) => `<p class="${da(t) ? "da-inserire" : ""}">${esc(t)}</p>`).join("") +
+    (lista(b.voci).length ? `<ul>${lista(b.voci).map(voce).join("")}</ul>` : "");
+  $("#info-accessibile").innerHTML = blocco(iu.accessibilita);
+  $("#info-abbigliamento").innerHTML = blocco(iu.abbigliamento);
+  $("#info-escursione").innerHTML = blocco(iu.escursione);
+  if (iu.scheda) {
+    $("#scheda-titolo").textContent = iu.scheda.titolo;
+    $("#scheda-voci").innerHTML = iu.scheda.voci
+      .map((v) => `<div><dt>${esc(v.etichetta)}</dt><dd class="${/^(da definire|to be defined)/i.test(v.valore) || da(v.valore) ? "da-inserire" : ""}">${esc(v.valore)}</dd></div>`).join("");
+  }
   $("#info-portare").innerHTML = iu.portare.filter(pieno).map(voce).join("");
   $("#info-non-portare").innerHTML = iu.nonPortare.filter(pieno).map(voce).join("");
 

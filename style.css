@@ -225,10 +225,11 @@ body.bloccato .barra { background: var(--bianco); color: var(--nero); border-col
    ========================================================== */
 .percorso { padding: 7rem 0 8rem; background: var(--carta); border-top: 1px solid var(--linea); }
 .percorso-dati {
-  display: grid; grid-template-columns: repeat(6, 1fr); margin: 0 0 4.5rem; border-top: 1px solid var(--nero);
+  display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 0 4.5rem; border-top: 1px solid var(--nero);
 }
 .percorso-dati div { padding: 1.4rem 1rem 0 0; }
-.percorso-dati div + div { padding-left: 1rem; border-left: 1px solid var(--linea); }
+.percorso-dati div { border-bottom: 1px solid var(--linea); padding-bottom: 1.2rem; }
+.percorso-dati div:not(:nth-child(4n+1)) { padding-left: 1rem; border-left: 1px solid var(--linea); }
 .percorso-dati dt { color: var(--tenue); }
 .percorso-dati dd { margin: .5rem 0 0; font-family: var(--serif); font-size: 1.6rem; line-height: 1.15; color: var(--nero); }
 .percorso-dati div:first-child dd { font-size: 3rem; line-height: 1; color: var(--accento); }
@@ -508,8 +509,8 @@ body.bloccato .barra { background: var(--bianco); color: var(--nero); border-col
   .menu-interno { grid-template-columns: 1fr; gap: 3rem; }
   .intro { padding: 5.5rem 0 4rem; }
   .percorso { padding: 5rem 0; }
-  .percorso-dati { grid-template-columns: repeat(3, 1fr); }
-  .percorso-dati div, .percorso-dati div + div { padding: 1.1rem .75rem 1.1rem 0; border-left: 0; border-bottom: 1px solid var(--linea); }
+  .percorso-dati { grid-template-columns: 1fr 1fr; }
+  .percorso-dati div, .percorso-dati div + div, .percorso-dati div:not(:nth-child(4n+1)) { padding: 1.1rem .75rem 1.1rem 0; border-left: 0; border-bottom: 1px solid var(--linea); }
   .percorso-dati dd { font-size: 1.35rem; }
   .percorso-dati div:first-child dd { font-size: 2.4rem; }
   .percorso-corpo { grid-template-columns: 1fr; gap: 3rem; }
@@ -572,3 +573,16 @@ body.bloccato .barra { background: var(--bianco); color: var(--nero); border-col
   .rivela, .rivela-media { opacity: 1; transform: none; clip-path: none; }
 }
 .punti:empty { display: none; }
+
+.yt-link { color: var(--accento); text-decoration: none; border-bottom: 1px solid currentColor; white-space: nowrap; }
+
+/* Info utili: paragrafi e scheda tecnica */
+.info-blocco p:not(.etichetta) { margin: 0 0 .9rem; }
+.info-blocco p + ul { margin-top: .25rem; }
+.scheda { margin-top: 5rem; border-top: 1px solid var(--nero); padding-top: 1.75rem; }
+.scheda-voci { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 2rem; margin: 0; }
+.scheda-voci div { display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid rgba(70, 50, 30, .18); }
+.scheda-voci dt { font-size: .85rem; color: #7a6650; }
+.scheda-voci dd { margin: 0; text-align: right; font-family: var(--serif); font-size: 1.15rem; color: var(--nero); line-height: 1.3; }
+@media (max-width: 1000px) { .scheda-voci { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .scheda-voci { grid-template-columns: 1fr; } }
