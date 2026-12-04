@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e0e0e">
+  <title>Sulmona – Tempora Vitae</title>
+  <meta name="description" content="Sulmona, the city of Ovid and confetti: an 8-stop itinerary in the heart of the Peligna Valley.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="leaflet.css">
+  <link rel="stylesheet" href="style.css?v=44">
+  <!-- HREFLANG:INIZIO -->
+  <link rel="alternate" hreflang="it" href="https://mattia11campagna-hash.github.io/SULMONA/">
+  <link rel="alternate" hreflang="en" href="https://mattia11campagna-hash.github.io/SULMONA/en.html">
+  <link rel="alternate" hreflang="x-default" href="https://mattia11campagna-hash.github.io/SULMONA/">
+<!-- HREFLANG:FINE -->
+  <script>
+    document.documentElement.classList.add("js");
+    // Vecchi link con ?lang=en: porta alla pagina inglese
+    if (document.documentElement.lang === "it" && new URLSearchParams(location.search).get("lang") === "en") location.replace("en.html" + location.hash);
+  </script>
+</head>
+<body>
+
+  <!-- Barra superiore -->
+  <header id="barra" class="barra">
+    <a class="marchio" href="#top">Sulmona</a>
+    <div class="barra-destra">
+      <nav class="lingua" aria-label="Lingua / Language">
+        <a href="./" data-lang="it" hreflang="it" lang="it">IT</a><span aria-hidden="true">/</span><a href="en.html" data-lang="en" hreflang="en" lang="en">EN</a>
+      </nav>
+    <button id="menu-btn" class="menu-btn" aria-expanded="false" aria-controls="menu">
+      <span class="menu-testo">Menu</span>
+      <span class="menu-linee" aria-hidden="true"><span></span><span></span></span>
+    </button>
+    </div>
+  </header>
+
+  <!-- Menu a tutto schermo -->
+  <nav id="menu" class="menu" aria-label="Menu">
+    <div class="menu-interno">
+      <div>
+        <p class="etichetta">The itinerary</p>
+        <ol id="menu-tappe" class="menu-tappe"></ol>
+      </div>
+      <div>
+        <p class="etichetta">Discover</p>
+        <ul class="menu-link">
+          <li><a href="#percorso">The route at a glance</a></li>
+          <li><a href="#info">Useful info</a></li>
+          <li><a href="#confetto">Confetti</a></li>
+          <li><a href="#eventi">Events</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <a class="bottone scuro link-maps" href="#" target="_blank" rel="noopener">Open in Google Maps</a>
+        <p id="menu-nota" class="menu-nota"></p>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Indicatore della tappa corrente -->
+  <div id="progresso" class="progresso" aria-hidden="true">
+    <span id="progresso-n" class="progresso-n">01 / 08</span>
+    <span id="progresso-nome" class="progresso-nome"></span>
+    <span class="progresso-traccia"><span id="progresso-linea" class="progresso-linea"></span></span>
+  </div>
+
+  <main id="top">
+
+    <!-- ============ APERTURA ============ -->
+    <section class="apertura">
+      <div id="ap-fondo" class="apertura-fondo"></div>
+      <div class="apertura-velo"></div>
+      <div class="apertura-testo">
+        <h1>
+          <span id="ap-citta" class="ap-citta"></span>
+          <span class="ap-linea" aria-hidden="true"></span>
+          <span id="ap-titolo" class="ap-titolo"></span>
+        </h1>
+        <p id="ap-data" class="ap-data"></p>
+        <p id="ap-sottotitolo" class="ap-sottotitolo"></p>
+      </div>
+      <a class="scorri" href="#inizio" aria-label="Start the itinerary">
+        <span>Scroll</span><span class="scorri-linea"></span>
+      </a>
+    </section>
+
+    <!-- ============ INTRO + INDICE ============ -->
+    <section id="inizio" class="intro">
+      <div class="contenitore">
+        <p class="etichetta rivela">Welcome</p>
+        <p id="intro-testo" class="intro-testo rivela"></p>
+      </div>
+    </section>
+
+    <!-- ============ L'ITINERARIO IN BREVE ============ -->
+    <section id="percorso" class="percorso">
+      <div class="contenitore">
+        <header class="titolo-sezione rivela">
+          <p class="etichetta">The route</p>
+          <h2>The itinerary<br>at a glance</h2>
+        </header>
+        <dl id="percorso-dati" class="percorso-dati rivela"></dl>
+        <div class="percorso-corpo">
+          <ol id="percorso-lista" class="percorso-lista rivela"></ol>
+          <div class="percorso-lato rivela">
+            <figure class="percorso-mappa">
+              <div id="mappa" class="mappa" role="region" aria-label="Map of the stops"></div>
+              <figcaption>Tap a number to see the stop. The dashed line shows the order of the stops, not the walking route.</figcaption>
+            </figure>
+            <a class="bottone scuro link-maps" href="#" target="_blank" rel="noopener">Full route in Google Maps</a>
+            <a class="bottone contorno" href="#info">Useful info <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ITINERARIO ============ -->
+    <section id="itinerario" class="itinerario">
+      <div id="tappe"></div>
+
+      <div class="contenitore prosegui rivela">
+        <div>
+          <p class="etichetta">Also in town</p>
+          <ul id="anche-citta"></ul>
+        </div>
+        <div>
+          <p class="etichetta">In the surroundings</p>
+          <ul id="dintorni"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INFO UTILI ============ -->
+    <section id="info" class="sezione info">
+      <div class="contenitore">
+        <header class="titolo-sezione rivela">
+          <p class="etichetta">Before you go</p>
+          <h2>Useful info</h2>
+        </header>
+
+        <div class="info-griglia">
+          <div id="info-accessibile" class="info-blocco accessibile rivela"></div>
+          <div id="info-abbigliamento" class="info-blocco rivela"></div>
+          <div id="info-escursione" class="info-blocco rivela"></div>
+        </div>
+
+        <div class="porta rivela">
+          <div>
+            <p class="etichetta"><span class="segno si" aria-hidden="true">+</span> What to bring</p>
+            <ul id="info-portare"></ul>
+          </div>
+          <div>
+            <p class="etichetta"><span class="segno no" aria-hidden="true">−</span> What not to bring</p>
+            <ul id="info-non-portare"></ul>
+          </div>
+        </div>
+
+        <!-- Scheda tecnica -->
+        <div class="scheda rivela">
+          <p id="scheda-titolo" class="etichetta"></p>
+          <dl id="scheda-voci" class="scheda-voci"></dl>
+        </div>
+
+        <!-- La pagina continua -->
+        <div class="continua rivela">
+          <div class="continua-testa">
+            <h3>Keep discovering Sulmona</h3>
+            <a class="continua-su" href="#percorso">↑ Back to the route</a>
+          </div>
+          <nav class="continua-griglia" aria-label="Other sections">
+            <a href="#tappa-1"><span class="n">01 — 08</span><span class="t">The stops <span aria-hidden="true">↓</span></span></a>
+            <a href="#confetto"><span class="n">The symbol</span><span class="t">Confetti <span aria-hidden="true">↓</span></span></a>
+            <a href="#eventi"><span class="n">Throughout the year</span><span class="t">Events & FAQ <span aria-hidden="true">↓</span></span></a>
+          </nav>
+          <a class="scendi" href="#confetto"><span>Scroll to continue</span><span class="scorri-linea"></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ APPROFONDIMENTI ============ -->
+
+    </div>
+
+    <!-- Il confetto -->
+    <section id="confetto" class="sezione confetto">
+      <div class="contenitore due-colonne">
+        <div class="rivela-media" id="confetto-media"></div>
+        <div class="rivela">
+          <p class="etichetta">The symbol of the city</p>
+          <h2>Confetti</h2>
+          <div id="confetto-testo" class="testo"></div>
+          <ul id="confetto-punti" class="punti"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Eventi -->
+    <section id="eventi" class="sezione">
+      <div class="contenitore">
+        <header class="titolo-sezione rivela">
+          <p class="etichetta">Throughout the year</p>
+          <h2>Events</h2>
+        </header>
+        <div id="eventi-elenco" class="eventi"></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="sezione chiara">
+      <div class="contenitore stretto">
+        <header class="titolo-sezione rivela">
+          <p class="etichetta">Before you go</p>
+          <h2>FAQ</h2>
+        </header>
+        <div class="faq">
+<!-- FAQ:INIZIO -->
+          <details open>
+            <summary><h3>Where is Sulmona and how do I get there?</h3></summary>
+            <div class="risposta"><p>Sulmona lies in the heart of Abruzzo, in the middle of the Peligna Valley, between the Vella stream and the Gizio river, beneath the Maiella and Morrone mountains. It is about 150 km from Rome and about 70 km from Pescara. Regional trains connect it to Pescara (about 1 hour 15 minutes) and Rome (about 2 hours 30 minutes), and TUA buses run from Rome Tiburtina.</p></div>
+          </details>
+          <details open>
+            <summary><h3>Why is Sulmona famous?</h3></summary>
+            <div class="risposta"><p>Mainly as the birthplace, in 43 BC, of the Latin poet Publius Ovidius Naso (Ovid), and for its centuries-old tradition of handmade confetti (sugared almonds), linked both to the Poor Clare nuns and to the town's historic confectioners.</p></div>
+          </details>
+          <details open>
+            <summary><h3>How much time do I need to visit Sulmona?</h3></summary>
+            <div class="risposta"><p>One day is enough for the old town: almost every stop on our itinerary is along Corso Ovidio, a few minutes' walk from the next. The <a href="#tappa-8">monumental cemetery</a> is about 2 km from the centre and best reached by car. With an extra half day you can visit the Abbey of Santo Spirito al Morrone, 5 km from the centre.</p></div>
+          </details>
+          <details open>
+            <summary><h3>When is the best time to go?</h3></summary>
+            <div class="risposta"><p>It depends on what you want to see. At Easter there are the Holy Week rites: the Good Friday procession and, on Easter Sunday, the "Madonna che scappa" (the running Madonna) in <a href="#tappa-4">Piazza Garibaldi</a>. In June there is the Cordesca, the joust for young people aged 8 to 14.</p></div>
+          </details>
+          <details open>
+            <summary><h3>Where can I buy confetti and see how they are made?</h3></summary>
+            <div class="risposta"><p>Corso Ovidio is lined with confetti shops, including the classic confetti flowers: our stop is the <a href="#tappa-6">Confetteria del Corso</a>, at number 183. To see how they are made, visit the Museum of Confectionery Art and Technology in the Pelino factory (founded in 1783), via Stazione Introdacqua 55, just outside the centre.</p></div>
+          </details>
+          <details open>
+            <summary><h3>What should I eat in Sulmona?</h3></summary>
+            <div class="risposta"><p>Besides confetti, the local symbol is Sulmona red garlic, grown in the Peligna Valley: the simplest way to taste it is on bruschetta with extra virgin olive oil. The area also produces black truffles and Montepulciano and Trebbiano d'Abruzzo wines. To take home: confetti and a braid of red garlic.</p></div>
+          </details>
+          <details open>
+            <summary><h3>What else is worth visiting?</h3></summary>
+            <div class="risposta"><p>In the town, besides the itinerary stops: the Church of Santa Maria della Tomba and the Maria Caniglia Municipal Theatre.</p></div>
+          </details>
+          <p class="faq-aggiornamento">Information updated: December 2026.</p>
+<!-- FAQ:FINE -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Chiusura: si parte -->
+    <section class="banda-orari">
+      <div class="contenitore rivela">
+        <h2>Ready to go?</h2>
+        <p>Follow the walking route straight from your phone.</p>
+        <a class="bottone chiaro link-maps" href="#" target="_blank" rel="noopener">Open the route in Google Maps</a>
+        <a class="link-sotto" href="#percorso">Review the route at a glance</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="piede">
+    <div id="nota-progetto" class="nota-progetto"></div>
+    <div class="piede-riga">
+      <p id="piede-titolo"></p>
+      <p>© <span id="anno"></span></p>
+    </div>
+  </footer>
+
+  <noscript><p class="noscript">Please enable JavaScript to view this page.</p></noscript>
+  <!-- JSONLD:INIZIO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Where is Sulmona and how do I get there?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sulmona lies in the heart of Abruzzo, in the middle of the Peligna Valley, between the Vella stream and the Gizio river, beneath the Maiella and Morrone mountains. It is about 150 km from Rome and about 70 km from Pescara. Regional trains connect it to Pescara (about 1 hour 15 minutes) and Rome (about 2 hours 30 minutes), and TUA buses run from Rome Tiburtina."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is Sulmona famous?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mainly as the birthplace, in 43 BC, of the Latin poet Publius Ovidius Naso (Ovid), and for its centuries-old tradition of handmade confetti (sugared almonds), linked both to the Poor Clare nuns and to the town's historic confectioners."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much time do I need to visit Sulmona?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One day is enough for the old town: almost every stop on our itinerary is along Corso Ovidio, a few minutes' walk from the next. The monumental cemetery is about 2 km from the centre and best reached by car. With an extra half day you can visit the Abbey of Santo Spirito al Morrone, 5 km from the centre."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When is the best time to go?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on what you want to see. At Easter there are the Holy Week rites: the Good Friday procession and, on Easter Sunday, the \"Madonna che scappa\" (the running Madonna) in Piazza Garibaldi. In June there is the Cordesca, the joust for young people aged 8 to 14."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can I buy confetti and see how they are made?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Corso Ovidio is lined with confetti shops, including the classic confetti flowers: our stop is the Confetteria del Corso, at number 183. To see how they are made, visit the Museum of Confectionery Art and Technology in the Pelino factory (founded in 1783), via Stazione Introdacqua 55, just outside the centre."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I eat in Sulmona?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Besides confetti, the local symbol is Sulmona red garlic, grown in the Peligna Valley: the simplest way to taste it is on bruschetta with extra virgin olive oil. The area also produces black truffles and Montepulciano and Trebbiano d'Abruzzo wines. To take home: confetti and a braid of red garlic."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What else is worth visiting?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the town, besides the itinerary stops: the Church of Santa Maria della Tomba and the Maria Caniglia Municipal Theatre."
+      }
+    }
+  ]
+}
+</script>
+<!-- JSONLD:FINE -->
+  <script src="leaflet.js"></script>
+  <script src="contenuti.js?v=44"></script>
+</body>
+</html>

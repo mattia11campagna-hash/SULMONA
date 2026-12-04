@@ -267,12 +267,8 @@ const CONTENUTI = {
     { quando: "Fine luglio – inizio agosto", nome: "Giostra Cavalleresca", testo: "Rinata nel 1995 dopo la sospensione seicentesca, è una spettacolare sfilata storica seguita da un'emozionante gara tra cavalieri." }
   ],
 
-  faq: [
-    { domanda: "Dove si trova Sulmona e qual è il suo contesto naturale?", risposta: "Sulmona sorge nel cuore dell'Abruzzo, al centro della Valle Peligna tra il torrente Vella e il fiume Gizio, ed è sovrastata dalle montagne della Maiella e del Morrone. È inoltre sede amministrativa del Parco Nazionale della Maiella, che offre numerose opportunità per l'escursionismo." },
-    { domanda: "Perché Sulmona è così famosa nel mondo?", risposta: "Soprattutto per aver dato i natali, nel 43 a.C., al poeta latino Publio Ovidio Nasone e per la sua secolare tradizione nella produzione artigianale dei confetti, legata sia al sapere delle monache clarisse sia alle storiche confetterie locali." },
-    { domanda: "Quali altri luoghi meritano una visita?", risposta: "Oltre alle tappe dell'itinerario: la Chiesa di Santa Maria della Tomba e il Teatro Comunale Maria Caniglia. Nei dintorni: la Badia Morronese, l'Eremo di Sant'Onofrio e il Santuario di Ercole Curino." },
-    { domanda: "Quali sono gli eventi più importanti dell'anno?", risposta: "Le celebrazioni della Settimana Santa, con la Processione del Venerdì Santo e La Madonna che scappa in piazza. In estate la Giostra Cavalleresca di Sulmona, preceduta a giugno da La Cordesca dedicata ai bambini." }
-  ],
+  // Domande frequenti: sono scritte direttamente in index.html ed en.html
+
 
   /* ---------- Nota sul progetto ---------- */
   notaProgetto: {
@@ -421,12 +417,8 @@ const CONTENUTI_EN = {
     { quando: "Late July – early August", nome: "Knights' Joust", testo: "Revived in 1995 after its 17th-century suspension, it is a spectacular historical parade followed by an exciting contest between knights." }
   ],
 
-  faq: [
-    { domanda: "Where is Sulmona and what is its natural setting?", risposta: "Sulmona lies in the heart of Abruzzo, in the middle of the Peligna Valley between the Vella stream and the Gizio river, overlooked by the Maiella and Morrone mountains. It is also the administrative seat of the Maiella National Park, which offers many hiking opportunities." },
-    { domanda: "Why is Sulmona famous worldwide?", risposta: "Above all as the birthplace, in 43 BC, of the Latin poet Publius Ovidius Naso, and for its centuries-old tradition of handmade confetti, linked both to the skill of the Poor Clare nuns and to the historic local confectioners." },
-    { domanda: "What other places are worth a visit?", risposta: "Besides the stops on the itinerary: the Church of Santa Maria della Tomba and the Maria Caniglia Municipal Theatre. In the surroundings: the Badia Morronese, the Hermitage of Sant'Onofrio and the Sanctuary of Hercules Curinus." },
-    { domanda: "What are the main events of the year?", risposta: "The Holy Week celebrations, with the Good Friday Procession and “La Madonna che scappa” in the square. In summer, the Knights' Joust of Sulmona, preceded in June by La Cordesca, the joust for children." },
-  ],
+  // Domande frequenti: sono scritte direttamente in index.html ed en.html
+
 
   notaProgetto: {
     testo: "This page is an educational project created for a university exam and is not an official website.",
@@ -477,11 +469,8 @@ const UI = {
 };
 
 /* Lingua: ?lang=en nell'indirizzo, oppure l'ultima scelta del visitatore. Predefinita: italiano. */
-const LINGUA = (() => {
-  let l = new URLSearchParams(location.search).get("lang");
-  if (!l) { try { l = localStorage.getItem("lingua"); } catch (e) {} }
-  return l === "en" ? "en" : "it";
-})();
+// Lingua: index.html è in italiano, en.html in inglese
+const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
 
 /* ==========================================================
    Costruzione della pagina
@@ -518,15 +507,7 @@ const LINGUA = (() => {
   const md = document.querySelector('meta[name="description"]'); if (md) md.content = T.descrizione;
 
   // Selettore lingua
-  document.querySelectorAll(".lingua a").forEach((a) => {
-    a.classList.toggle("attiva", a.dataset.lang === LINGUA);
-    a.addEventListener("click", (e) => {
-      e.preventDefault();
-      try { localStorage.setItem("lingua", a.dataset.lang); } catch (err) {}
-      const u = new URL(location.href); u.searchParams.set("lang", a.dataset.lang); u.hash = "";
-      location.href = u.toString();
-    });
-  });
+  document.querySelectorAll(".lingua a").forEach((a) => a.classList.toggle("attiva", a.dataset.lang === LINGUA));
   const ridotto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* Riquadro media: video, foto o segnaposto */
@@ -698,9 +679,6 @@ const LINGUA = (() => {
   $("#eventi-elenco").innerHTML = C.eventi
     .map((e) => `<article class="evento rivela"><p class="etichetta">${esc(e.quando)}</p><h4>${esc(e.nome)}</h4><p>${esc(e.testo)}</p></article>`).join("");
 
-  $("#faq-elenco").innerHTML = C.faq
-    .map((f) => `<details><summary>${esc(f.domanda)}</summary><div class="risposta"><p>${esc(f.risposta)}${
-      f.link ? ` <a href="#percorso">${T.vaiPercorso}</a>` : ""}</p></div></details>`).join("");
 
   $("#piede-titolo").textContent = `${ap.citta} · ${ap.titoloItinerario}`;
 
