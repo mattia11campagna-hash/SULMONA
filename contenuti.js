@@ -99,9 +99,9 @@ const CONTENUTI = {
         "Fondato nel 1320 come ospedale per pellegrini, unisce la chiesa barocca al palazzo gotico-rinascimentale, sede dei musei civici, affiancato dal campanile più alto della città.",
       media: {
         tipo: "foto",
-        file: "annunziata-controluce.jpg",
+        file: "annunziata-facciata.jpg",
         posizione: "50% 0%",       // inquadra la parte alta della foto (il campanile)
-        didascalia: "La facciata barocca e il campanile a vela della Santissima Annunziata in controluce"
+        didascalia: "La facciata barocca, l'orologio e il campanile a vela della Santissima Annunziata"
       }
     },
     {
@@ -326,7 +326,7 @@ const CONTENUTI_EN = {
       nome: "Santissima Annunziata Complex",
       luogo: "Civic museums",
       testo: "Founded in 1320 as a hospital for pilgrims, it combines the Baroque church with the Gothic-Renaissance palace that houses the civic museums, flanked by the tallest bell tower in the city.",
-      media: { didascalia: "The Baroque façade and bell gable of the Santissima Annunziata, backlit" }
+      media: { didascalia: "The Baroque façade, the clock and the bell gable of the Santissima Annunziata" }
     },
     {
       nome: "Piazza Garibaldi",
