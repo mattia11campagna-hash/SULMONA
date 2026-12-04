@@ -13,7 +13,7 @@ const CONTENUTI = {
     citta: "Sulmona",
     titoloItinerario: "Tempora Vitae",
     data: "19 dicembre 2026",
-    sottotitolo: "Un itinerario in 8 tappe nel cuore della Valle Peligna",
+    sottotitolo: "Un itinerario in 7 tappe nel cuore della Valle Peligna",
     // Collage di foto in apertura (se presente, sostituisce il video).
     // Computer: 3 colonne che cambiano foto a turno. Telefono: una foto alla volta.
     collage: [
@@ -41,7 +41,7 @@ const CONTENUTI = {
      Scrivi i dati al posto di "Da inserire". */
   percorso: {
     dati: [
-      { etichetta: "Tappe", valore: "8" },
+      { etichetta: "Tappe", valore: "7" },
       { etichetta: "Lunghezza", valore: "2,7 km a piedi" },
       { etichetta: "Durata", valore: "5 ore" },
       { etichetta: "Difficoltà", valore: "Facile" },
@@ -60,6 +60,7 @@ const CONTENUTI = {
   tappe: [
     {
       nome: "Statua di Ovidio",
+      latino: "Metamorphoses",                 // titolo latino della tappa (definitivo)
       pos: [42.0486735, 13.92421],            // coordinate sulla mappa
       luogo: "Piazza XX Settembre",
       tempo: "9 min",        // dal punto precedente
@@ -75,6 +76,7 @@ const CONTENUTI = {
     },
     {
       nome: "Cattedrale di San Panfilo",
+      latino: "Ortus",                 // titolo latino della tappa (definitivo)
       pos: [42.0537816, 13.9205357],            // coordinate sulla mappa
       luogo: "Sede vescovile",
       tempo: "12 min",        // dal punto precedente
@@ -90,6 +92,7 @@ const CONTENUTI = {
     },
     {
       nome: "Complesso della Santissima Annunziata",
+      latino: "Nuptiae",                 // titolo latino della tappa (definitivo)
       pos: [42.049282, 13.9234808],            // coordinate sulla mappa
       luogo: "Musei civici",
       tempo: "10 min",        // dal punto precedente
@@ -106,6 +109,7 @@ const CONTENUTI = {
     },
     {
       nome: "Piazza Garibaldi",
+      latino: "Humanitas",                 // titolo latino della tappa (definitivo)
       pos: [42.0479678, 13.9260939],            // coordinate sulla mappa
       luogo: "Già “piazza del Mercato”",
       tempo: "7 min",        // dal punto precedente
@@ -122,6 +126,7 @@ const CONTENUTI = {
     },
     {
       nome: "Monastero di Santa Chiara",
+      latino: "Memoria",                 // titolo latino della tappa (definitivo)
       pos: [42.0477082, 13.926524],            // coordinate sulla mappa
       luogo: "Museo Diocesano",
       tempo: "2 min",        // dal punto precedente
@@ -137,6 +142,7 @@ const CONTENUTI = {
     },
     {
       nome: "Antica Confetteria Del Corso",
+      latino: "Ars",                 // titolo latino della tappa (definitivo)
       pos: [42.0481114, 13.9249979],            // coordinate sulla mappa
       luogo: "Bottega storica",
       tempo: "3 min",        // dal punto precedente
@@ -152,6 +158,7 @@ const CONTENUTI = {
     },
     {
       nome: "Aperitivo",
+      sosta: true,                 // sosta senza numero tra VI e VII
       pos: [42.049644, 13.9235152],            // Italian Bar, Piazza Santissima Annunziata 2
       luogo: "Italian Bar – di fronte alla Santissima Annunziata",
       tempo: "3 min",        // dal punto precedente
@@ -166,6 +173,7 @@ const CONTENUTI = {
     },
     {
       nome: "Cimitero Monumentale",
+      latino: "Requies",                 // titolo latino della tappa (definitivo)
       pos: [42.0355781, 13.9434707],            // coordinate sulla mappa
       luogo: "Luogo della memoria",
       tempo: "15–20 min in pullman o in auto",        // dal punto precedente
@@ -234,7 +242,7 @@ const CONTENUTI = {
       voci: [
         { etichetta: "Distanza totale", valore: "Da definire" },
         { etichetta: "Durata complessiva", valore: "5 ore" },
-        { etichetta: "Numero di tappe", valore: "8, oltre al punto di ritrovo" },
+        { etichetta: "Numero di tappe", valore: "7, oltre al punto di ritrovo e alla sosta per l'aperitivo" },
         { etichetta: "Difficoltà", valore: "Facile" },
         { etichetta: "Dislivello positivo", valore: "+40 m" },
         { etichetta: "Dislivello negativo", valore: "−30 m" },
@@ -274,7 +282,7 @@ const CONTENUTI = {
   notaProgetto: {
     testo: "Questa pagina è un progetto didattico realizzato per un esame universitario e non è un sito ufficiale.",
     dettaglio: "",          // es. "Corso di … – Università di …" (facoltativo)
-    crediti: "Foto e video: tutti i diritti riservati all'autore, salvo il video della tappa 06 (Wallace Multimedia), inserito con il permesso dell'autore."
+    crediti: "Foto e video: tutti i diritti riservati all'autore, salvo il video della tappa VI · Ars (Wallace Multimedia), inserito con il permesso dell'autore."
   }
 };
 
@@ -289,7 +297,7 @@ const CONTENUTI_EN = {
   apertura: {
     titoloItinerario: "Tempora Vitae",
     data: "19 December 2026",
-    sottotitolo: "An 8-stop itinerary in the heart of the Peligna Valley",
+    sottotitolo: "A 7-stop itinerary in the heart of the Peligna Valley",
     video: { didascalia: "Entering a church in Sulmona, up to the statue of the Madonna" }
   },
 
@@ -390,7 +398,7 @@ const CONTENUTI_EN = {
       voci: [
         { etichetta: "Total distance", valore: "To be defined" },
         { etichetta: "Total duration", valore: "5 hours" },
-        { etichetta: "Number of stops", valore: "8, plus the meeting point" },
+        { etichetta: "Number of stops", valore: "7, plus the meeting point and the aperitif stop" },
         { etichetta: "Difficulty", valore: "Easy" },
         { etichetta: "Elevation gain", valore: "+40 m" },
         { etichetta: "Elevation loss", valore: "−30 m" },
@@ -422,29 +430,29 @@ const CONTENUTI_EN = {
 
   notaProgetto: {
     testo: "This page is an educational project created for a university exam and is not an official website.",
-    crediti: "Photos and videos: all rights reserved to the author, except the video of stop 06 (Wallace Multimedia), included with the author's permission."
+    crediti: "Photos and videos: all rights reserved to the author, except the video of stop VI · Ars (Wallace Multimedia), included with the author's permission."
   }
 };
 
 /* Testi fissi dell'interfaccia (pulsanti, etichette, menu) */
 const UI = {
   it: {
-    successiva: "Tappa successiva", approfondisci: "Approfondisci", infoUtili: "Info utili", portami: "Portami qui ↗",
+    successiva: "Tappa successiva", sosta: "Sosta", approfondisci: "Approfondisci", infoUtili: "Info utili", portami: "Portami qui ↗",
     orari: "Orari e biglietti ↗", orariMancanti: "Orari: link da inserire", partenza: "Partenza", arrivo: "Arrivo",
     tappa: "Tappa", leggi: "Leggi la tappa ↓", tutto: "Tutto il percorso", centro: "Centro storico",
     mappaAssente: "La mappa non è disponibile: usa il pulsante qui sotto per aprire il percorso in Google Maps.",
     mapsMancante: "Link Google Maps da inserire", vaiPercorso: "Vai al percorso", guardaYT: "Guarda su YouTube ↗", foto: "Foto", video: "Video",
     segnaposto: "Segnaposto", titoloPagina: "Itinerario",
-    descrizione: "Sulmona, la città di Ovidio e dei confetti: un itinerario in 8 tappe nel cuore della Valle Peligna."
+    descrizione: "Sulmona, la città di Ovidio e dei confetti: un itinerario in 7 tappe nel cuore della Valle Peligna."
   },
   en: {
-    successiva: "Next stop", approfondisci: "Discover more", infoUtili: "Useful info", portami: "Take me there ↗",
+    successiva: "Next stop", sosta: "Break", approfondisci: "Discover more", infoUtili: "Useful info", portami: "Take me there ↗",
     orari: "Opening hours & tickets ↗", orariMancanti: "Hours: link to be added", partenza: "Start", arrivo: "Finish",
     tappa: "Stop", leggi: "Read about this stop ↓", tutto: "Whole route", centro: "Old town",
     mappaAssente: "The map is not available: use the button below to open the route in Google Maps.",
     mapsMancante: "Google Maps link to be added", vaiPercorso: "Go to the route", guardaYT: "Watch on YouTube ↗", foto: "Photo", video: "Video",
     segnaposto: "Placeholder", titoloPagina: "Itinerary",
-    descrizione: "Sulmona, the city of Ovid and confetti: an 8-stop itinerary in the heart of the Peligna Valley.",
+    descrizione: "Sulmona, the city of Ovid and confetti: a 7-stop itinerary in the heart of the Peligna Valley.",
     // testi fissi della pagina (italiano → inglese)
     pagina: {
       "Menu": "Menu", "L'itinerario": "The itinerary", "Scopri": "Discover", "Il percorso in breve": "The route at a glance",
@@ -580,6 +588,18 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
   $("#intro-testo").textContent = C.introduzione;
   $("#intro-testo").classList.toggle("da-inserire", /^(da inserire|to be added)/i.test(C.introduzione.trim()));
 
+  /* ---------- Numerazione delle tappe (romana; la sosta non è numerata) ---------- */
+  const ROMANI = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+  let contatore = 0;
+  const S = C.tappe.map((t, i) => {
+    if (t.sosta) return { ...t, i, num: null, rom: "", id: "sosta-" + i };
+    contatore++;
+    return { ...t, i, num: contatore, rom: ROMANI[contatore - 1], id: "tappa-" + contatore };
+  });
+  const tot = contatore;
+  const totRom = ROMANI[tot - 1];
+  const titoloLat = (t) => (t.latino ? `${t.rom} · ${t.latino}` : t.nome);
+
   /* ---------- L'itinerario in breve ---------- */
   const P = C.percorso;
   const pieno = (x) => x != null && String(x).trim() !== "";
@@ -602,8 +622,8 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
     .map((d) => `<div><dt>${esc(d.etichetta)}</dt><dd>${val(d.valore)}</dd></div>`).join("");
   $("#percorso-lista").innerHTML =
     `<li class="estremo"><span class="etichetta-mini">${T.partenza}</span><span class="luogo-estremo">${val(P.partenza.luogo)}</span>${pieno(P.partenza.nota) ? `<span class="nota">${esc(P.partenza.nota)}</span>` : ""}</li>` +
-    C.tappe.map((t, i) => tratto(t.tempo, t.distanza) +
-      `<li class="fermata ${i === C.tappe.length - 1 && P.arrivo.luogo === t.nome ? "ultima" : ""}">${i === C.tappe.length - 1 && P.arrivo.luogo === t.nome ? `<span class="etichetta-mini arrivo-mini">${T.arrivo}</span>` : ""}<a href="#tappa-${i + 1}"><span class="n">${pad(i + 1)}</span><span class="t">${esc(t.nome)}</span></a><span class="azioni">${portami(t)}${linkOrari(t.orari)}</span></li>`).join("") +
+    S.map((t, i) => tratto(t.tempo, t.distanza) +
+      `<li class="fermata ${t.sosta ? "sosta" : ""} ${i === S.length - 1 && P.arrivo.luogo === t.nome ? "ultima" : ""}">${i === S.length - 1 && P.arrivo.luogo === t.nome ? `<span class="etichetta-mini arrivo-mini">${T.arrivo}</span>` : t.sosta ? `<span class="etichetta-mini arrivo-mini">${T.sosta}</span>` : ""}<a href="#${t.id}"><span class="n">${t.rom}</span><span class="t">${t.latino ? `${esc(t.nome)} <span class="luogo-lista">${esc(t.latino)}</span>` : esc(t.nome)}</span></a><span class="azioni">${portami(t)}${linkOrari(t.orari)}</span></li>`).join("") +
     (P.arrivo.luogo === C.tappe[C.tappe.length - 1].nome
       ? "" // l'arrivo coincide con l'ultima tappa: niente riga doppia
       : tratto(P.arrivo.tempo, P.arrivo.distanza) +
@@ -614,17 +634,17 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
   });
 
   /* ---------- Tappe ---------- */
-  const tot = C.tappe.length;
-  $("#tappe").innerHTML = C.tappe
-    .map((t, i) => `<article class="capitolo ${i % 2 ? "inverso" : ""}" id="tappa-${i + 1}" data-n="${i + 1}" data-nome="${esc(t.nome)}">
+  $("#tappe").innerHTML = S
+    .map((t, i) => `<article class="capitolo ${i % 2 ? "inverso" : ""} ${t.sosta ? "capitolo-sosta" : ""}" id="${t.id}" data-pos="${i + 1}" data-num="${t.sosta ? T.sosta : `${t.rom} / ${totRom}`}" data-nome="${esc(t.latino || t.nome)}">
         <div class="capitolo-media rivela-media">${media(t.media)}</div>
         <div class="capitolo-testo rivela">
-          <p class="capitolo-num"><span>${pad(i + 1)}</span><span class="di">/ ${pad(tot)}</span></p>
+          ${t.sosta ? `<p class="capitolo-num sosta-num"><span>${T.sosta}</span></p>` : `<p class="capitolo-num"><span>${t.rom}</span><span class="di">/ ${totRom}</span></p>`}
           <p class="etichetta ${da(t.luogo) ? "da-inserire" : ""}">${esc(t.luogo)}</p>
-          <h3>${esc(t.nome)}</h3>
+          <h3>${esc(t.latino || t.nome)}</h3>
+          ${t.latino ? `<p class="capitolo-luogo">${esc(t.nome)}</p>` : ""}
           <p class="${da(t.testo) ? "da-inserire" : ""}">${esc(t.testo)}</p>
           <p class="azioni-capitolo">${portami(t)}${linkOrari(t.orari)}</p>
-          ${i < tot - 1 ? `<a class="prossima" href="#tappa-${i + 2}">${T.successiva} <span aria-hidden="true">↓</span></a>` : `<a class="prossima" href="#info">${T.infoUtili} <span aria-hidden="true">↓</span></a>`}
+          ${i < S.length - 1 ? `<a class="prossima" href="#${S[i + 1].id}">${T.successiva} <span aria-hidden="true">↓</span></a>` : `<a class="prossima" href="#info">${T.infoUtili} <span aria-hidden="true">↓</span></a>`}
         </div>
       </article>`)
     .join("");
@@ -700,11 +720,11 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
       L.marker(P.partenza.pos, { icon: icona("P", "pin-partenza"), title: T.partenza }).addTo(mappa)
         .bindPopup(`<p class="pop-et">${T.partenza}</p><p class="pop-t">${esc(P.partenza.luogo)}</p>${pieno(P.partenza.nota) ? `<p class="pop-nota">${esc(P.partenza.nota)}</p>` : ""}${portami(P.partenza, "pop-link")}`);
     }
-    C.tappe.forEach((t, i) => {
+    S.forEach((t, i) => {
       if (!t.pos) return;
       punti.push(t.pos);
-      L.marker(t.pos, { icon: icona(pad(i + 1), i === C.tappe.length - 1 ? "pin-arrivo" : ""), title: t.nome }).addTo(mappa)
-        .bindPopup(`<p class="pop-et">${T.tappa} ${pad(i + 1)}</p><p class="pop-t">${esc(t.nome)}</p><a class="pop-link" href="#tappa-${i + 1}">${T.leggi}</a>${portami(t, "pop-link")}`);
+      L.marker(t.pos, { icon: icona(t.sosta ? "·" : t.rom, t.sosta ? "pin-sosta" : i === S.length - 1 ? "pin-arrivo" : ""), title: t.latino ? titoloLat(t) : t.nome }).addTo(mappa)
+        .bindPopup(`<p class="pop-et">${t.sosta ? T.sosta : `${T.tappa} ${titoloLat(t)}`}</p><p class="pop-t">${esc(t.nome)}</p><a class="pop-link" href="#${t.id}">${T.leggi}</a>${portami(t, "pop-link")}`);
     });
     L.polyline(punti, { color: "#0e0e0e", weight: 1.5, dashArray: "4 6", opacity: .8 }).addTo(mappa);
     // Vista iniziale sul centro storico; un pulsante mostra anche le tappe più lontane
@@ -736,7 +756,7 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
 
   /* ---------- Menu ---------- */
   const btn = $("#menu-btn"), menu = $("#menu");
-  $("#menu-tappe").innerHTML = C.tappe.map((t, i) => `<li><a href="#tappa-${i + 1}"><span>${pad(i + 1)}</span>${esc(t.nome)}</a></li>`).join("");
+  $("#menu-tappe").innerHTML = S.map((t) => `<li class="${t.sosta ? "menu-sosta" : ""}"><a href="#${t.id}"><span>${t.sosta ? "·" : t.rom}</span>${t.latino ? `${esc(t.nome)} <small>${esc(t.latino)}</small>` : esc(t.nome)}</a></li>`).join("");
   const chiudi = () => { menu.classList.remove("aperto"); btn.setAttribute("aria-expanded", "false"); document.body.classList.remove("bloccato"); };
   btn.addEventListener("click", () => {
     const aperto = menu.classList.toggle("aperto");
@@ -776,10 +796,9 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
   if ("IntersectionObserver" in window) {
     const ic = new IntersectionObserver((voci) => voci.forEach((v) => {
       if (v.isIntersecting) {
-        const n = +v.target.dataset.n;
-        indN.textContent = `${pad(n)} / ${pad(tot)}`;
+        indN.textContent = v.target.dataset.num;
         indNome.textContent = v.target.dataset.nome;
-        linea.style.transform = `scaleX(${n / tot})`;
+        linea.style.transform = `scaleX(${+v.target.dataset.pos / S.length})`;
       }
     }), { rootMargin: "-45% 0px -45% 0px" });
     capitoli.forEach((c) => ic.observe(c));

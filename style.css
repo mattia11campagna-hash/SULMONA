@@ -591,3 +591,18 @@ body.bloccato .barra { background: var(--bianco); color: var(--nero); border-col
 .faq summary h3 { display: inline; font: inherit; color: inherit; margin: 0; }
 .faq .risposta a { color: var(--accento); }
 .faq-aggiornamento { margin: 2rem 0 0; font-size: .8rem; color: var(--tenue); letter-spacing: .04em; }
+
+/* Titoli latini e sosta */
+.capitolo-luogo { font-family: var(--serif); font-style: italic; font-size: 1.35rem; color: var(--tenue); margin: -.9rem 0 1.4rem !important; }
+.sosta-num span { font-family: var(--sans); font-size: .8rem; letter-spacing: .24em; text-transform: uppercase; color: var(--accento); }
+.capitolo-num.sosta-num { margin-bottom: 1rem; }
+.fermata .lat { font-family: var(--serif); }
+.fermata .luogo-lista { font-family: var(--serif); font-style: italic; font-size: .8em; color: var(--accento); white-space: nowrap; margin-left: .3rem; }
+.percorso-lista .fermata.sosta::before { width: 9px; height: 9px; left: calc(-2.25rem + 3px); top: 2.7rem; background: var(--accento); border-color: var(--accento); border-radius: 50%; }
+.fermata.sosta .t { font-size: 1.2rem; }
+.pin-sosta span { width: 16px !important; height: 16px !important; border-radius: 50%; background: var(--accento); border-color: var(--accento); color: var(--bianco); font-size: 0; }
+.menu-tappe small { font-family: var(--serif); font-style: italic; font-size: .7em; color: var(--accento); margin-left: .5rem; white-space: nowrap; }
+.menu-sosta a { font-size: clamp(1.1rem, 2.4vw, 1.5rem) !important; color: var(--tenue) !important; }
+.faq .risposta ul { margin: .6rem 0 0; }
+.faq .risposta li { padding: .2rem 0 .2rem 1rem; position: relative; }
+.faq .risposta li::before { content: ""; position: absolute; left: 0; top: .95em; width: 5px; height: 1px; background: var(--tenue); }

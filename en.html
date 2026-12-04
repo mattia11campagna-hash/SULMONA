@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="leaflet.css">
-  <link rel="stylesheet" href="style.css?v=44">
+  <link rel="stylesheet" href="style.css?v=48">
   <!-- HREFLANG:INIZIO -->
   <link rel="alternate" hreflang="it" href="https://mattia11campagna-hash.github.io/SULMONA/">
   <link rel="alternate" hreflang="en" href="https://mattia11campagna-hash.github.io/SULMONA/en.html">
@@ -62,7 +62,7 @@
 
   <!-- Indicatore della tappa corrente -->
   <div id="progresso" class="progresso" aria-hidden="true">
-    <span id="progresso-n" class="progresso-n">01 / 08</span>
+    <span id="progresso-n" class="progresso-n">I / VII</span>
     <span id="progresso-nome" class="progresso-nome"></span>
     <span class="progresso-traccia"><span id="progresso-linea" class="progresso-linea"></span></span>
   </div>
@@ -171,7 +171,7 @@
             <a class="continua-su" href="#percorso">↑ Back to the route</a>
           </div>
           <nav class="continua-griglia" aria-label="Other sections">
-            <a href="#tappa-1"><span class="n">01 — 08</span><span class="t">The stops <span aria-hidden="true">↓</span></span></a>
+            <a href="#tappa-1"><span class="n">I — VII</span><span class="t">The stops <span aria-hidden="true">↓</span></span></a>
             <a href="#confetto"><span class="n">The symbol</span><span class="t">Confetti <span aria-hidden="true">↓</span></span></a>
             <a href="#eventi"><span class="n">Throughout the year</span><span class="t">Events & FAQ <span aria-hidden="true">↓</span></span></a>
           </nav>
@@ -218,6 +218,10 @@
         <div class="faq">
 <!-- FAQ:INIZIO -->
           <details open>
+            <summary><h3>What is Tempora Vitae and what are its stops?</h3></summary>
+            <div class="risposta"><p>Tempora Vitae is a walk through the streets of Sulmona devoted to rites of passage and memory: each stop is a moment of life, from birth to eternal rest. There are seven stops:</p><ul><li><a href="#tappa-1">I · Metamorphoses</a> – Statue of Publius Ovidius Naso</li><li><a href="#tappa-2">II · Ortus</a> – Cathedral of San Panfilo</li><li><a href="#tappa-3">III · Nuptiae</a> – Santissima Annunziata complex</li><li><a href="#tappa-4">IV · Humanitas</a> – Piazza Garibaldi</li><li><a href="#tappa-5">V · Memoria</a> – Monastery of Santa Chiara</li><li><a href="#tappa-6">VI · Ars</a> – Confetteria del Corso</li><li><a href="#tappa-7">VII · Requies</a> – Cemetery</li></ul></div>
+          </details>
+          <details open>
             <summary><h3>Where is Sulmona and how do I get there?</h3></summary>
             <div class="risposta"><p>Sulmona lies in the heart of Abruzzo, in the middle of the Peligna Valley, between the Vella stream and the Gizio river, beneath the Maiella and Morrone mountains. It is about 150 km from Rome and about 70 km from Pescara. Regional trains connect it to Pescara (about 1 hour 15 minutes) and Rome (about 2 hours 30 minutes), and TUA buses run from Rome Tiburtina.</p></div>
           </details>
@@ -227,7 +231,7 @@
           </details>
           <details open>
             <summary><h3>How much time do I need to visit Sulmona?</h3></summary>
-            <div class="risposta"><p>One day is enough for the old town: almost every stop on our itinerary is along Corso Ovidio, a few minutes' walk from the next. The <a href="#tappa-8">monumental cemetery</a> is about 2 km from the centre and best reached by car. With an extra half day you can visit the Abbey of Santo Spirito al Morrone, 5 km from the centre.</p></div>
+            <div class="risposta"><p>One day is enough for the old town: the first six stops of Tempora Vitae, from <a href="#tappa-1">Metamorphoses</a> to <a href="#tappa-6">Ars</a>, are on or just off Corso Ovidio, a few minutes' walk from each other. The last stop, <a href="#tappa-7">Requies</a>, is the monumental cemetery, about 2 km from the centre and best reached by car. With an extra half day you can visit the Abbey of Santo Spirito al Morrone, 5 km from the centre.</p></div>
           </details>
           <details open>
             <summary><h3>When is the best time to go?</h3></summary>
@@ -235,7 +239,7 @@
           </details>
           <details open>
             <summary><h3>Where can I buy confetti and see how they are made?</h3></summary>
-            <div class="risposta"><p>Corso Ovidio is lined with confetti shops, including the classic confetti flowers: our stop is the <a href="#tappa-6">Confetteria del Corso</a>, at number 183. To see how they are made, visit the Museum of Confectionery Art and Technology in the Pelino factory (founded in 1783), via Stazione Introdacqua 55, just outside the centre.</p></div>
+            <div class="risposta"><p>Corso Ovidio is lined with confetti shops, including the classic confetti flowers: our stop <a href="#tappa-6">VI · Ars</a> is the Confetteria del Corso, at number 183. To see how they are made, visit the Museum of Confectionery Art and Technology in the Pelino factory (founded in 1783), via Stazione Introdacqua 55, just outside the centre.</p></div>
           </details>
           <details open>
             <summary><h3>What should I eat in Sulmona?</h3></summary>
@@ -281,6 +285,14 @@
   "mainEntity": [
     {
       "@type": "Question",
+      "name": "What is Tempora Vitae and what are its stops?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tempora Vitae is a walk through the streets of Sulmona devoted to rites of passage and memory: each stop is a moment of life, from birth to eternal rest. There are seven stops: I · Metamorphoses – Statue of Publius Ovidius Naso; II · Ortus – Cathedral of San Panfilo; III · Nuptiae – Santissima Annunziata complex; IV · Humanitas – Piazza Garibaldi; V · Memoria – Monastery of Santa Chiara; VI · Ars – Confetteria del Corso; VII · Requies – Cemetery."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Where is Sulmona and how do I get there?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -300,7 +312,7 @@
       "name": "How much time do I need to visit Sulmona?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "One day is enough for the old town: almost every stop on our itinerary is along Corso Ovidio, a few minutes' walk from the next. The monumental cemetery is about 2 km from the centre and best reached by car. With an extra half day you can visit the Abbey of Santo Spirito al Morrone, 5 km from the centre."
+        "text": "One day is enough for the old town: the first six stops of Tempora Vitae, from Metamorphoses to Ars, are on or just off Corso Ovidio, a few minutes' walk from each other. The last stop, Requies, is the monumental cemetery, about 2 km from the centre and best reached by car. With an extra half day you can visit the Abbey of Santo Spirito al Morrone, 5 km from the centre."
       }
     },
     {
@@ -316,7 +328,7 @@
       "name": "Where can I buy confetti and see how they are made?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Corso Ovidio is lined with confetti shops, including the classic confetti flowers: our stop is the Confetteria del Corso, at number 183. To see how they are made, visit the Museum of Confectionery Art and Technology in the Pelino factory (founded in 1783), via Stazione Introdacqua 55, just outside the centre."
+        "text": "Corso Ovidio is lined with confetti shops, including the classic confetti flowers: our stop VI · Ars is the Confetteria del Corso, at number 183. To see how they are made, visit the Museum of Confectionery Art and Technology in the Pelino factory (founded in 1783), via Stazione Introdacqua 55, just outside the centre."
       }
     },
     {
@@ -340,6 +352,6 @@
 </script>
 <!-- JSONLD:FINE -->
   <script src="leaflet.js"></script>
-  <script src="contenuti.js?v=46"></script>
+  <script src="contenuti.js?v=48"></script>
 </body>
 </html>
