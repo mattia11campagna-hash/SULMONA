@@ -282,7 +282,8 @@ const CONTENUTI = {
   notaProgetto: {
     testo: "Questa pagina è un progetto didattico realizzato per un esame universitario e non è un sito ufficiale.",
     dettaglio: "",          // es. "Corso di … – Università di …" (facoltativo)
-    crediti: "Foto e video: tutti i diritti riservati all'autore, salvo il video della tappa VI · Ars (Wallace Multimedia), inserito con il permesso dell'autore."
+    crediti: "Fotografie © 2026 Mattia Campagna. Tutti i diritti riservati. Per l'uso contattare l'autore.",
+    video: "Video della tappa VI · Ars: Wallace Multimedia, inserito con il permesso dell'autore."
   }
 };
 
@@ -430,7 +431,8 @@ const CONTENUTI_EN = {
 
   notaProgetto: {
     testo: "This page is an educational project created for a university exam and is not an official website.",
-    crediti: "Photos and videos: all rights reserved to the author, except the video of stop VI · Ars (Wallace Multimedia), included with the author's permission."
+    crediti: "Photographs © 2026 Mattia Campagna. All rights reserved. Please contact the author before using them.",
+    video: "Video of stop VI · Ars: Wallace Multimedia, included with the author's permission."
   }
 };
 
@@ -813,7 +815,7 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
   window.addEventListener("scroll", mostraInd, { passive: true }); mostraInd();
 
   const np = C.notaProgetto;
-  $("#nota-progetto").innerHTML = [np.testo, np.dettaglio, np.crediti].filter((x) => x && x.trim())
+  $("#nota-progetto").innerHTML = [np.testo, np.dettaglio, np.crediti, np.video].filter((x) => x && x.trim())
     .map((x) => `<p>${esc(x)}</p>`).join("");
   $("#menu-nota").textContent = np.testo;
   $("#anno").textContent = new Date().getFullYear();
