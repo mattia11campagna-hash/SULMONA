@@ -416,8 +416,8 @@ body.bloccato .barra { background: var(--bianco); color: var(--nero); border-col
 .porta li { padding: .8rem 0; border-bottom: 1px solid var(--linea); font-family: var(--serif); font-size: 1.3rem; color: var(--nero); }
 .segno { display: inline-grid; place-items: center; width: 22px; height: 22px; border: 1px solid; font-size: .9rem; letter-spacing: 0; }
 .porta .etichetta::before { display: none; }
-.segno.si { color: #4f7a5c; }
-.segno.no { color: var(--accento); }
+.segno.si { color: #3f6549; }      /* era #4f7a5c: 4,7:1 sul fondo sabbia */
+.segno.no { color: #8f3448; }      /* rosa più scuro: 5,4:1 sul fondo sabbia */
 
 /* Continua: segnala che la pagina prosegue */
 .continua { margin-top: 6rem; padding-top: 2.5rem; border-top: 1px solid var(--nero); }
