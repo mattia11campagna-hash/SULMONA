@@ -17,13 +17,13 @@ const CONTENUTI = {
     // Collage di foto in apertura (se presente, sostituisce il video).
     // Computer: 3 colonne che cambiano foto a turno. Telefono: una foto alla volta.
     collage: [
-      { file: "apertura-3-fontana.jpg", posizione: "50% 45%" },
-      { file: "apertura-4-ave-maria.jpg", posizione: "50% 35%" },
-      { file: "apertura-2-piazza.jpg", posizione: "65% 60%" },
-      { file: "apertura-1-panorama.jpg", posizione: "40% 45%" },
-      { file: "apertura-5-croce.jpg", posizione: "25% 55%" },
-      { file: "apertura-7-montagna.jpg", posizione: "12% 50%" },
-      { file: "apertura-6-pax.jpg", posizione: "55% 65%" }
+      { file: "fontana-del-vecchio-sulmona.jpg", posizione: "50% 45%" },
+      { file: "santissima-annunziata-interno-sulmona.jpg", posizione: "50% 35%" },
+      { file: "chiesa-madonna-del-carmine-piazza-garibaldi-sulmona.jpg", posizione: "65% 60%" },
+      { file: "abbazia-santo-spirito-al-morrone-sulmona.jpg", posizione: "40% 45%" },
+      { file: "cimitero-monumentale-sulmona.jpg", posizione: "25% 55%" },
+      { file: "eremo-sant-onofrio-al-morrone-sulmona.jpg", posizione: "12% 50%" },
+      { file: "ingresso-cimitero-monumentale-sulmona.jpg", posizione: "55% 65%" }
     ],
     video: {
       tipo: "video",
@@ -70,7 +70,7 @@ const CONTENUTI = {
         "Inaugurata nel 1925 su progetto dello scultore Ettore Ferrari, raffigura in bronzo il celebre poeta latino nato a Sulmona, nell'atto pensoso di meditare.",
       media: {
         tipo: "foto",
-        file: "statua-ovidio-mia.jpg",
+        file: "statua-ovidio-piazza-xx-settembre-sulmona.jpg",
         didascalia: "La statua in bronzo di Ovidio in Piazza XX Settembre, con un campanile e una cupola sullo sfondo"
       }
     },
@@ -86,7 +86,7 @@ const CONTENUTI = {
         "È il principale luogo di culto della città e sede vescovile della diocesi di Sulmona-Valva. Custodisce un prezioso fonte battesimale marmoreo del XVIII secolo.",
       media: {
         tipo: "foto",
-        file: "san-panfilo-interno.jpg",
+        file: "cattedrale-san-panfilo-sulmona.jpg",
         didascalia: "Un raggio di luce all'interno della Cattedrale di San Panfilo"
       }
     },
@@ -102,7 +102,7 @@ const CONTENUTI = {
         "Fondato nel 1320 come ospedale per pellegrini, unisce la chiesa barocca al palazzo gotico-rinascimentale, sede dei musei civici, affiancato dal campanile più alto della città.",
       media: {
         tipo: "foto",
-        file: "annunziata-facciata.jpg",
+        file: "santissima-annunziata-facciata-sulmona.jpg",
         posizione: "50% 0%",       // inquadra la parte alta della foto (il campanile)
         didascalia: "La facciata barocca, l'orologio e il campanile a vela della Santissima Annunziata"
       }
@@ -119,7 +119,7 @@ const CONTENUTI = {
         "Chiamata “piazza del Mercato” fino al 1880, è la piazza principale di Sulmona, incorniciata dall'acquedotto medievale e teatro delle più importanti manifestazioni cittadine.",
       media: {
         tipo: "foto",
-        file: "piazza-garibaldi-foto.jpg?v=2",
+        file: "piazza-garibaldi-acquedotto-medievale-sulmona.jpg",
         posizione: "0% 50%",       // campanile a filo del margine sinistro
         didascalia: "Gli archi dell'acquedotto medievale in Piazza Garibaldi"
       }
@@ -136,7 +136,7 @@ const CONTENUTI = {
         "Risalente al 1269 e legato alla tradizione artistica dei confetti delle monache di clausura, ospita oggi il Museo Diocesano e il Polo Culturale Civico Diocesano.",
       media: {
         tipo: "foto",
-        file: "santa-chiara.jpg",
+        file: "monastero-santa-chiara-sulmona.jpg",
         didascalia: "L'ex Monastero di Santa Chiara visto attraverso un arco"
       }
     },
@@ -184,7 +184,7 @@ const CONTENUTI = {
         "Luogo simbolico della memoria collettiva cittadina, raccoglie monumenti funerari e architetture che raccontano la storia delle famiglie e della comunità sulmonese.",
       media: {
         tipo: "foto",
-        file: "cimitero.jpg",
+        file: "cimitero-monumentale-sulmona-2.jpg",
         didascalia: "Una colonnina in ferro battuto e la grande croce del Cimitero Monumentale"
       }
     }
@@ -264,7 +264,7 @@ const CONTENUTI = {
     punti: [],
     media: {
       tipo: "foto",
-      file: "confetto-stelle.jpg",
+      file: "antica-confetteria-del-corso-sulmona.jpg",
       didascalia: "Fiori rossi composti con i confetti, con foglie di carta verde"
     }
   },
