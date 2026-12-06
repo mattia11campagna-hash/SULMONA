@@ -66,8 +66,13 @@ const CONTENUTI = {
       tempo: "9 min",        // dal punto precedente
       distanza: "550 m",
       orari: null,
-      testo:
-        "Inaugurata nel 1925 su progetto dello scultore Ettore Ferrari, raffigura in bronzo il celebre poeta latino nato a Sulmona, nell'atto pensoso di meditare.",
+      titolo: "Statua di Ovidio e le metamorfosi dell'uomo a Sulmona",
+      testo: [
+        "La statua di Publio Ovidio Nasone, realizzata in bronzo da Ettore Ferrari, è collocata in Piazza XX Settembre; venne inaugurata il 30 aprile 1925 alla presenza del re Vittorio Emanuele III. La statua sottolinea il profondo legame tra il poeta e la sua città natale.",
+        "Publio Ovidio Nasone nacque a Sulmona nel 43 a.C. e morì intorno al 17-18 d.C.",
+        "Studiò a Roma dove frequentò gli ambienti culturali e letterari. La sua opera principale è le Metamorfosi. Nel poema il tema principale è la trasformazione dell'identità individuale continuamente soggetta a evoluzioni, esperienze e cambiamenti. Anche l'essere umano attraverso le diverse fasi della vita – la nascita, la scoperta del mondo, degli altri e dell'amore, la maturità, la vecchiaia e infine la morte – vive una continua metamorfosi.",
+        "Proprio per questo il nostro viaggio a Sulmona inizia da qui!"
+      ],
       media: {
         tipo: "foto",
         file: "statua-ovidio-piazza-xx-settembre-sulmona.jpg",
@@ -82,8 +87,11 @@ const CONTENUTI = {
       tempo: "12 min",        // dal punto precedente
       distanza: "700 m",
       orari: null,
-      testo:
-        "È il principale luogo di culto della città e sede vescovile della diocesi di Sulmona-Valva. Custodisce un prezioso fonte battesimale marmoreo del XVIII secolo.",
+      titolo: "La Cattedrale di San Panfilo: nascita, battesimo e ingresso nella comunità",
+      testo: [
+        "La Cattedrale di San Panfilo, edificata nell'VIII secolo e situata nella parte settentrionale della città, è dedicata a San Panfilo, vescovo e patrono di Sulmona. È considerata il più antico tempio cittadino e rappresenta la chiesa madre della diocesi di Sulmona-Valva.",
+        "A causa degli eventi sismici verificatisi nel corso dei secoli, la Cattedrale è stata ricostruita conservando la struttura medievale e aggiungendo elementi barocchi. All'esterno, nella parte inferiore si trova il pregevole portale gotico realizzato nel 1391 da Nicola Salvitti. Al suo interno si trova la cripta, uno degli ambienti più antichi e suggestivi della Cattedrale, dove sono custodite le reliquie di San Panfilo. Nella cattedrale domina il Battistero, collocato all'inizio della navata sinistra e realizzato nel 1757 dallo scultore napoletano Giuseppe Bastianelli. Per i sulmonesi esso fino agli inizi del Novecento era l'unico luogo della diocesi in cui si celebrava il sacramento del battesimo, primo sacramento cristiano e importante rito di passaggio che segna l'ingresso del nuovo nato nella comunità."
+      ],
       media: {
         tipo: "foto",
         file: "cattedrale-san-panfilo-sulmona.jpg",
@@ -322,13 +330,23 @@ const CONTENUTI_EN = {
   tappe: [
     {
       nome: "Statue of Ovid",
-      testo: "Unveiled in 1925 and designed by the sculptor Ettore Ferrari, this bronze statue portrays the famous Latin poet born in Sulmona, caught in a moment of thoughtful meditation.",
+      titolo: "The Statue of Ovid and the metamorphoses of humankind in Sulmona",
+      testo: [
+        "The statue of Publius Ovidius Naso, cast in bronze by Ettore Ferrari, stands in Piazza XX Settembre; it was unveiled on 30 April 1925 in the presence of King Victor Emmanuel III. The statue underlines the deep bond between the poet and his hometown.",
+        "Publius Ovidius Naso was born in Sulmona in 43 BC and died around AD 17–18.",
+        "He studied in Rome, where he moved in cultural and literary circles. His major work is the Metamorphoses. The poem's main theme is the transformation of individual identity, constantly subject to evolution, experience and change. Human beings, too, through the different stages of life – birth, the discovery of the world, of others and of love, maturity, old age and finally death – live through a continuous metamorphosis.",
+        "That is exactly why our journey through Sulmona begins here!"
+      ],
       media: { didascalia: "The bronze statue of Ovid in Piazza XX Settembre, with a bell tower and a dome in the background" }
     },
     {
       nome: "Cathedral of San Panfilo",
       luogo: "Episcopal see",
-      testo: "The city's main place of worship and episcopal see of the Diocese of Sulmona-Valva. It houses a precious 18th-century marble baptismal font.",
+      titolo: "The Cathedral of San Panfilo: birth, baptism and entry into the community",
+      testo: [
+        "The Cathedral of San Panfilo, built in the 8th century in the northern part of the town, is dedicated to Saint Pamphilus, bishop and patron saint of Sulmona. It is considered the town's oldest place of worship and is the mother church of the Diocese of Sulmona-Valva.",
+        "Because of the earthquakes that struck over the centuries, the Cathedral was rebuilt, keeping its medieval structure and adding Baroque elements. On the outside, in the lower part, is the fine Gothic portal made in 1391 by Nicola Salvitti. Inside is the crypt, one of the oldest and most evocative parts of the Cathedral, where the relics of Saint Pamphilus are kept. The Baptistery dominates the cathedral: it stands at the start of the left aisle and was made in 1757 by the Neapolitan sculptor Giuseppe Bastianelli. Until the early 20th century it was the only place in the diocese where the people of Sulmona celebrated baptism, the first Christian sacrament and an important rite of passage marking the newborn's entry into the community."
+      ],
       media: { didascalia: "A ray of light inside the Cathedral of San Panfilo" }
     },
     {
@@ -645,8 +663,8 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
           ${t.sosta ? `<p class="capitolo-num sosta-num" aria-hidden="true"><span>${T.sosta}</span></p>` : `<p class="capitolo-num" aria-hidden="true"><span>${t.rom}</span><span class="di">/ ${totRom}</span></p>`}
           <p class="etichetta ${da(t.luogo) ? "da-inserire" : ""}">${esc(t.luogo)}</p>
           <h3>${esc(t.latino || t.nome)}</h3>
-          ${t.latino ? `<p class="capitolo-luogo">${esc(t.nome)}</p>` : ""}
-          <p class="${da(t.testo) ? "da-inserire" : ""}">${esc(t.testo)}</p>
+          ${t.latino ? `<p class="capitolo-luogo">${esc(t.titolo || t.nome)}</p>` : ""}
+          <div class="capitolo-corpo">${(Array.isArray(t.testo) ? t.testo : [t.testo]).map((x) => `<p class="${da(x) ? "da-inserire" : ""}">${esc(x)}</p>`).join("")}</div>
           <p class="azioni-capitolo">${portami(t)}${linkOrari(t.orari)}</p>
           ${i < CAP.length - 1 ? `<a class="prossima" href="#${CAP[i + 1].id}">${T.successiva} <span aria-hidden="true">↓</span></a>` : `<a class="prossima" href="#info">${T.infoUtili} <span aria-hidden="true">↓</span></a>`}
         </div>
