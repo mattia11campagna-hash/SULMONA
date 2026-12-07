@@ -50,7 +50,7 @@ const CONTENUTI = {
       { etichetta: "Pendenza massima", valore: "Circa 8%" },
       { etichetta: "Altitudine", valore: "385–407 m s.l.m." }
     ],
-    partenza: { luogo: "Villa Comunale – Viale Roosevelt, 17", nota: "Qui ci lascia il pullman: è il punto di inizio del percorso per tutti, sia per chi parte da Teramo sia per chi parte da Pescara.", pos: [42.0529098, 13.9210634] },
+    partenza: { luogo: "Villa Comunale – Viale Roosevelt, 17", nota: "Ritrovo comune per tutto il gruppo: qui scenderà chi arriva in pullman dall'Università di Teramo e qui convergerà chi arriva in auto o in autonomia, da dove partirà l'escursione.", pos: [42.0529098, 13.9210634] },
     arrivo: { luogo: "Cimitero Monumentale", nota: "", tempo: "", distanza: "" }, // l'arrivo coincide con l'ultima tappa
     // percorso completo (sul telefono Google apre solo alcune tappe intermedie)
     mapsUrl: "https://www.google.com/maps/dir/Villa+Comunale,+Viale+Roosevelt,+17,+67039+Sulmona+AQ/Statua+di+Ovidio,+Piazza+20+Settembre,+67039+Sulmona+AQ/Cattedrale+di+San+Panfilo,+Viale+Giacomo+Matteotti,+67039+Sulmona+AQ/Complesso+della+Santissima+Annunziata,+Corso+Ovidio,+231,+67039+Sulmona+AQ/Piazza+Garibaldi,+67039+Sulmona+AQ/Uscita+Pedonale+Parcheggio+Coperto+%22Santa+Chiara%22,+Piazza+Giuseppe+Garibaldi,+54,+67039+Sulmona+AQ/Corso+Ovidio,+183,+67039+Sulmona+AQ/Italian+Bar,+Piazza+Santissima+Annunziata,+2,+67039+Sulmona+AQ/Cimitero,+SR487,+1,+67039+Sulmona+AQ/@42.0446953,13.9216606,15z/data=!3m1!4b1!4m58!4m57!1m5!1m1!1s0x133040874fa3826b:0x33f455697cf61564!2m2!1d13.9210634!2d42.0529098!1m5!1m1!1s0x1330407ce600cf33:0xeff0533ba4649be4!2m2!1d13.92421!2d42.0486735!1m5!1m1!1s0x1330408732fe3e7f:0x9e8afeacabeee3af!2m2!1d13.9205357!2d42.0537816!1m5!1m1!1s0x1330407cdb09997f:0x70dc9b48714c9a28!2m2!1d13.9234808!2d42.049282!1m5!1m1!1s0x1330406334e777e7:0x66b0b7778e4832f3!2m2!1d13.9260939!2d42.0479678!1m5!1m1!1s0x13304100695212ef:0xf119497e88f70a77!2m2!1d13.926524!2d42.0477082!1m5!1m1!1s0x1330407cc6fffa3f:0x64213d84da32b34e!2m2!1d13.9249979!2d42.0481114!1m5!1m1!1s0x1330411db1a4fced:0xc30010f332d5ddb4!2m2!1d13.9235152!2d42.049644!1m5!1m1!1s0x133041abef70a13f:0x3e2297018dffcd06!2m2!1d13.9434707!2d42.0355781!2m1!10b1!3e2",
@@ -329,7 +329,7 @@ const CONTENUTI_EN = {
       { etichetta: "Maximum gradient", valore: "About 8%" },
       { etichetta: "Altitude", valore: "385–407 m a.s.l." }
     ],
-    partenza: { nota: "This is where the coach drops us off: the starting point of the route for everyone, whether departing from Teramo or from Pescara." },
+    partenza: { nota: "Common meeting point for the whole group: those arriving by coach from the University of Teramo will get off here, and those arriving by car or on their own will gather here too. The excursion starts from here." },
     arrivo: { luogo: "Monumental Cemetery" }
   },
 
@@ -473,7 +473,7 @@ const CONTENUTI_EN = {
 const UI = {
   it: {
     successiva: "Tappa successiva", sosta: "Sosta", approfondisci: "Approfondisci", infoUtili: "Info utili", portami: "Portami qui ↗",
-    orari: "Orari e biglietti ↗", orariMancanti: "Orari: link da inserire", partenza: "Partenza", arrivo: "Arrivo",
+    orari: "Orari e biglietti ↗", orariMancanti: "Orari: link da inserire", partenza: "Punto di incontro e partenza", arrivo: "Arrivo",
     tappa: "Tappa", leggi: "Leggi la tappa ↓", tutto: "Tutto il percorso", centro: "Centro storico",
     mappaAssente: "La mappa non è disponibile: usa il pulsante qui sotto per aprire il percorso in Google Maps.",
     mapsMancante: "Link Google Maps da inserire", vaiPercorso: "Vai al percorso", guardaYT: "Guarda su YouTube ↗", foto: "Foto", video: "Video",
@@ -482,7 +482,7 @@ const UI = {
   },
   en: {
     successiva: "Next stop", sosta: "Break", approfondisci: "Discover more", infoUtili: "Useful info", portami: "Take me there ↗",
-    orari: "Opening hours & tickets ↗", orariMancanti: "Hours: link to be added", partenza: "Start", arrivo: "Finish",
+    orari: "Opening hours & tickets ↗", orariMancanti: "Hours: link to be added", partenza: "Meeting and starting point", arrivo: "Finish",
     tappa: "Stop", leggi: "Read about this stop ↓", tutto: "Whole route", centro: "Old town",
     mappaAssente: "The map is not available: use the button below to open the route in Google Maps.",
     mapsMancante: "Google Maps link to be added", vaiPercorso: "Go to the route", guardaYT: "Watch on YouTube ↗", foto: "Photo", video: "Video",
