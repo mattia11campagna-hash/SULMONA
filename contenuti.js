@@ -106,8 +106,10 @@ const CONTENUTI = {
       tempo: "10 min",        // dal punto precedente
       distanza: "550 m",
       orari: null,
-      testo:
-        "Fondato nel 1320 come ospedale per pellegrini, unisce la chiesa barocca al palazzo gotico-rinascimentale, sede dei musei civici, affiancato dal campanile più alto della città.",
+      titolo: "Complesso della SS. Annunziata: il matrimonio",
+      testo: [
+        "Il complesso dedicato alla SS. Annunziata è composto dalla chiesa fondata nel 1320 e dal palazzo annesso. Della chiesa originaria non rimangono tracce, poiché anch’essa fu colpita dal sisma del 1706. La facciata, completamente ricostruita dopo il 1706, è strutturata su due colonne; il campanile, alto 65,50 metri, ha una pianta quadrata e si sviluppa su due piani, ciascuno con finestre bifore su ogni lato. L’interno della chiesa è suddiviso in tre navate, con transetto non pronunciato e tre absidi; la cupola resta visibile all’aperto e funge direttamente da copertura dell’edificio – caso unico a Sulmona. La chiesa della SS. Annunziata è molto apprezzata dai sulmonesi e tanti di loro la scelgono per celebrare il sacramento del matrimonio. Le basi del matrimonio cattolico vennero stabilite nel 1215 durante il concilio Lateranense IV, mentre il matrimonio civile fu istituito in Francia nel 1791 durante la rivoluzione."
+      ],
       media: {
         tipo: "foto",
         file: "santissima-annunziata-facciata-sulmona.jpg",
@@ -123,8 +125,10 @@ const CONTENUTI = {
       tempo: "7 min",        // dal punto precedente
       distanza: "350 m",
       orari: null,
-      testo:
-        "Chiamata “piazza del Mercato” fino al 1880, è la piazza principale di Sulmona, incorniciata dall'acquedotto medievale e teatro delle più importanti manifestazioni cittadine.",
+      titolo: "Piazza Garibaldi, generazioni che si incontrano, comunità che crescono",
+      testo: [
+        "La piazza è da sempre luogo d'incontro, di scambio e di relazioni, per tutte le generazioni; una piazza viva è una comunità che vive. Piazza Garibaldi, la piazza principale di Sulmona è una tra le più grandi d’Italia, in passato era nota come Piazza del mercato. Il lato ovest della Piazza è attraversato dall’acquedotto Svevo, composto da tre tronchi, per dirottare le acque del fiume Gizio all’interno della città. All’ultimo tronco è collegata la Fontana del Vecchio, realizzata nel 1474, che si aggancia al Corso Ovidio. Il centro della piazza è occupato da una grande fontana monumentale ottocentesca costruita su di una vasca ottagonale al cui centro si erge una scogliera tufacea che sorregge il tronco di una colonna. Tuttora Piazza Garibaldi ospita il tradizionale mercato cittadino ogni 2 settimane e le più importanti manifestazioni religiose e tradizionali: la Madonna che scappa, la domenica di Pasqua e la Giostra Cavalleresca, l’ultima settimana di luglio. Piazza Garibaldi racconta storie di mercanti, cavalieri, riti religiosi, incontri e antiche tradizioni, restando da sempre il cuore pulsante del paese."
+      ],
       media: {
         tipo: "foto",
         file: "piazza-garibaldi-acquedotto-medievale-sulmona.jpg",
@@ -140,8 +144,10 @@ const CONTENUTI = {
       tempo: "2 min",        // dal punto precedente
       distanza: "160 m",
       orari: null,
-      testo:
-        "Risalente al 1269 e legato alla tradizione artistica dei confetti delle monache di clausura, ospita oggi il Museo Diocesano e il Polo Culturale Civico Diocesano.",
+      titolo: "Monastero e Chiesa di Santa Chiara",
+      testo: [
+        "Il monastero di Santa Chiara, situato sul lato sud occidentale di Piazza Garibaldi, è stato fondato tra il 1260 e il 1269. Il monastero comprende la chiesa, una cappella interna, il campanile, il convento a due piani, il parlatorio e alcune case. Le suore, oltre a dedicarsi alla preghiera, si impegnavano in attività artigianali come la produzione artistica di confetti, che fin dal Quattrocento ha reso celebre la città di Sulmona. La facciata della chiesa di Santa Chiara è incorniciata da lesene binate su un alto basamento in pietra e rifinita ad intonaco; il portale realizzato in pietra lavorata secondo forme barocche è arricchito da un timpano curvo con al centro un medaglione in pietra ellittica; sopra il portale si apre una grande finestra rettangolare. Lungo le pareti laterali sono disposti sei coretti in legno intagliato e dorato, riservati alle monache di clausura, protetti da fitte grate che permettevano loro di assistere alle celebrazioni liturgiche senza essere viste dai fedeli. Tra le mura del monastero di Santa Chiara le suore clarisse iniziarono a lavorare la mandorla e lo zucchero, inventando l’arte di creare i fiori di confetto. Questa tradizione non fa parte solo del passato ma è presente ancora oggi: il nostro itinerario prosegue, infatti, verso la Confetteria del Corso."
+      ],
       media: {
         tipo: "foto",
         file: "monastero-santa-chiara-sulmona.jpg",
@@ -352,19 +358,28 @@ const CONTENUTI_EN = {
     {
       nome: "Santissima Annunziata Complex",
       luogo: "Civic museums",
-      testo: "Founded in 1320 as a hospital for pilgrims, it combines the Baroque church with the Gothic-Renaissance palace that houses the civic museums, flanked by the tallest bell tower in the city.",
+      titolo: "The Santissima Annunziata complex: marriage",
+      testo: [
+        "The Santissima Annunziata complex is made up of the church, founded in 1320, and the adjoining palace. Nothing remains of the original church, since it too was struck by the earthquake of 1706. The façade, entirely rebuilt after 1706, is arranged on two columns; the bell tower, 65.50 metres high, has a square plan and rises over two storeys, each with mullioned windows on every side. The interior has three naves, a shallow transept and three apses; the dome remains visible from outside and serves directly as the building's roof – a unique case in Sulmona. The church of the Santissima Annunziata is much loved by the people of Sulmona, and many of them choose it for the sacrament of marriage. The foundations of Catholic marriage were laid in 1215 at the Fourth Lateran Council, while civil marriage was introduced in France in 1791, during the Revolution."
+      ],
       media: { didascalia: "The Baroque façade, the clock and the bell gable of the Santissima Annunziata" }
     },
     {
       nome: "Piazza Garibaldi",
       luogo: "Formerly the “Market Square”",
-      testo: "Called the “Market Square” until 1880, it is Sulmona's main square, framed by the medieval aqueduct and home to the city's most important events.",
+      titolo: "Piazza Garibaldi: generations meeting, communities growing",
+      testo: [
+        "The square has always been a place of meeting, exchange and relationships for every generation; a lively square is a living community. Piazza Garibaldi, Sulmona's main square, is one of the largest in Italy and was once known as the Market Square. Its west side is crossed by the Swabian aqueduct, made up of three sections, which diverted the waters of the Gizio river into the town. The last section is connected to the Fontana del Vecchio, built in 1474, which adjoins Corso Ovidio. The centre of the square is occupied by a large 19th-century monumental fountain, built on an octagonal basin with a tufa rock rising in the middle that supports the shaft of a column. Piazza Garibaldi still hosts the traditional town market every two weeks and the most important religious and traditional events: the Madonna che scappa on Easter Sunday and the Knights' Joust in the last week of July. Piazza Garibaldi tells stories of merchants, knights, religious rites, encounters and ancient traditions, and has always been the beating heart of the town."
+      ],
       media: { didascalia: "The arches of the medieval aqueduct in Piazza Garibaldi" }
     },
     {
       nome: "Monastery of Santa Chiara",
       luogo: "Diocesan Museum",
-      testo: "Dating back to 1269 and linked to the cloistered nuns' artistic tradition of confetti, it now houses the Diocesan Museum and the Civic-Diocesan Cultural Centre.",
+      titolo: "The Monastery and Church of Santa Chiara",
+      testo: [
+        "The Monastery of Santa Chiara, on the south-west side of Piazza Garibaldi, was founded between 1260 and 1269. It includes the church, an inner chapel, the bell tower, the two-storey convent, the parlour and some houses. Besides devoting themselves to prayer, the nuns took up crafts such as the artistic making of confetti, which since the 15th century has made Sulmona famous. The façade of the church of Santa Chiara is framed by paired pilasters on a high stone base and finished in plaster; the portal, in stone worked in Baroque forms, is enriched by a curved tympanum with an elliptical stone medallion at its centre; above the portal opens a large rectangular window. Along the side walls are six carved and gilded wooden choir lofts reserved for the cloistered nuns, screened by dense grilles that allowed them to follow the liturgy without being seen by the faithful. Within the walls of the Monastery of Santa Chiara the Poor Clare nuns began working almonds and sugar, inventing the art of making confetti flowers. This tradition is not just part of the past but lives on today: in fact, our itinerary continues to the Confetteria del Corso."
+      ],
       media: { didascalia: "The former Monastery of Santa Chiara seen through an arch" }
     },
     {
