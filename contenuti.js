@@ -633,6 +633,13 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
   });
   const tot = contatore;
   const totRom = ROMANI[tot - 1];
+  // Colori delle tappe: sfumatura dal rosa chiaro (I) al bordeaux (VII), "la vita che scorre".
+  // Per ogni colore il testo (nero o bianco) ha un contrasto di almeno 4,5:1.
+  const COLORI = [
+    ["#f3c9d1", "#0e0e0e"], ["#e9a3b1", "#0e0e0e"], ["#d97b90", "#0e0e0e"], ["#cb6580", "#0e0e0e"],
+    ["#a23e53", "#ffffff"], ["#7e2c3f", "#ffffff"], ["#561c2a", "#ffffff"]
+  ];
+  S.forEach((t) => { if (t.num) [t.colore, t.coloreTesto] = COLORI[(t.num - 1) % COLORI.length]; });
   const titoloLat = (t) => (t.latino ? `${t.rom} · ${t.latino}` : t.nome);
 
   /* ---------- L'itinerario in breve ---------- */
@@ -658,7 +665,7 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
   $("#percorso-lista").innerHTML =
     `<li class="estremo"><span class="etichetta-mini">${T.partenza}</span><span class="luogo-estremo">${val(P.partenza.luogo)}</span>${pieno(P.partenza.nota) ? `<span class="nota">${esc(P.partenza.nota)}</span>` : ""}</li>` +
     S.map((t, i) => tratto(t.tempo, t.distanza) +
-      `<li ${t.sosta ? `id="${t.id}"` : ""} class="fermata ${t.sosta ? "sosta" : ""} ${i === S.length - 1 && P.arrivo.luogo === t.nome ? "ultima" : ""}">${i === S.length - 1 && P.arrivo.luogo === t.nome ? `<span class="etichetta-mini arrivo-mini">${T.arrivo}</span>` : t.sosta ? `<span class="etichetta-mini arrivo-mini">${T.sosta}</span>` : ""}<a href="#${t.id}"><span class="n">${t.rom}</span><span class="t">${t.latino ? `${esc(t.nome)} <span class="luogo-lista">${esc(t.latino)}</span>` : esc(t.nome)}</span></a><span class="azioni">${portami(t)}${linkOrari(t.orari)}</span></li>`).join("") +
+      `<li ${t.sosta ? `id="${t.id}"` : ""}${t.colore ? ` style="--c:${t.colore}"` : ""} class="fermata ${t.sosta ? "sosta" : ""} ${i === S.length - 1 && P.arrivo.luogo === t.nome ? "ultima" : ""}">${i === S.length - 1 && P.arrivo.luogo === t.nome ? `<span class="etichetta-mini arrivo-mini">${T.arrivo}</span>` : t.sosta ? `<span class="etichetta-mini arrivo-mini">${T.sosta}</span>` : ""}<a href="#${t.id}"><span class="n">${t.rom}</span><span class="t">${t.latino ? `${esc(t.nome)} <span class="luogo-lista">${esc(t.latino)}</span>` : esc(t.nome)}</span></a><span class="azioni">${portami(t)}${linkOrari(t.orari)}</span></li>`).join("") +
     (P.arrivo.luogo === C.tappe[C.tappe.length - 1].nome
       ? "" // l'arrivo coincide con l'ultima tappa: niente riga doppia
       : tratto(P.arrivo.tempo, P.arrivo.distanza) +
@@ -750,7 +757,7 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
     }).addTo(mappa);
     const lato = window.innerWidth < 820 ? 24 : 30;
-    const icona = (testo, cls) => L.divIcon({ className: "pin " + cls, html: `<span>${testo}</span>`, iconSize: [lato, lato], iconAnchor: [lato / 2, lato / 2], popupAnchor: [0, -lato / 2 - 1] });
+    const icona = (testo, cls, t) => L.divIcon({ className: "pin " + cls, html: `<span${t && t.colore ? ` style="background:${t.colore};color:${t.coloreTesto}"` : ""}>${testo}</span>`, iconSize: [lato, lato], iconAnchor: [lato / 2, lato / 2], popupAnchor: [0, -lato / 2 - 1] });
     const punti = [];
     if (P.partenza.pos) {
       punti.push(P.partenza.pos);
@@ -760,7 +767,7 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
     S.forEach((t, i) => {
       if (!t.pos) return;
       punti.push(t.pos);
-      L.marker(t.pos, { icon: icona(t.sosta ? "" : t.rom, t.sosta ? "pin-sosta" : i === S.length - 1 ? "pin-arrivo" : ""), title: t.latino ? titoloLat(t) : t.nome }).addTo(mappa)
+      L.marker(t.pos, { icon: icona(t.sosta ? "" : t.rom, t.sosta ? "pin-sosta" : "pin-tappa", t), title: t.latino ? titoloLat(t) : t.nome }).addTo(mappa)
         .bindPopup(`<p class="pop-et">${t.sosta ? T.sosta : `${T.tappa} ${titoloLat(t)}`}</p><p class="pop-t">${esc(t.nome)}</p>${t.sosta ? "" : `<a class="pop-link" href="#${t.id}">${T.leggi}</a>`}${portami(t, "pop-link")}`);
     });
     L.polyline(punti, { color: "#0e0e0e", weight: 1.5, dashArray: "4 6", opacity: .8 }).addTo(mappa);

@@ -616,3 +616,8 @@ body.bloccato .barra { background: var(--bianco); color: var(--nero); border-col
 /* Itinerario in breve: titolo latino sopra, nome del luogo sotto */
 .fermata .t { display: flex; flex-direction: column; }
 .fermata .t .luogo-lista { order: -1; margin: 0 0 .1rem !important; font-size: .75em; }
+
+/* Colori delle tappe (mappa ed elenco) */
+.pin-tappa span { border-color: #0e0e0e; }
+.pin-tappa:hover span { filter: brightness(.9); }
+.percorso-lista .fermata[style*="--c"]::before { background: var(--c) !important; border-color: #0e0e0e !important; }
