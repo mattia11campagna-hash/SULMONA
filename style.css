@@ -623,3 +623,26 @@ body.bloccato .barra { background: var(--bianco); color: var(--nero); border-col
 .percorso-lista .fermata[style*="--c"]::before { background: var(--c) !important; border-color: #0e0e0e !important; }
 /* Capitoli: titolo latino in corsivo rosso, come nell'itinerario in breve */
 .capitolo h3 { color: var(--accento); font-style: italic; }
+
+/* ==========================================================
+   Fasce colorate (dicembre 2026)
+   Itinerario in breve rosa chiarissimo, tappe alternate bianco/beige, Info utili salvia
+   ========================================================== */
+.percorso { background: #f9eef0; border-top: 0; }
+.itinerario { border-top: 0; }
+.capitolo {
+  width: auto; margin: 0; border-bottom: 0;
+  padding-left: max(1.5rem, calc((100% - 1240px) / 2));
+  padding-right: max(1.5rem, calc((100% - 1240px) / 2));
+}
+#tappe .capitolo:nth-child(odd) { background: var(--bianco); }
+#tappe .capitolo:nth-child(even) { background: var(--carta); }
+.info { --sabbia: #e9ece5; --sabbia-linea: rgba(40, 55, 40, .16); background: #e9ece5; }
+.info .etichetta, .info .scendi, .scheda-voci dt { color: #4d5a4d; }
+.info .continua-griglia a { background: var(--bianco); }
+@media (max-width: 820px) {
+  .capitolo, .capitolo.inverso { padding-left: 0; padding-right: 0; }
+}
+/* Evita lo scorrimento orizzontale causato dalle animazioni delle foto */
+html, body { overflow-x: clip; }
+.capitolo-media, .rivela-media { overflow: hidden; }
