@@ -621,3 +621,5 @@ body.bloccato .barra { background: var(--bianco); color: var(--nero); border-col
 .pin-tappa span { border-color: #0e0e0e; }
 .pin-tappa:hover span { filter: brightness(.9); }
 .percorso-lista .fermata[style*="--c"]::before { background: var(--c) !important; border-color: #0e0e0e !important; }
+/* Capitoli: titolo latino in corsivo rosso, come nell'itinerario in breve */
+.capitolo h3 { color: var(--accento); font-style: italic; }
