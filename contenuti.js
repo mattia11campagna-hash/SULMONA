@@ -13,7 +13,7 @@ const CONTENUTI = {
     citta: "Sulmona",
     titoloItinerario: "Tempora Vitae",
     data: "19 dicembre 2026",
-    sottotitolo: "Un itinerario in 7 tappe nel cuore della Valle Peligna",
+    sottotitolo: "I riti di passaggio e memoria tra le vie di Sulmona",
     // Collage di foto in apertura (se presente, sostituisce il video).
     // Computer: 3 colonne che cambiano foto a turno. Telefono: una foto alla volta.
     collage: [
@@ -312,7 +312,7 @@ const CONTENUTI_EN = {
   apertura: {
     titoloItinerario: "Tempora Vitae",
     data: "19 December 2026",
-    sottotitolo: "A 7-stop itinerary in the heart of the Peligna Valley",
+    sottotitolo: "Rites of passage and memory through the streets of Sulmona",
     video: { didascalia: "Entering a church in Sulmona, up to the statue of the Madonna" }
   },
 
