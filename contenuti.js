@@ -743,7 +743,7 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
   if (iu.scheda) {
     $("#scheda-titolo").textContent = iu.scheda.titolo;
     $("#scheda-voci").innerHTML = iu.scheda.gruppi
-      .map((g) => `<div class="tab-gruppo"><h4 class="gr-tit">${esc(g.titolo)}</h4><table class="tab-scheda"><tbody>${g.voci
+      .map((g) => `<div class="tab-gruppo"><h3 class="gr-tit">${esc(g.titolo)}</h3><table class="tab-scheda"><tbody>${g.voci
         .map((v) => `<tr><th scope="row">${esc(v.etichetta)}</th><td class="${/^(da definire|to be defined)/i.test(v.valore) || da(v.valore) ? "da-inserire" : ""}">${esc(v.valore)}</td></tr>`).join("")}</tbody></table></div>`).join("");
   }
   $("#info-portare").innerHTML = iu.portare.filter(pieno).map(voce).join("");
@@ -774,15 +774,16 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
     const lato = window.innerWidth < 820 ? 24 : 30;
     const icona = (testo, cls, t) => L.divIcon({ className: "pin " + cls, html: `<span${t && t.colore ? ` style="background:${t.colore};color:${t.coloreTesto}"` : ""}>${testo}</span>`, iconSize: [lato, lato], iconAnchor: [lato / 2, lato / 2], popupAnchor: [0, -lato / 2 - 1] });
     const punti = [];
+    const segnaposti = [];   // per allontanare i quadratini che si sovrappongono
     if (P.partenza.pos) {
       punti.push(P.partenza.pos);
-      L.marker(P.partenza.pos, { icon: icona("P", "pin-partenza"), title: T.partenza }).addTo(mappa)
+      L.marker(P.partenza.pos, { icon: icona("P", "pin-partenza"), title: T.partenza }).addTo(mappa).on("add", function () { segnaposti.push(this); }).fire("add")
         .bindPopup(`<p class="pop-et">${T.partenza}</p><p class="pop-t">${esc(P.partenza.luogo)}</p>${pieno(P.partenza.nota) ? `<p class="pop-nota">${esc(P.partenza.nota)}</p>` : ""}${portami(P.partenza, "pop-link")}`);
     }
     S.forEach((t, i) => {
       if (!t.pos) return;
       punti.push(t.pos);
-      L.marker(t.pos, { icon: icona(t.sosta ? "" : t.rom, t.sosta ? "pin-sosta" : "pin-tappa", t), title: t.latino ? titoloLat(t) : t.nome }).addTo(mappa)
+      L.marker(t.pos, { icon: icona(t.sosta ? "" : t.rom, t.sosta ? "pin-sosta" : "pin-tappa", t), title: t.latino ? titoloLat(t) : t.nome }).addTo(mappa).on("add", function () { segnaposti.push(this); }).fire("add")
         .bindPopup(`<p class="pop-et">${t.sosta ? T.sosta : `${T.tappa} ${titoloLat(t)}`}</p><p class="pop-t">${esc(t.nome)}</p>${t.sosta ? "" : `<a class="pop-link" href="#${t.id}">${T.leggi}</a>`}${portami(t, "pop-link")}`);
     });
     L.polyline(punti, { color: "#0e0e0e", weight: 1.5, dashArray: "4 6", opacity: .8 }).addTo(mappa);
@@ -791,7 +792,34 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
     const centro = punti.filter((pt) => !lontano(pt, punti[1] || punti[0]));
     const vistaCentro = () => mappa.fitBounds(L.latLngBounds(centro), { padding: [40, 40], maxZoom: 17 });
     const vistaTutto = () => mappa.fitBounds(L.latLngBounds(punti), { padding: [36, 36] });
+    // Allontana i quadratini troppo vicini, così ognuno resta facile da toccare (almeno 24 px liberi)
+    const separa = () => {
+      const pos = segnaposti.map((m) => mappa.latLngToLayerPoint(m.getLatLng()));
+      const off = pos.map(() => L.point(0, 0));
+      const minimo = lato + 6;
+      for (let giro = 0; giro < 40; giro++) {
+        let mosso = false;
+        for (let a = 0; a < pos.length; a++) for (let b = a + 1; b < pos.length; b++) {
+          const pa = pos[a].add(off[a]), pb = pos[b].add(off[b]);
+          let dx = pb.x - pa.x, dy = pb.y - pa.y;
+          if (Math.abs(dx) >= minimo || Math.abs(dy) >= minimo) continue;
+          if (dx === 0 && dy === 0) dx = 1;
+          const d = Math.hypot(dx, dy), spinta = (minimo - Math.max(Math.abs(dx), Math.abs(dy))) / 2 + 1;
+          off[a] = off[a].subtract(L.point(dx / d * spinta, dy / d * spinta));
+          off[b] = off[b].add(L.point(dx / d * spinta, dy / d * spinta));
+          mosso = true;
+        }
+        if (!mosso) break;
+      }
+      segnaposti.forEach((m, k) => {
+        const el = m.getElement(); if (!el) return;
+        el.style.marginLeft = `${-lato / 2 + off[k].x}px`;
+        el.style.marginTop = `${-lato / 2 + off[k].y}px`;
+      });
+    };
+    mappa.on("zoomend", separa);
     vistaCentro();
+    separa();
     if (centro.length < punti.length) {
       const Ctrl = L.Control.extend({
         onAdd() {
