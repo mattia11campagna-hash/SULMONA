@@ -646,3 +646,8 @@ body.bloccato .barra { background: var(--bianco); color: var(--nero); border-col
 /* Evita lo scorrimento orizzontale causato dalle animazioni delle foto */
 html, body { overflow-x: clip; }
 .capitolo-media, .rivela-media { overflow: hidden; }
+
+/* FAQ: domande in grassetto per distinguerle dalle risposte */
+.faq summary { font-weight: 600; }
+.faq summary h3 { font-weight: 600; }
+.faq .risposta { color: var(--testo); }
