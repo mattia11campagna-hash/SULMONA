@@ -253,19 +253,26 @@ const CONTENUTI = {
     nonPortare: ["Borse e zaini ingombranti.", "Oggetti non necessari.", "Attrezzature inutilmente pesanti.", "Scarpe con il tacco o calzature poco adatte alla camminata."],
     scheda: {
       titolo: "Scheda tecnica dell'itinerario",
-      voci: [
-        { etichetta: "Distanza totale", valore: "Da definire" },
-        { etichetta: "Durata complessiva", valore: "5 ore" },
-        { etichetta: "Numero di tappe", valore: "7, oltre al punto di ritrovo e alla sosta per l'aperitivo" },
-        { etichetta: "Difficoltà", valore: "Facile" },
-        { etichetta: "Dislivello positivo", valore: "+40 m" },
-        { etichetta: "Dislivello negativo", valore: "−30 m" },
-        { etichetta: "Profilo altimetrico", valore: "Quasi pianeggiante" },
-        { etichetta: "Pendenza massima", valore: "Circa 8%" },
-        { etichetta: "Altitudine minima", valore: "385 m s.l.m." },
-        { etichetta: "Altitudine massima", valore: "407 m s.l.m." },
-        { etichetta: "Modalità di fruizione", valore: "A piedi" },
-        { etichetta: "Periodo consigliato", valore: "Tutto l'anno, salvo condizioni meteorologiche avverse" }
+      // Tabelle per argomento: ogni gruppo ha un titolo e le sue voci
+      gruppi: [
+        { titolo: "Il percorso", voci: [
+          { etichetta: "Distanza totale", valore: "Da definire" },
+          { etichetta: "Durata complessiva", valore: "5 ore" },
+          { etichetta: "Numero di tappe", valore: "7, oltre al punto di ritrovo e alla sosta per l'aperitivo" },
+          { etichetta: "Modalità di fruizione", valore: "A piedi" }
+        ] },
+        { titolo: "Altimetria", voci: [
+          { etichetta: "Dislivello positivo", valore: "+40 m" },
+          { etichetta: "Dislivello negativo", valore: "−30 m" },
+          { etichetta: "Profilo altimetrico", valore: "Quasi pianeggiante" },
+          { etichetta: "Pendenza massima", valore: "Circa 8%" },
+          { etichetta: "Altitudine minima", valore: "385 m s.l.m." },
+          { etichetta: "Altitudine massima", valore: "407 m s.l.m." }
+        ] },
+        { titolo: "Difficoltà e periodo", voci: [
+          { etichetta: "Difficoltà", valore: "Facile" },
+          { etichetta: "Periodo consigliato", valore: "Tutto l'anno, salvo condizioni meteorologiche avverse" }
+        ] }
       ]
     }
   },
@@ -429,19 +436,26 @@ const CONTENUTI_EN = {
     nonPortare: ["Bulky bags and backpacks.", "Unnecessary items.", "Needlessly heavy equipment.", "High heels or footwear unsuitable for walking."],
     scheda: {
       titolo: "Itinerary fact sheet",
-      voci: [
-        { etichetta: "Total distance", valore: "To be defined" },
-        { etichetta: "Total duration", valore: "5 hours" },
-        { etichetta: "Number of stops", valore: "7, plus the meeting point and the aperitif stop" },
-        { etichetta: "Difficulty", valore: "Easy" },
-        { etichetta: "Elevation gain", valore: "+40 m" },
-        { etichetta: "Elevation loss", valore: "−30 m" },
-        { etichetta: "Elevation profile", valore: "Almost flat" },
-        { etichetta: "Maximum gradient", valore: "About 8%" },
-        { etichetta: "Minimum altitude", valore: "385 m a.s.l." },
-        { etichetta: "Maximum altitude", valore: "407 m a.s.l." },
-        { etichetta: "Way to visit", valore: "On foot" },
-        { etichetta: "Recommended period", valore: "All year round, weather permitting" }
+      // Tabelle per argomento: ogni gruppo ha un titolo e le sue voci
+      gruppi: [
+        { titolo: "The route", voci: [
+          { etichetta: "Total distance", valore: "To be defined" },
+          { etichetta: "Total duration", valore: "5 hours" },
+          { etichetta: "Number of stops", valore: "7, plus the meeting point and the aperitif stop" },
+          { etichetta: "Way to visit", valore: "On foot" }
+        ] },
+        { titolo: "Elevation", voci: [
+          { etichetta: "Elevation gain", valore: "+40 m" },
+          { etichetta: "Elevation loss", valore: "−30 m" },
+          { etichetta: "Elevation profile", valore: "Almost flat" },
+          { etichetta: "Maximum gradient", valore: "About 8%" },
+          { etichetta: "Minimum altitude", valore: "385 m a.s.l." },
+          { etichetta: "Maximum altitude", valore: "407 m a.s.l." }
+        ] },
+        { titolo: "Difficulty and season", voci: [
+          { etichetta: "Difficulty", valore: "Easy" },
+          { etichetta: "Recommended period", valore: "All year round, weather permitting" }
+        ] }
       ]
     }
   },
@@ -728,8 +742,9 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
   $("#info-escursione").innerHTML = blocco(iu.escursione);
   if (iu.scheda) {
     $("#scheda-titolo").textContent = iu.scheda.titolo;
-    $("#scheda-voci").innerHTML = iu.scheda.voci
-      .map((v) => `<div><dt>${esc(v.etichetta)}</dt><dd class="${/^(da definire|to be defined)/i.test(v.valore) || da(v.valore) ? "da-inserire" : ""}">${esc(v.valore)}</dd></div>`).join("");
+    $("#scheda-voci").innerHTML = iu.scheda.gruppi
+      .map((g) => `<div class="tab-gruppo"><h4 class="gr-tit">${esc(g.titolo)}</h4><table class="tab-scheda"><tbody>${g.voci
+        .map((v) => `<tr><th scope="row">${esc(v.etichetta)}</th><td class="${/^(da definire|to be defined)/i.test(v.valore) || da(v.valore) ? "da-inserire" : ""}">${esc(v.valore)}</td></tr>`).join("")}</tbody></table></div>`).join("");
   }
   $("#info-portare").innerHTML = iu.portare.filter(pieno).map(voce).join("");
   $("#info-non-portare").innerHTML = iu.nonPortare.filter(pieno).map(voce).join("");
