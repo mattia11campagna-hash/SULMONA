@@ -669,6 +669,7 @@ html, body { overflow-x: clip; }
 .pin-sosta span { width: 24px !important; height: 24px !important; }
 .leaflet-marker-icon.pin-sosta { display: grid; place-items: center; }
 
-/* Benvenuti su più paragrafi */
+/* Benvenuti su più paragrafi: testo più piccolo e righe più ariose */
+.intro-testo { font-size: clamp(1.2rem, 2vw, 1.6rem); line-height: 1.5; max-width: 34em; font-weight: 400; }
 .intro-testo p { margin: 0; }
 .intro-testo p + p { margin-top: .9em; }
