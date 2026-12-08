@@ -668,3 +668,7 @@ html, body { overflow-x: clip; }
 .da-inserire, .info .da-inserire, .partecipa .da-inserire { opacity: 1; color: #67635d; }
 .pin-sosta span { width: 24px !important; height: 24px !important; }
 .leaflet-marker-icon.pin-sosta { display: grid; place-items: center; }
+
+/* Benvenuti su più paragrafi */
+.intro-testo p { margin: 0; }
+.intro-testo p + p { margin-top: .9em; }

@@ -34,8 +34,12 @@ const CONTENUTI = {
   },
 
   /* ---------- Introduzione all'itinerario ---------- */
-  // Testo di benvenuto: da inserire quando sarà approvato (finché inizia con "Da inserire" compare in grigio)
-  introduzione: "Da inserire: testo di benvenuto.",
+  // Testo di benvenuto (definitivo): un elemento per paragrafo
+  introduzione: [
+    "Benvenuti a Sulmona, antica colonia romana e affascinante città dell'Abruzzo, situata nella Valle Peligna, ai piedi della Majella. Grazie al suo ricco patrimonio artistico, architettonico e culturale la città attrae migliaia di visitatori ogni anno. Tempora Vitae è un viaggio attraverso le tappe che scandiscono l'esistenza umana e Sulmona ne è lo scenario. Il filo conduttore che tiene insieme il percorso sono le metamorfosi di Ovidio, che ci ricordano che vivere significa trasformarsi e proprio dalla statua di Ovidio, in piazza XX Settembre, l'itinerario ha inizio.",
+    "Le diverse tappe del percorso rinviano ad altrettante tappe della vita umana e ad alcuni riti che le rappresentano: la Cattedrale di San Panfilo (la nascita); SS. Annunziata (il matrimonio); Piazza Garibaldi (la socialità e la vita di comunità). Si passerà, poi, ad un prodotto simbolo di Sulmona che scandisce tutti i momenti salienti della vita dell'uomo: il confetto. Si visiteranno, quindi, il Monastero di Santa Chiara, che nel passato ha dato impulso a quest'«arte», e, poi, la Confetteria del Corso, per assistere alla nascita dei fiori di confetto. Il nostro itinerario si chiude al Cimitero monumentale di Sulmona (la morte), dove ogni vita ha fine; ma ogni storia lascia una traccia destinata a permanere nel tempo.",
+    "Che il viaggio abbia inizio!"
+  ],
 
   /* ---------- L'itinerario in breve (da completare) ----------
      Scrivi i dati al posto di "Da inserire". */
@@ -194,8 +198,10 @@ const CONTENUTI = {
       distanza: "2,5 km",
       mezzo: "auto",               // ultimo tratto in pullman/auto: "Portami qui" apre il percorso in auto
       orari: null,
-      testo:
-        "Luogo simbolico della memoria collettiva cittadina, raccoglie monumenti funerari e architetture che raccontano la storia delle famiglie e della comunità sulmonese.",
+      titolo: "Il Cimitero monumentale di Sulmona: la morte",
+      testo: [
+        "Il nostro itinerario si conclude al Cimitero monumentale di Sulmona, che rappresenta la conclusione del ciclo della vita umana; il visitatore è invitato a riflettere sul rapporto tra la fine dell'esistenza e la permanenza della memoria. Il Cimitero di Sulmona si sviluppa al di fuori delle mura cittadine e rappresenta un importante patrimonio storico, architettonico e artistico. La sua architettura è caratterizzata da cappelle funerarie, monumenti sepolcrali e strutture commemorative, edificate secondo gli stili di diverse epoche. Ulteriore elemento di interesse è il sacrario di guerra austro-ungarico, legato agli eventi della Prima guerra mondiale; qui furono sepolti i prigionieri. La storia e il patrimonio culturale conservano la memoria del passato e trasmettono agli uomini del presente quanto è stato prodotto e costruito dalle generazioni che ci hanno preceduto. Tocca a noi preservarne la memoria e trasmetterla, a nostra volta, alle generazioni future."
+      ],
       media: {
         tipo: "foto",
         file: "cimitero-monumentale-sulmona-2.jpg",
@@ -323,7 +329,11 @@ const CONTENUTI_EN = {
     video: { didascalia: "Entering a church in Sulmona, up to the statue of the Madonna" }
   },
 
-  introduzione: "To be added: welcome text.",
+  introduzione: [
+    "Welcome to Sulmona, an ancient Roman colony and a fascinating town in Abruzzo, set in the Peligna Valley at the foot of the Majella. Thanks to its rich artistic, architectural and cultural heritage, the town attracts thousands of visitors every year. Tempora Vitae is a journey through the stages that mark human existence, with Sulmona as its setting. The thread that holds the route together is Ovid's Metamorphoses, which remind us that to live is to change: and it is at the statue of Ovid, in Piazza XX Settembre, that the itinerary begins.",
+    "Each stop on the route stands for a stage of human life and for some of the rites that represent it: the Cathedral of San Panfilo (birth); the Santissima Annunziata (marriage); Piazza Garibaldi (social life and community). We then move on to a product that is a symbol of Sulmona and marks every important moment of a person's life: the confetto. We will visit the Monastery of Santa Chiara, which in the past gave new life to this «art», and then the Confetteria del Corso, to watch confetti flowers being made. Our itinerary ends at the Monumental Cemetery of Sulmona (death), where every life comes to an end; yet every story leaves a trace that is meant to last through time.",
+    "Let the journey begin!"
+  ],
 
   percorso: {
     dati: [
@@ -405,7 +415,10 @@ const CONTENUTI_EN = {
       nome: "Monumental Cemetery",
       tempo: "15–20 min by coach or car", distanza: "2.5 km",
       luogo: "A place of memory",
-      testo: "A symbolic place of the city's collective memory, gathering funerary monuments and architecture that tell the story of Sulmona's families and community.",
+      titolo: "The Monumental Cemetery of Sulmona: death",
+      testo: [
+        "Our itinerary ends at the Monumental Cemetery of Sulmona, which stands for the close of the cycle of human life; visitors are invited to reflect on the relationship between the end of existence and the endurance of memory. The cemetery lies outside the town walls and is an important historical, architectural and artistic heritage site. Its architecture features funerary chapels, tombs and commemorative structures, built in the styles of different periods. Another point of interest is the Austro-Hungarian war memorial, linked to the events of the First World War, where prisoners were buried. History and cultural heritage keep the memory of the past alive and hand down to the people of today what earlier generations produced and built. It is up to us to preserve that memory and pass it on, in turn, to future generations."
+      ],
       media: { didascalia: "A wrought-iron post and the large cross of the Monumental Cemetery" }
     }
   ],
@@ -634,8 +647,9 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
   }
 
   /* ---------- Introduzione ---------- */
-  $("#intro-testo").textContent = C.introduzione;
-  $("#intro-testo").classList.toggle("da-inserire", /^(da inserire|to be added)/i.test(C.introduzione.trim()));
+  const intro = [].concat(C.introduzione);
+  $("#intro-testo").innerHTML = intro.map((p) => `<p>${esc(p)}</p>`).join("");
+  $("#intro-testo").classList.toggle("da-inserire", /^(da inserire|to be added)/i.test(String(intro[0]).trim()));
 
   /* ---------- Numerazione delle tappe (romana; la sosta non è numerata) ---------- */
   const ROMANI = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
