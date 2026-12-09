@@ -37,6 +37,12 @@ const CONTENUTI = {
   // Fasce video a tutta larghezza (mute, in loop), ognuna subito dopo la tappa indicata in «dopoTappa»
   fasceVideo: [
     {
+      dopoTappa: 2,
+      file: "video/facciata-cattedrale-san-panfilo-sulmona.mp4",
+      poster: "video/facciata-cattedrale-san-panfilo-sulmona.jpg",
+      didascalia: "La facciata e il portale gotico della Cattedrale di San Panfilo"
+    },
+    {
       dopoTappa: 3,
       file: "video/ingresso-chiesa-madonna-sulmona.mp4",
       poster: "video/ingresso-chiesa-madonna-sulmona.jpg",
@@ -342,7 +348,10 @@ const CONTENUTI_EN = {
     video: { didascalia: "Entering a church in Sulmona, up to the statue of the Madonna" }
   },
 
-  fasceVideo: [{ didascalia: "Entering the church of the Santissima Annunziata, up to the statue of the Madonna" }],
+  fasceVideo: [
+    { didascalia: "The façade and Gothic portal of the Cathedral of San Panfilo" },
+    { didascalia: "Entering the church of the Santissima Annunziata, up to the statue of the Madonna" }
+  ],
 
   introduzione: [
     "Welcome to Sulmona, an ancient Roman colony and a fascinating town in Abruzzo, set in the Peligna Valley at the foot of the Majella. Thanks to its rich artistic, architectural and cultural heritage, the town attracts thousands of visitors every year. Tempora Vitae is a journey through the stages that mark human existence, with Sulmona as its setting. The thread that holds the route together is Ovid's Metamorphoses, which remind us that to live is to change: and it is at the statue of Ovid, in Piazza XX Settembre, that the itinerary begins.",
