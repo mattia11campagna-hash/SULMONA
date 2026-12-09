@@ -118,7 +118,7 @@ const CONTENUTI = {
       ],
       media: {
         tipo: "foto",
-        file: "santissima-annunziata-facciata-sulmona.jpg",
+        file: "santissima-annunziata-facciata-sulmona.jpg?v=2",
         posizione: "50% 0%",       // inquadra la parte alta della foto (il campanile)
         didascalia: "La facciata barocca, l'orologio e il campanile a vela della Santissima Annunziata"
       }
