@@ -34,6 +34,16 @@ const CONTENUTI = {
     }
   },
 
+  // Fasce video a tutta larghezza (mute, in loop), ognuna subito dopo la tappa indicata in «dopoTappa»
+  fasceVideo: [
+    {
+      dopoTappa: 3,
+      file: "video/ingresso-chiesa-madonna-sulmona.mp4",
+      poster: "video/ingresso-chiesa-madonna-sulmona.jpg",
+      didascalia: "L'ingresso nella chiesa della Santissima Annunziata fino alla statua della Madonna"
+    }
+  ],
+
   /* ---------- Introduzione all'itinerario ---------- */
   // Testo di benvenuto (definitivo): un elemento per paragrafo
   introduzione: [
@@ -332,6 +342,8 @@ const CONTENUTI_EN = {
     video: { didascalia: "Entering a church in Sulmona, up to the statue of the Madonna" }
   },
 
+  fasceVideo: [{ didascalia: "Entering the church of the Santissima Annunziata, up to the statue of the Madonna" }],
+
   introduzione: [
     "Welcome to Sulmona, an ancient Roman colony and a fascinating town in Abruzzo, set in the Peligna Valley at the foot of the Majella. Thanks to its rich artistic, architectural and cultural heritage, the town attracts thousands of visitors every year. Tempora Vitae is a journey through the stages that mark human existence, with Sulmona as its setting. The thread that holds the route together is Ovid's Metamorphoses, which remind us that to live is to change: and it is at the statue of Ovid, in Piazza XX Settembre, that the itinerary begins.",
     "Each stop on the route stands for a stage of human life and for some of the rites that represent it: the Cathedral of San Panfilo (birth); the Santissima Annunziata (marriage); Piazza Garibaldi (social life and community). We then move on to a product that is a symbol of Sulmona and marks every important moment of a person's life: the confetto. We will visit the Monastery of Santa Chiara, which in the past gave new life to this «art», and then the Confetteria del Corso, to watch confetti flowers being made. Our itinerary ends at the Monumental Cemetery of Sulmona (death), where every life comes to an end; yet every story leaves a trace that is meant to last through time.",
@@ -503,7 +515,7 @@ const CONTENUTI_EN = {
 /* Testi fissi dell'interfaccia (pulsanti, etichette, menu) */
 const UI = {
   it: {
-    successiva: "Tappa successiva", sosta: "Sosta", approfondisci: "Approfondisci", infoUtili: "Info utili", portami: "Portami qui ↗",
+    successiva: "Tappa successiva", sosta: "Sosta", approfondisci: "Approfondisci", infoUtili: "Info utili", portami: "Portami qui ↗", pausaVideo: "Metti in pausa il video", avviaVideo: "Avvia il video",
     orari: "Orari e biglietti ↗", orariMancanti: "Orari: link da inserire", partenza: "Punto di incontro e partenza", arrivo: "Arrivo",
     tappa: "Tappa", leggi: "Leggi la tappa ↓", tutto: "Tutto il percorso", centro: "Centro storico",
     mappaAssente: "La mappa non è disponibile: usa il pulsante qui sotto per aprire il percorso in Google Maps.",
@@ -512,7 +524,7 @@ const UI = {
     descrizione: "Sulmona, la città di Ovidio e dei confetti: un itinerario in 7 tappe nel cuore della Valle Peligna."
   },
   en: {
-    successiva: "Next stop", sosta: "Break", approfondisci: "Discover more", infoUtili: "Useful info", portami: "Take me there ↗",
+    successiva: "Next stop", sosta: "Break", approfondisci: "Discover more", infoUtili: "Useful info", portami: "Take me there ↗", pausaVideo: "Pause the video", avviaVideo: "Play the video",
     orari: "Opening hours & tickets ↗", orariMancanti: "Hours: link to be added", partenza: "Meeting and starting point", arrivo: "Finish",
     tappa: "Stop", leggi: "Read about this stop ↓", tutto: "Whole route", centro: "Old town",
     mappaAssente: "The map is not available: use the button below to open the route in Google Maps.",
@@ -732,6 +744,34 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
         </div>
       </article>`)
     .join("");
+  /* ---------- Fasce video dopo alcune tappe: partono quando sono sullo schermo, pulsante pausa ---------- */
+  (C.fasceVideo || []).filter((f) => f && f.file).forEach((FV) => {
+    const dopo = document.getElementById(`tappa-${FV.dopoTappa}`);
+    if (!dopo) return;
+    const box = document.createElement("section");
+    box.className = "fascia-video";
+    box.setAttribute("aria-label", FV.didascalia);
+    box.innerHTML = `<video muted loop playsinline preload="none" poster="${esc(FV.poster || "")}" aria-label="${esc(FV.didascalia)}"><source src="${esc(FV.file)}" type="video/mp4"></video>
+      <p class="fv-did">${esc(FV.didascalia)}</p>
+      <button type="button" class="fv-pausa" aria-pressed="false"><span class="fv-icona" aria-hidden="true"></span><span class="fv-testo">${T.pausaVideo}</span></button>`;
+    dopo.after(box);
+    const v = box.querySelector("video"), btn = box.querySelector(".fv-pausa");
+    let fermoUtente = ridotto;               // chi chiede meno animazioni vede l'immagine ferma
+    const stato = () => {
+      box.classList.toggle("in-pausa", v.paused);
+      btn.querySelector(".fv-testo").textContent = v.paused ? T.avviaVideo : T.pausaVideo;
+      btn.setAttribute("aria-pressed", String(v.paused));
+    };
+    v.addEventListener("play", stato); v.addEventListener("pause", stato);
+    btn.addEventListener("click", () => { if (v.paused) { fermoUtente = false; v.play().catch(() => {}); } else { fermoUtente = true; v.pause(); } });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((voci) => voci.forEach((x) => {
+        if (x.isIntersecting && !fermoUtente) v.play().catch(() => {}); else if (!x.isIntersecting) v.pause();
+      }), { threshold: 0.35 }).observe(box);
+    }
+    stato();
+  });
+
   $("#anche-citta").innerHTML = C.prosegui.ancheInCitta.map((x) => `<li>${esc(x)}</li>`).join("");
   $("#dintorni").innerHTML = C.prosegui.neiDintorni.map((x) => `<li>${esc(x)}</li>`).join("");
 
