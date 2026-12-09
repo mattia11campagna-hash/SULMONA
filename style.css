@@ -628,7 +628,7 @@ body.bloccato .barra { background: var(--bianco); color: var(--nero); border-col
    Fasce colorate (dicembre 2026)
    Itinerario in breve rosa chiarissimo, tappe alternate bianco/beige, Info utili salvia
    ========================================================== */
-.percorso { background: #f9eef0; border-top: 0; }
+.percorso { background: #f6f0ee; border-top: 0; }   /* rosa cipria, più chiaro e polveroso (era #f9eef0) */
 .itinerario { border-top: 0; }
 .capitolo {
   width: auto; margin: 0; border-bottom: 0;
