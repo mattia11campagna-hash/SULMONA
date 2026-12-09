@@ -99,7 +99,7 @@ const CONTENUTI = {
       ],
       media: {
         tipo: "foto",
-        file: "fonte-battesimale-cattedrale-san-panfilo-sulmona.jpg",
+        file: "fonte-battesimale-cattedrale-san-panfilo-sulmona.jpg?v=2",
         intera: true,              // foto intera, senza ritagli
         didascalia: "Il fonte battesimale della Cattedrale di San Panfilo"
       }
