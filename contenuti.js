@@ -47,6 +47,18 @@ const CONTENUTI = {
       file: "video/ingresso-chiesa-madonna-sulmona.mp4",
       poster: "video/ingresso-chiesa-madonna-sulmona.jpg",
       didascalia: "L'ingresso nella chiesa della Santissima Annunziata fino alla statua della Madonna"
+    },
+    {
+      dopoTappa: 5,
+      file: "video/facciata-chiesa-santa-chiara-sulmona.mp4",
+      poster: "video/facciata-chiesa-santa-chiara-sulmona.jpg",
+      didascalia: "La facciata della chiesa di Santa Chiara"
+    },
+    {
+      dopoTappa: 7,
+      file: "video/viale-cimitero-monumentale-sulmona.mp4",
+      poster: "video/viale-cimitero-monumentale-sulmona.jpg",
+      didascalia: "Un viale del Cimitero Monumentale di Sulmona"
     }
   ],
 
@@ -350,7 +362,9 @@ const CONTENUTI_EN = {
 
   fasceVideo: [
     { didascalia: "The façade and Gothic portal of the Cathedral of San Panfilo" },
-    { didascalia: "Entering the church of the Santissima Annunziata, up to the statue of the Madonna" }
+    { didascalia: "Entering the church of the Santissima Annunziata, up to the statue of the Madonna" },
+    { didascalia: "The façade of the church of Santa Chiara" },
+    { didascalia: "An avenue in the Monumental Cemetery of Sulmona" }
   ],
 
   introduzione: [
