@@ -100,6 +100,7 @@ const CONTENUTI = {
       media: {
         tipo: "foto",
         file: "fonte-battesimale-cattedrale-san-panfilo-sulmona.jpg",
+        intera: true,              // foto intera, senza ritagli
         didascalia: "Il fonte battesimale della Cattedrale di San Panfilo"
       }
     },
@@ -599,7 +600,8 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
     }
     if (m.file) {
       const pos = m.posizione ? ` style="object-position:${esc(m.posizione)}"` : "";
-      return `<figure class="media ${extra}"><img src="${esc(m.file)}" alt="" loading="lazy"${pos}><figcaption>${did}</figcaption></figure>`;
+      // intera: true = la foto si vede tutta, senza ritagli
+      return `<figure class="media ${extra}${m.intera ? " intera" : ""}"><img src="${esc(m.file)}" alt="" loading="lazy"${pos}><figcaption>${did}</figcaption></figure>`;
     }
     const etichetta = m.tipo === "video" ? T.video : T.foto;
     return `<figure class="media segnaposto ${m.tipo === "video" ? "is-video" : ""} ${extra}" role="img" aria-label="${T.segnaposto}: ${did}">

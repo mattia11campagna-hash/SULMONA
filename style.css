@@ -673,3 +673,7 @@ html, body { overflow-x: clip; }
 .intro-testo { font-size: clamp(1.2rem, 2vw, 1.6rem); line-height: 1.5; max-width: 34em; font-weight: 400; }
 .intro-testo p { margin: 0; }
 .intro-testo p + p { margin-top: .9em; }
+
+/* Foto da mostrare intera, senza ritagli (media con intera: true) */
+.media.intera img,
+.capitolo-media .media.intera img { aspect-ratio: auto; height: auto; min-height: 0; object-fit: contain; }
