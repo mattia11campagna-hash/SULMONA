@@ -632,8 +632,8 @@ body.bloccato .barra { background: var(--bianco); color: var(--nero); border-col
 .itinerario { border-top: 0; }
 .capitolo {
   width: auto; margin: 0; border-bottom: 0;
-  padding-left: max(1.5rem, calc(100% - 620px));
-  padding-right: max(1.5rem, calc(100% - 620px));
+  padding-left: max(1.5rem, calc((100% - 1240px) / 2));
+  padding-right: max(1.5rem, calc((100% - 1240px) / 2));
 }
 #tappe .capitolo:nth-child(odd) { background: var(--bianco); }
 #tappe .capitolo:nth-child(even) { background: var(--carta); }
