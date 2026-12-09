@@ -37,6 +37,13 @@ const CONTENUTI = {
   // Fasce video a tutta larghezza (mute, in loop), ognuna subito dopo la tappa indicata in «dopoTappa»
   fasceVideo: [
     {
+      dopoTappa: 1,
+      verticale: true,              // video girato in verticale: sul computer si vede intero al centro
+      file: "video/statua-ovidio-piazza-xx-settembre-sulmona.mp4",
+      poster: "video/statua-ovidio-piazza-xx-settembre-sulmona.jpg",
+      didascalia: "La statua di Ovidio in Piazza XX Settembre"
+    },
+    {
       dopoTappa: 2,
       file: "video/facciata-cattedrale-san-panfilo-sulmona.mp4",
       poster: "video/facciata-cattedrale-san-panfilo-sulmona.jpg",
@@ -349,6 +356,7 @@ const CONTENUTI_EN = {
   },
 
   fasceVideo: [
+    { didascalia: "The statue of Ovid in Piazza XX Settembre" },
     { didascalia: "The façade and Gothic portal of the Cathedral of San Panfilo" },
     { didascalia: "Entering the church of the Santissima Annunziata, up to the statue of the Madonna" }
   ],
@@ -758,8 +766,9 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
     const dopo = document.getElementById(`tappa-${FV.dopoTappa}`);
     if (!dopo) return;
     const box = document.createElement("section");
-    box.className = "fascia-video";
+    box.className = "fascia-video" + (FV.verticale ? " verticale" : "");
     box.setAttribute("aria-label", FV.didascalia);
+    if (FV.verticale && FV.poster) box.style.setProperty("--poster", `url("${FV.poster}")`);   // sfondo sfocato ai lati
     box.innerHTML = `<video muted loop playsinline preload="none" poster="${esc(FV.poster || "")}" aria-label="${esc(FV.didascalia)}"><source src="${esc(FV.file)}" type="video/mp4"></video>
       <p class="fv-did">${esc(FV.didascalia)}</p>
       <button type="button" class="fv-pausa" aria-pressed="false"><span class="fv-icona" aria-hidden="true"></span><span class="fv-testo">${T.pausaVideo}</span></button>`;

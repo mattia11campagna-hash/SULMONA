@@ -756,3 +756,15 @@ html, body { overflow-x: clip; }
   .capitolo-testo > * { padding-left: 1.25rem; padding-right: 1.25rem; }
   .capitolo-testo > .prossima { margin-left: 1.25rem; }
 }
+
+/* Fascia video verticale: sul computer il video intero al centro su fondo nero, sul telefono a tutta larghezza */
+.fascia-video.verticale { height: min(90vh, 960px); }
+.fascia-video.verticale video { object-fit: contain; }
+.fascia-video.verticale::before { content: ""; position: absolute; inset: -60px; background: var(--poster) center / cover no-repeat; filter: blur(36px) brightness(.42); }
+.fascia-video.verticale::after { display: none; }
+@media (max-width: 820px) {
+  .fascia-video.verticale { height: auto; aspect-ratio: 9 / 16; max-height: 88svh; min-height: 0; }
+  .fascia-video.verticale video { object-fit: cover; }
+  .fascia-video.verticale::after { display: block; }
+  .fascia-video.verticale::before { display: none; }
+}
