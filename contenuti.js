@@ -55,6 +55,7 @@ const CONTENUTI = {
       { etichetta: "Pendenza massima", valore: "Circa 8%" },
       { etichetta: "Altitudine", valore: "385–407 m s.l.m." }
     ],
+    gruppiDati: ["Il percorso", "Altimetria"],   // titoli delle due righe della tabella (4 dati per riga)
     partenza: { luogo: "Villa Comunale – Viale Roosevelt, 17", nota: "Ritrovo comune per tutto il gruppo: qui scenderà chi arriva in pullman dall'Università di Teramo e qui convergerà chi arriva in auto o in autonomia, da dove partirà l'escursione.", pos: [42.0529098, 13.9210634] },
     arrivo: { luogo: "Cimitero Monumentale", nota: "", tempo: "", distanza: "" }, // l'arrivo coincide con l'ultima tappa
     // percorso completo (sul telefono Google apre solo alcune tappe intermedie)
@@ -348,6 +349,7 @@ const CONTENUTI_EN = {
       { etichetta: "Maximum gradient", valore: "About 8%" },
       { etichetta: "Altitude", valore: "385–407 m a.s.l." }
     ],
+    gruppiDati: ["The route", "Elevation"],
     partenza: { nota: "Common meeting point for the whole group: those arriving by coach from the University of Teramo will get off here, and those arriving by car or on their own will gather here too. The excursion starts from here." },
     arrivo: { luogo: "Monumental Cemetery" }
   },
@@ -691,8 +693,15 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
   const portami = (t, cls = "") => t.pos
     ? `<a class="portami ${cls}" href="https://www.google.com/maps/dir/?api=1&destination=${t.pos.join(",")}&travelmode=${t.mezzo === "auto" ? "driving" : "walking"}" target="_blank" rel="noopener">${T.portami}</a>`
     : "";
-  $("#percorso-dati").innerHTML = P.dati.filter((d) => pieno(d.valore))
-    .map((d) => `<div><dt>${esc(d.etichetta)}</dt><dd>${val(d.valore)}</dd></div>`).join("");
+  // Dati del percorso in righe: una per gruppo (Il percorso, Altimetria), con 4 dati ciascuna
+  const gruppiDati = P.gruppiDati || [""];
+  const perRiga = Math.ceil(P.dati.length / gruppiDati.length);
+  $("#percorso-dati").innerHTML = gruppiDati.map((tit, g) => {
+    const voci = P.dati.slice(g * perRiga, (g + 1) * perRiga).filter((d) => pieno(d.valore));
+    if (!voci.length) return "";
+    return `<div class="pd-riga">${tit ? `<h3 class="pd-tit">${esc(tit)}</h3>` : ""}<dl>` +
+      voci.map((d) => `<div><dt>${esc(d.etichetta)}</dt><dd>${val(d.valore)}</dd></div>`).join("") + `</dl></div>`;
+  }).join("");
   $("#percorso-lista").innerHTML =
     `<li class="estremo"><span class="etichetta-mini">${T.partenza}</span><span class="luogo-estremo">${val(P.partenza.luogo)}</span>${pieno(P.partenza.nota) ? `<span class="nota">${esc(P.partenza.nota)}</span>` : ""}</li>` +
     S.map((t, i) => tratto(t.tempo, t.distanza) +
