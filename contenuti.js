@@ -23,7 +23,8 @@ const CONTENUTI = {
       { file: "abbazia-santo-spirito-al-morrone-sulmona.jpg", posizione: "40% 45%" },
       { file: "cimitero-monumentale-sulmona.jpg", posizione: "25% 55%" },
       { file: "eremo-sant-onofrio-al-morrone-sulmona.jpg", posizione: "12% 50%" },
-      { file: "ingresso-cimitero-monumentale-sulmona.jpg", posizione: "55% 65%" }
+      { file: "ingresso-cimitero-monumentale-sulmona.jpg", posizione: "55% 65%" },
+      { file: "cattedrale-san-panfilo-sulmona.jpg", posizione: "30% 55%" }
     ],
     video: {
       tipo: "video",
@@ -98,8 +99,8 @@ const CONTENUTI = {
       ],
       media: {
         tipo: "foto",
-        file: "cattedrale-san-panfilo-sulmona.jpg",
-        didascalia: "Un raggio di luce all'interno della Cattedrale di San Panfilo"
+        file: "fonte-battesimale-cattedrale-san-panfilo-sulmona.jpg",
+        didascalia: "Il fonte battesimale della Cattedrale di San Panfilo"
       }
     },
     {
@@ -370,7 +371,7 @@ const CONTENUTI_EN = {
         "The Cathedral of San Panfilo, built in the 8th century in the northern part of the town, is dedicated to Saint Pamphilus, bishop and patron saint of Sulmona. It is considered the town's oldest place of worship and is the mother church of the Diocese of Sulmona-Valva.",
         "Because of the earthquakes that struck over the centuries, the Cathedral was rebuilt, keeping its medieval structure and adding Baroque elements. On the outside, in the lower part, is the fine Gothic portal made in 1391 by Nicola Salvitti. Inside is the crypt, one of the oldest and most evocative parts of the Cathedral, where the relics of Saint Pamphilus are kept. The Baptistery dominates the cathedral: it stands at the start of the left aisle and was made in 1757 by the Neapolitan sculptor Giuseppe Bastianelli. Until the early 20th century it was the only place in the diocese where the people of Sulmona celebrated baptism, the first Christian sacrament and an important rite of passage marking the newborn's entry into the community."
       ],
-      media: { didascalia: "A ray of light inside the Cathedral of San Panfilo" }
+      media: { didascalia: "The baptismal font in the Cathedral of San Panfilo" }
     },
     {
       nome: "Santissima Annunziata Complex",
