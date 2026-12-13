@@ -198,7 +198,6 @@ const CONTENUTI = {
       distanza: "170 m",
       orari: null,
       testo: [
-        "Custode di una storia artigianale tramandata da oltre trecento anni a partire dal confettaro Panfilo La Civita, offre esperienze dedicate alla storia e alla lavorazione dei confetti e delle composizioni artistiche.",
         // paragrafi 3-4 del documento «CONFETTO»
         "Accanto all'evoluzione del gusto si è sviluppata una delle espressioni più raffinate della tradizione locale: la lavorazione del fiore di confetto, nata proprio con le Clarisse del Monastero di Santa Chiara, che confezionarono i primi mazzolini avvolgendoli in fili di seta e dando forma a fiori, grappoli, spighe e rosari destinati in omaggio alle nobildonne che andavano spose. Realizzati con filo di cotone e filo di seta pazientemente intrecciati, questi fiori compositi trasformano il dolce in un oggetto d'arte e di celebrazione. Nel tempo si sono affiancati nuovi materiali e soluzioni, come il velo fata o le pellicole impiegate per colorare il confetto, arricchendo ulteriormente le possibilità estetiche della tradizione.",
         "Ancora oggi queste lavorazioni sono portate avanti dalle signore di Sulmona, le cui mani custodiscono e tramandano un sapere noto in tutto il mondo. In questa continuità tra gesto antico, trasformazione della materia e cura del dettaglio, il confetto non è soltanto un dolce simbolico, ma il segno vivo di un'identità cittadina che continua a rinnovarsi nel tempo."
@@ -449,7 +448,6 @@ const CONTENUTI_EN = {
       nome: "Antica Confetteria Del Corso",
       luogo: "Historic shop",
       testo: [
-        "Keeper of a craft tradition handed down for over three hundred years, starting with the confectioner Panfilo La Civita, it offers experiences devoted to the history and making of confetti and their artistic compositions.",
         "Alongside the evolution of taste, one of the most refined expressions of local tradition developed: the making of confetti flowers, born with the Poor Clares of the Monastery of Santa Chiara, who made the first small bouquets by wrapping them in silk threads and shaping flowers, bunches, ears of wheat and rosaries, given as gifts to noblewomen on their wedding day. Made with cotton and silk threads patiently woven together, these composite flowers turn the sweet into an object of art and celebration. Over time new materials and solutions have been added, such as fairy veil or the films used to colour the confetti, further enriching the aesthetic possibilities of the tradition.",
         "These crafts are still carried on today by the women of Sulmona, whose hands preserve and hand down a knowledge known all over the world. In this continuity between ancient gesture, transformation of the material and care for detail, the confetto is not just a symbolic sweet, but the living sign of a civic identity that keeps renewing itself over time."
       ],
