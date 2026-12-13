@@ -197,8 +197,12 @@ const CONTENUTI = {
       tempo: "3 min",        // dal punto precedente
       distanza: "170 m",
       orari: null,
-      testo:
+      testo: [
         "Custode di una storia artigianale tramandata da oltre trecento anni a partire dal confettaro Panfilo La Civita, offre esperienze dedicate alla storia e alla lavorazione dei confetti e delle composizioni artistiche.",
+        // paragrafi 3-4 del documento «CONFETTO»
+        "Accanto all'evoluzione del gusto si è sviluppata una delle espressioni più raffinate della tradizione locale: la lavorazione del fiore di confetto, nata proprio con le Clarisse del Monastero di Santa Chiara, che confezionarono i primi mazzolini avvolgendoli in fili di seta e dando forma a fiori, grappoli, spighe e rosari destinati in omaggio alle nobildonne che andavano spose. Realizzati con filo di cotone e filo di seta pazientemente intrecciati, questi fiori compositi trasformano il dolce in un oggetto d'arte e di celebrazione. Nel tempo si sono affiancati nuovi materiali e soluzioni, come il velo fata o le pellicole impiegate per colorare il confetto, arricchendo ulteriormente le possibilità estetiche della tradizione.",
+        "Ancora oggi queste lavorazioni sono portate avanti dalle signore di Sulmona, le cui mani custodiscono e tramandano un sapere noto in tutto il mondo. In questa continuità tra gesto antico, trasformazione della materia e cura del dettaglio, il confetto non è soltanto un dolce simbolico, ma il segno vivo di un'identità cittadina che continua a rinnovarsi nel tempo."
+      ],
       media: {
         tipo: "youtube",
         id: "l3Qs2N--vy8",          // video YouTube "CONFETTERIA DEL CORSO Spot"
@@ -317,12 +321,10 @@ const CONTENUTI = {
 
   /* ---------- Approfondimenti ---------- */
   confetto: {
-    // Testo definitivo dell'autore (documento «CONFETTO»), un elemento per paragrafo
+    // Testo definitivo dell'autore (documento «CONFETTO»), paragrafi 1-2; i paragrafi 3-4 sono nella tappa VI
     paragrafi: [
       "La storia del confetto di Sulmona affonda le sue radici nel Medioevo, in un'epoca in cui lo zucchero non era ancora diffuso come oggi e il dolce prendeva forma attraverso l'incontro tra una mandorla pelata e il miele. Fu una suora del convento di Santa Chiara a dar vita a questa prima preparazione: nei monasteri antichi le religiose realizzavano dolci destinati alle famiglie nobili, disponendo delle risorse e della cura necessarie per perfezionare queste creazioni. Quel primo accostamento tra la mandorla e il miele rappresenta l'origine antica di una tradizione destinata a attraversare i secoli.",
-      "Nel Cinquecento la ricetta si evolve e si ridefinisce: alla mandorla pelata si lega la copertura di zucchero, inaugurando una fase nuova nella storia del confetto. Con il passare del tempo, i maestri confettieri di Sulmona hanno ampliato questo percorso attraverso l'invenzione del ciocomandorla, unendo la mandorla al cioccolato, per poi avvolgerla nella consueta confettatura di zucchero. Ogni passaggio testimonia una capacità di innovare restando ancorati a un nucleo riconoscibile, in cui la materia cambia veste senza perdere la propria essenza.",
-      "Accanto all'evoluzione del gusto si è sviluppata una delle espressioni più raffinate della tradizione locale: la lavorazione del fiore di confetto, nata proprio con le Clarisse del Monastero di Santa Chiara, che confezionarono i primi mazzolini avvolgendoli in fili di seta e dando forma a fiori, grappoli, spighe e rosari destinati in omaggio alle nobildonne che andavano spose. Realizzati con filo di cotone e filo di seta pazientemente intrecciati, questi fiori compositi trasformano il dolce in un oggetto d'arte e di celebrazione. Nel tempo si sono affiancati nuovi materiali e soluzioni, come il velo fata o le pellicole impiegate per colorare il confetto, arricchendo ulteriormente le possibilità estetiche della tradizione.",
-      "Ancora oggi queste lavorazioni sono portate avanti dalle signore di Sulmona, le cui mani custodiscono e tramandano un sapere noto in tutto il mondo. In questa continuità tra gesto antico, trasformazione della materia e cura del dettaglio, il confetto non è soltanto un dolce simbolico, ma il segno vivo di un'identità cittadina che continua a rinnovarsi nel tempo."
+      "Nel Cinquecento la ricetta si evolve e si ridefinisce: alla mandorla pelata si lega la copertura di zucchero, inaugurando una fase nuova nella storia del confetto. Con il passare del tempo, i maestri confettieri di Sulmona hanno ampliato questo percorso attraverso l'invenzione del ciocomandorla, unendo la mandorla al cioccolato, per poi avvolgerla nella consueta confettatura di zucchero. Ogni passaggio testimonia una capacità di innovare restando ancorati a un nucleo riconoscibile, in cui la materia cambia veste senza perdere la propria essenza."
     ],
     punti: [],
     media: {
@@ -446,7 +448,11 @@ const CONTENUTI_EN = {
     {
       nome: "Antica Confetteria Del Corso",
       luogo: "Historic shop",
-      testo: "Keeper of a craft tradition handed down for over three hundred years, starting with the confectioner Panfilo La Civita, it offers experiences devoted to the history and making of confetti and their artistic compositions.",
+      testo: [
+        "Keeper of a craft tradition handed down for over three hundred years, starting with the confectioner Panfilo La Civita, it offers experiences devoted to the history and making of confetti and their artistic compositions.",
+        "Alongside the evolution of taste, one of the most refined expressions of local tradition developed: the making of confetti flowers, born with the Poor Clares of the Monastery of Santa Chiara, who made the first small bouquets by wrapping them in silk threads and shaping flowers, bunches, ears of wheat and rosaries, given as gifts to noblewomen on their wedding day. Made with cotton and silk threads patiently woven together, these composite flowers turn the sweet into an object of art and celebration. Over time new materials and solutions have been added, such as fairy veil or the films used to colour the confetti, further enriching the aesthetic possibilities of the tradition.",
+        "These crafts are still carried on today by the women of Sulmona, whose hands preserve and hand down a knowledge known all over the world. In this continuity between ancient gesture, transformation of the material and care for detail, the confetto is not just a symbolic sweet, but the living sign of a civic identity that keeps renewing itself over time."
+      ],
       media: { didascalia: "Video: «Confetteria del Corso – Spot», Wallace Multimedia (YouTube)" }
     },
     {
@@ -521,9 +527,7 @@ const CONTENUTI_EN = {
   confetto: {
     paragrafi: [
       "The history of the Sulmona confetto has its roots in the Middle Ages, at a time when sugar was not yet as widespread as it is today and the sweet took shape through the meeting of a peeled almond and honey. It was a nun of the convent of Santa Chiara who created this first preparation: in the old monasteries the nuns made sweets for noble families, having the resources and the care needed to perfect these creations. That first pairing of almond and honey is the ancient origin of a tradition destined to cross the centuries.",
-      "In the sixteenth century the recipe evolved and was redefined: the peeled almond was given a sugar coating, opening a new chapter in the history of the confetto. Over time, Sulmona's master confectioners extended this journey with the invention of the ciocomandorla, joining the almond with chocolate and then wrapping it in the usual sugar coating. Each step shows an ability to innovate while staying anchored to a recognisable core, in which the material changes its appearance without losing its essence.",
-      "Alongside the evolution of taste, one of the most refined expressions of local tradition developed: the making of confetti flowers, born with the Poor Clares of the Monastery of Santa Chiara, who made the first small bouquets by wrapping them in silk threads and shaping flowers, bunches, ears of wheat and rosaries, given as gifts to noblewomen on their wedding day. Made with cotton and silk threads patiently woven together, these composite flowers turn the sweet into an object of art and celebration. Over time new materials and solutions have been added, such as fairy veil or the films used to colour the confetti, further enriching the aesthetic possibilities of the tradition.",
-      "These crafts are still carried on today by the women of Sulmona, whose hands preserve and hand down a knowledge known all over the world. In this continuity between ancient gesture, transformation of the material and care for detail, the confetto is not just a symbolic sweet, but the living sign of a civic identity that keeps renewing itself over time."
+      "In the sixteenth century the recipe evolved and was redefined: the peeled almond was given a sugar coating, opening a new chapter in the history of the confetto. Over time, Sulmona's master confectioners extended this journey with the invention of the ciocomandorla, joining the almond with chocolate and then wrapping it in the usual sugar coating. Each step shows an ability to innovate while staying anchored to a recognisable core, in which the material changes its appearance without losing its essence."
     ],
     punti: [],
     media: { didascalia: "Red flowers made of confetti, with green paper leaves" }
