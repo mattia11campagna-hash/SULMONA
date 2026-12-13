@@ -13,7 +13,7 @@ const CONTENUTI = {
     citta: "Sulmona",
     titoloItinerario: "Tempora Vitae",
     data: "19 dicembre 2026",
-    sottotitolo: "I riti di passaggio e memoria tra le vie di Sulmona",
+    sottotitolo: "Riti di passaggio e memoria tra le vie di Sulmona",
     // Collage di foto in apertura (se presente, sostituisce il video).
     // Computer: 3 colonne che cambiano foto a turno. Telefono: una foto alla volta.
     collage: [
