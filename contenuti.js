@@ -13,7 +13,7 @@ const CONTENUTI = {
     citta: "Sulmona",
     titoloItinerario: "Tempora Vitae",
     data: "19 dicembre 2026",
-    sottotitolo: "Riti di passaggio e memoria tra le vie di Sulmona",
+    sottotitolo: "Riti di passaggio e memoria\ntra le vie di Sulmona",   // \n = a capo
     // Collage di foto in apertura (se presente, sostituisce il video).
     // Computer: 3 colonne che cambiano foto a turno. Telefono: una foto alla volta.
     collage: [
@@ -356,7 +356,7 @@ const CONTENUTI_EN = {
   apertura: {
     titoloItinerario: "Tempora Vitae",
     data: "19 December 2026",
-    sottotitolo: "Rites of passage and memory through the streets of Sulmona",
+    sottotitolo: "Rites of passage and memory\nthrough the streets of Sulmona",
     video: { didascalia: "Entering a church in Sulmona, up to the statue of the Madonna" }
   },
 
@@ -650,7 +650,7 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
   const ap = C.apertura;
   $("#ap-citta").innerHTML = [...ap.citta].map((l, i) => `<span style="--i:${i}">${esc(l)}</span>`).join("");
   $("#ap-titolo").textContent = ap.titoloItinerario;
-  $("#ap-sottotitolo").textContent = ap.sottotitolo;
+  $("#ap-sottotitolo").innerHTML = esc(ap.sottotitolo).replace(/\n/g, "<br>");
   $("#ap-data").textContent = ap.data || "";
   document.title = `${ap.citta} – ${ap.titoloItinerario}`;
   const fondo = $("#ap-fondo");
