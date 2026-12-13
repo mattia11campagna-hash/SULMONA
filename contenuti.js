@@ -20,11 +20,11 @@ const CONTENUTI = {
       { file: "fontana-del-vecchio-sulmona.jpg", posizione: "50% 45%" },
       { file: "santissima-annunziata-interno-sulmona.jpg", posizione: "50% 35%" },
       { file: "chiesa-madonna-del-carmine-piazza-garibaldi-sulmona.jpg", posizione: "65% 60%" },
-      { file: "abbazia-santo-spirito-al-morrone-sulmona.jpg", posizione: "40% 45%" },
       { file: "cimitero-monumentale-sulmona.jpg", posizione: "25% 55%" },
+      { file: "cattedrale-san-panfilo-sulmona.jpg", posizione: "30% 55%" },
       { file: "eremo-sant-onofrio-al-morrone-sulmona.jpg", posizione: "12% 50%" },
       { file: "ingresso-cimitero-monumentale-sulmona.jpg", posizione: "55% 65%" },
-      { file: "cattedrale-san-panfilo-sulmona.jpg", posizione: "30% 55%" }
+      { file: "abbazia-santo-spirito-al-morrone-sulmona.jpg", posizione: "40% 45%" }
     ],
     video: {
       tipo: "video",
