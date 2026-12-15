@@ -792,3 +792,12 @@ html, body { overflow-x: clip; }
   .info-blocco.accessibile > ul, .acc-legenda { grid-column: 1; grid-row: auto; }
   .avviso-meteo { padding: 1.2rem 1.1rem; margin-bottom: 3rem; }
 }
+
+/* ==========================================================
+   Piè di pagina: partecipanti al progetto, in ordine alfabetico
+   ========================================================== */
+.partecipanti { max-width: 1240px; margin: 0 auto 3rem; padding-bottom: 2.5rem; border-bottom: 1px solid #262626; }
+.part-tit { margin: 0 0 1.5rem; font-size: .75rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: #bdb5ac; font-family: inherit; }
+.part-lista { list-style: none; margin: 0; padding: 0; columns: 4 12rem; column-gap: 2.5rem; }
+.part-lista li { break-inside: avoid; padding: .35rem 0; font-family: var(--serif); font-size: 1.15rem; line-height: 1.3; color: #e8e3dc; }
+@media (max-width: 560px) { .part-lista { columns: 2; column-gap: 1.25rem; } .part-lista li { font-size: 1.05rem; } }

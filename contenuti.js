@@ -361,7 +361,33 @@ const CONTENUTI = {
     testo: "Questa pagina è un progetto didattico realizzato per un esame universitario e non è un sito ufficiale.",
     dettaglio: "",          // es. "Corso di … – Università di …" (facoltativo)
     crediti: "Fotografie © 2026 Mattia Campagna. Tutti i diritti riservati. Per l'uso contattare l'autore.",
-    video: "Video della tappa VI · Ars: Wallace Multimedia, inserito con il permesso dell'autore."
+    video: "Video della tappa VI · Ars: Wallace Multimedia, inserito con il permesso dell'autore.",
+    // Partecipanti al progetto: in fondo al sito compaiono in ordine alfabetico per cognome (lo ordina il codice)
+    titoloPartecipanti: "Hanno partecipato al progetto",
+    partecipanti: [
+      { nome: "Marah", cognome: "El manti" },
+      { nome: "Federica", cognome: "Andreelli" },
+      { nome: "Fernanda Maria", cognome: "Delli Compagni" },
+      { nome: "Martina", cognome: "De Santis" },
+      { nome: "Ilaria", cognome: "Ricci" },
+      { nome: "Chiara", cognome: "Franchi" },
+      { nome: "Lorenzo", cognome: "Laurenzi" },
+      { nome: "Noemi", cognome: "Gabellini" },
+      { nome: "Ilaria", cognome: "Brandozzi" },
+      { nome: "Emily", cognome: "Millan" },
+      { nome: "Ginevra", cognome: "Brecciarola" },
+      { nome: "Alessia", cognome: "Mizausheva Lazzari" },
+      { nome: "Andrea", cognome: "Pota" },
+      { nome: "Mariagrazia", cognome: "Dragoni" },
+      { nome: "Andrea", cognome: "Viscioni Cardelli" },
+      { nome: "Ihar", cognome: "Khmarenka" },
+      { nome: "Danila", cognome: "Di Paolo" },
+      { nome: "Mattia", cognome: "Campagna" },
+      { nome: "Djoeomer", cognome: "Kabunda" },
+      { nome: "Anastasia", cognome: "Berna" },
+      { nome: "Anna", cognome: "Ciutti" },
+      { nome: "Niccolò", cognome: "Mariotti" }
+    ]
   }
 };
 
@@ -561,7 +587,8 @@ const CONTENUTI_EN = {
   notaProgetto: {
     testo: "This page is an educational project created for a university exam and is not an official website.",
     crediti: "Photographs © 2026 Mattia Campagna. All rights reserved. Please contact the author before using them.",
-    video: "Video of stop VI · Ars: Wallace Multimedia, included with the author's permission."
+    video: "Video of stop VI · Ars: Wallace Multimedia, included with the author's permission.",
+    titoloPartecipanti: "Project participants"
   }
 };
 
@@ -1035,6 +1062,13 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
   const np = C.notaProgetto;
   $("#nota-progetto").innerHTML = [np.testo, np.dettaglio, np.crediti, np.video].filter((x) => x && x.trim())
     .map((x) => `<p>${esc(x)}</p>`).join("");
+  // partecipanti in ordine alfabetico per cognome (spazi ignorati: «De Santis» come «DeSantis»)
+  const chiave = (p) => (p.cognome + " " + p.nome).replace(/\s+/g, "").toLocaleLowerCase("it");
+  const pp = (np.partecipanti || []).slice().sort((a, b) => chiave(a).localeCompare(chiave(b), "it"));
+  if (pp.length) {
+    $("#partecipanti").innerHTML = `<h2 class="part-tit">${esc(np.titoloPartecipanti || "")}</h2><ul class="part-lista">` +
+      pp.map((p) => `<li>${esc(p.nome)} <span class="part-cog">${esc(p.cognome)}</span></li>`).join("") + `</ul>`;
+  } else { $("#partecipanti").remove(); }
   $("#menu-nota").textContent = np.testo;
   $("#anno").textContent = new Date().getFullYear();
 })();
