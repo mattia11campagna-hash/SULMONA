@@ -289,7 +289,15 @@ const CONTENUTI = {
     // Ogni blocco: titolo, testo (uno o più paragrafi) e/o voci (elenco puntato)
     accessibilita: {
       titolo: "Accessibilità del percorso",
-      testo: ["L'itinerario si sviluppa prevalentemente lungo le vie del centro storico, con un percorso quasi pianeggiante, lievi variazioni di quota e possibili tratti di pavimentazione irregolare."],
+      testo: [
+        "L'itinerario si sviluppa prevalentemente lungo le vie del centro storico, con un percorso quasi pianeggiante, lievi variazioni di quota e possibili tratti di pavimentazione irregolare.",
+        "Per chi ha difficoltà motorie, il percorso è accessibile: lo sono tutta la parte pedonale, la Villa Comunale e l'arrivo in piazza. Per ogni tappa è indicato il livello di accessibilità."
+      ],
+      // spiegazione dei due simboli usati nelle tappe
+      legenda: {
+        piena: "Si raggiunge e si visita senza ostacoli.",
+        aiuto: "Ci sono gradini di pochi centimetri o bisogna farsi aprire un ingresso laterale, come la porta laterale della Cattedrale di San Panfilo."
+      },
       voci: ["Difficoltà: facile.", "Dislivello: +40 / −30 m.", "Pendenza massima: circa 8%.", "Altitudine: 385–407 m s.l.m.", "Con la pioggia il lastricato può essere scivoloso."]
     },
     abbigliamento: {
@@ -523,7 +531,14 @@ const CONTENUTI_EN = {
   infoUtili: {
     accessibilita: {
       titolo: "Route accessibility",
-      testo: ["The itinerary runs mainly through the streets of the old town, on an almost flat route with slight changes in elevation and possibly uneven paving in places."],
+      testo: [
+        "The itinerary runs mainly through the streets of the old town, on an almost flat route with slight changes in elevation and possibly uneven paving in places.",
+        "For people with reduced mobility the route is accessible: this includes the whole pedestrian area, the Villa Comunale and the arrival in the square. The accessibility level is shown for each stop."
+      ],
+      legenda: {
+        piena: "It can be reached and visited without obstacles.",
+        aiuto: "There are steps of a few centimetres, or a side entrance has to be opened on request, such as the side door of the Cathedral of San Panfilo."
+      },
       voci: ["Difficulty: easy.", "Elevation: +40 / −30 m.", "Maximum gradient: about 8%.", "Altitude: 385–407 m a.s.l.", "When it rains, the paving can be slippery."]
     },
     abbigliamento: {
@@ -892,7 +907,7 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
   $("#info-accessibile").innerHTML = blocco(iu.accessibilita);
   // legenda dei simboli usati nelle tappe
   $("#info-accessibile").insertAdjacentHTML("beforeend",
-    `<div class="acc-legenda">${acc({ accessibilita: "piena" }, "")}${acc({ accessibilita: "aiuto" }, "")}</div>`);
+    `<dl class="acc-legenda">${["piena", "aiuto"].map((k) => `<div><dt>${acc({ accessibilita: k }, "")}</dt>${iu.accessibilita.legenda && iu.accessibilita.legenda[k] ? `<dd>${esc(iu.accessibilita.legenda[k])}</dd>` : ""}</div>`).join("")}</dl>`);
   /* ---------- Avviso meteo (ombrello + testo) ---------- */
   const AM = C.avvisoMeteo;
   document.querySelectorAll(".avviso-meteo").forEach((box) => {

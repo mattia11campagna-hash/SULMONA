@@ -780,7 +780,9 @@ html, body { overflow-x: clip; }
 .info-blocco.accessibile > .etichetta { grid-column: 1 / -1; }
 .info-blocco.accessibile > p:not(.etichetta) { grid-column: 1; }
 .info-blocco.accessibile > ul { grid-column: 2; grid-row: 2 / span 4; margin-top: 0; }
-.acc-legenda { grid-column: 1; display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 1rem; padding-top: 1.2rem; border-top: 1px solid var(--linea); }
+.acc-legenda { grid-column: 1; display: grid; gap: 1.1rem; margin: 1rem 0 0; padding-top: 1.2rem; border-top: 1px solid var(--linea); }
+.acc-legenda dt { margin: 0 0 .35rem; }
+.acc-legenda dd { margin: 0 0 0 1.8rem; font-size: .92rem; line-height: 1.55; color: var(--testo, #2a2a2a); }
 .avviso-meteo { display: flex; gap: 1.1rem; align-items: flex-start; margin: 0 0 4rem; padding: 1.4rem 1.6rem; background: #fbfaf8; border: 1px solid var(--nero); max-width: 52rem; }
 .avviso-meteo[hidden] { display: none; }
 .avviso-meteo p { margin: 0; font-size: 1rem; line-height: 1.6; color: var(--nero); }
