@@ -318,7 +318,7 @@ const CONTENUTI = {
       // Tabelle per argomento: ogni gruppo ha un titolo e le sue voci
       gruppi: [
         { titolo: "Il percorso", voci: [
-          { etichetta: "Distanza totale", valore: "Da definire" },
+          { etichetta: "Distanza totale", valore: "Circa 5,2 km: 2,7 km a piedi + 2,5 km in pullman o in auto" },
           { etichetta: "Durata complessiva", valore: "5 ore" },
           { etichetta: "Numero di tappe", valore: "7, oltre al punto di ritrovo e alla sosta per l'aperitivo" },
           { etichetta: "Modalità di fruizione", valore: "A piedi" }
@@ -559,7 +559,7 @@ const CONTENUTI_EN = {
       // Tabelle per argomento: ogni gruppo ha un titolo e le sue voci
       gruppi: [
         { titolo: "The route", voci: [
-          { etichetta: "Total distance", valore: "To be defined" },
+          { etichetta: "Total distance", valore: "About 5.2 km: 2.7 km on foot + 2.5 km by coach or car" },
           { etichetta: "Total duration", valore: "5 hours" },
           { etichetta: "Number of stops", valore: "7, plus the meeting point and the aperitif stop" },
           { etichetta: "Way to visit", valore: "On foot" }
