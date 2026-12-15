@@ -94,6 +94,7 @@ const CONTENUTI = {
   tappe: [
     {
       nome: "Statua di Ovidio",
+      accessibilita: "piena",           // "piena" = accessibile, "aiuto" = accessibile con aiuto
       latino: "Metamorphoses",                 // titolo latino della tappa (definitivo)
       pos: [42.0486735, 13.92421],            // coordinate sulla mappa
       luogo: "Piazza XX Settembre",
@@ -115,6 +116,7 @@ const CONTENUTI = {
     },
     {
       nome: "Cattedrale di San Panfilo",
+      accessibilita: "aiuto",
       latino: "Ortus",                 // titolo latino della tappa (definitivo)
       pos: [42.0537816, 13.9205357],            // coordinate sulla mappa
       luogo: "Sede vescovile",
@@ -135,6 +137,7 @@ const CONTENUTI = {
     },
     {
       nome: "Complesso della Santissima Annunziata",
+      accessibilita: "aiuto",
       latino: "Nuptiae",                 // titolo latino della tappa (definitivo)
       pos: [42.049282, 13.9234808],            // coordinate sulla mappa
       luogo: "Musei civici",
@@ -154,6 +157,7 @@ const CONTENUTI = {
     },
     {
       nome: "Piazza Garibaldi",
+      accessibilita: "piena",
       latino: "Humanitas",                 // titolo latino della tappa (definitivo)
       pos: [42.0479678, 13.9260939],            // coordinate sulla mappa
       luogo: "Già “piazza del Mercato”",
@@ -173,6 +177,7 @@ const CONTENUTI = {
     },
     {
       nome: "Monastero di Santa Chiara",
+      accessibilita: "aiuto",
       latino: "Memoria",                 // titolo latino della tappa (definitivo)
       pos: [42.0477082, 13.926524],            // coordinate sulla mappa
       luogo: "Museo Diocesano",
@@ -191,6 +196,7 @@ const CONTENUTI = {
     },
     {
       nome: "Antica Confetteria Del Corso",
+      accessibilita: "piena",
       latino: "Ars",                 // titolo latino della tappa (definitivo)
       pos: [42.0481114, 13.9249979],            // coordinate sulla mappa
       luogo: "Bottega storica",
@@ -210,6 +216,7 @@ const CONTENUTI = {
     },
     {
       nome: "Aperitivo",
+      accessibilita: "piena",
       sosta: true,                 // sosta senza numero tra VI e VII
       pos: [42.049644, 13.9235152],            // Italian Bar, Piazza Santissima Annunziata 2
       luogo: "Italian Bar – di fronte alla Santissima Annunziata",
@@ -225,6 +232,7 @@ const CONTENUTI = {
     },
     {
       nome: "Cimitero Monumentale",
+      accessibilita: "piena",
       latino: "Requies",                 // titolo latino della tappa (definitivo)
       pos: [42.0355781, 13.9434707],            // coordinate sulla mappa
       luogo: "Luogo della memoria",
@@ -550,7 +558,7 @@ const CONTENUTI_EN = {
 /* Testi fissi dell'interfaccia (pulsanti, etichette, menu) */
 const UI = {
   it: {
-    successiva: "Tappa successiva", sosta: "Sosta", approfondisci: "Approfondisci", infoUtili: "Info utili", portami: "Portami qui ↗", pausaVideo: "Metti in pausa il video", avviaVideo: "Avvia il video",
+    successiva: "Tappa successiva", sosta: "Sosta", approfondisci: "Approfondisci", infoUtili: "Info utili", portami: "Portami qui ↗", pausaVideo: "Metti in pausa il video", accPiena: "Accessibile", accAiuto: "Accessibile con aiuto", avviaVideo: "Avvia il video",
     orari: "Orari e biglietti ↗", orariMancanti: "Orari: link da inserire", partenza: "Punto di incontro e partenza", arrivo: "Arrivo",
     tappa: "Tappa", leggi: "Leggi la tappa ↓", tutto: "Tutto il percorso", centro: "Centro storico",
     mappaAssente: "La mappa non è disponibile: usa il pulsante qui sotto per aprire il percorso in Google Maps.",
@@ -559,7 +567,7 @@ const UI = {
     descrizione: "Sulmona, la città di Ovidio e dei confetti: un itinerario in 7 tappe nel cuore della Valle Peligna."
   },
   en: {
-    successiva: "Next stop", sosta: "Break", approfondisci: "Discover more", infoUtili: "Useful info", portami: "Take me there ↗", pausaVideo: "Pause the video", avviaVideo: "Play the video",
+    successiva: "Next stop", sosta: "Break", approfondisci: "Discover more", infoUtili: "Useful info", portami: "Take me there ↗", pausaVideo: "Pause the video", accPiena: "Accessible", accAiuto: "Accessible with assistance", avviaVideo: "Play the video",
     orari: "Opening hours & tickets ↗", orariMancanti: "Hours: link to be added", partenza: "Meeting and starting point", arrivo: "Finish",
     tappa: "Stop", leggi: "Read about this stop ↓", tutto: "Whole route", centro: "Old town",
     mappaAssente: "The map is not available: use the button below to open the route in Google Maps.",
@@ -749,10 +757,15 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
     return `<div class="pd-riga">${tit ? `<h3 class="pd-tit">${esc(tit)}</h3>` : ""}<dl>` +
       voci.map((d) => `<div><dt>${esc(d.etichetta)}</dt><dd>${val(d.valore)}</dd></div>`).join("") + `</dl></div>`;
   }).join("");
+  /* ---------- Simbolo di accessibilità (sedia a rotelle) sempre con la parola accanto ---------- */
+  const ICONA_ACC = `<svg class="acc-icona" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="3.6" r="1.7"/><path d="M11 6.8v6.4h5.6l2.9 6.3"/><path d="M11 9.8h5"/><path d="M8 10.6a6.1 6.1 0 1 0 8.2 7.4"/></svg>`;
+  const acc = (t, classe) => t.accessibilita === "piena" || t.accessibilita === "aiuto"
+    ? `<span class="acc acc-${t.accessibilita} ${classe}">${ICONA_ACC}<span>${t.accessibilita === "piena" ? T.accPiena : T.accAiuto}</span></span>` : "";
+
   $("#percorso-lista").innerHTML =
     `<li class="estremo"><span class="etichetta-mini">${T.partenza}</span><span class="luogo-estremo">${val(P.partenza.luogo)}</span>${pieno(P.partenza.nota) ? `<span class="nota">${esc(P.partenza.nota)}</span>` : ""}</li>` +
     S.map((t, i) => tratto(t.tempo, t.distanza) +
-      `<li ${t.sosta ? `id="${t.id}"` : ""}${t.colore ? ` style="--c:${t.colore}"` : ""} class="fermata ${t.sosta ? "sosta" : ""} ${i === S.length - 1 && P.arrivo.luogo === t.nome ? "ultima" : ""}">${i === S.length - 1 && P.arrivo.luogo === t.nome ? `<span class="etichetta-mini arrivo-mini">${T.arrivo}</span>` : t.sosta ? `<span class="etichetta-mini arrivo-mini">${T.sosta}</span>` : ""}<a href="#${t.id}"><span class="n">${t.rom}</span><span class="t">${t.latino ? `${esc(t.nome)} <span class="luogo-lista">${esc(t.latino)}</span>` : esc(t.nome)}</span></a><span class="azioni">${portami(t)}${linkOrari(t.orari)}</span></li>`).join("") +
+      `<li ${t.sosta ? `id="${t.id}"` : ""}${t.colore ? ` style="--c:${t.colore}"` : ""} class="fermata ${t.sosta ? "sosta" : ""} ${i === S.length - 1 && P.arrivo.luogo === t.nome ? "ultima" : ""}">${i === S.length - 1 && P.arrivo.luogo === t.nome ? `<span class="etichetta-mini arrivo-mini">${T.arrivo}</span>` : t.sosta ? `<span class="etichetta-mini arrivo-mini">${T.sosta}</span>` : ""}<a href="#${t.id}"><span class="n">${t.rom}</span><span class="t">${t.latino ? `${esc(t.nome)} <span class="luogo-lista">${esc(t.latino)}</span>` : esc(t.nome)}</span></a>${acc(t, "acc-lista")}<span class="azioni">${portami(t)}${linkOrari(t.orari)}</span></li>`).join("") +
     (P.arrivo.luogo === C.tappe[C.tappe.length - 1].nome
       ? "" // l'arrivo coincide con l'ultima tappa: niente riga doppia
       : tratto(P.arrivo.tempo, P.arrivo.distanza) +
@@ -771,6 +784,7 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
         <div class="capitolo-testo rivela">
           ${t.sosta ? `<p class="capitolo-num sosta-num" aria-hidden="true"><span>${T.sosta}</span></p>` : `<p class="capitolo-num" aria-hidden="true"><span>${t.rom}</span><span class="di">/ ${totRom}</span></p>`}
           <p class="etichetta ${da(t.luogo) ? "da-inserire" : ""}">${esc(t.luogo)}</p>
+          ${acc(t, "acc-capitolo")}
           <h3>${esc(t.latino || t.nome)}</h3>
           ${t.latino ? `<p class="capitolo-luogo">${esc(t.titolo || t.nome)}</p>` : ""}
           <div class="capitolo-corpo">${(Array.isArray(t.testo) ? t.testo : [t.testo]).map((x) => `<p class="${da(x) ? "da-inserire" : ""}">${esc(x)}</p>`).join("")}</div>
