@@ -803,3 +803,8 @@ html, body { overflow-x: clip; }
 .part-lista { list-style: none; margin: 0; padding: 0; columns: 4 12rem; column-gap: 2.5rem; }
 .part-lista li { break-inside: avoid; padding: .35rem 0; font-family: var(--serif); font-size: 1.15rem; line-height: 1.3; color: #e8e3dc; }
 @media (max-width: 560px) { .part-lista { columns: 2; column-gap: 1.25rem; } .part-lista li { font-size: 1.05rem; } }
+
+/* Cosa portare / non portare: quadratini pieni (verde e rosa), segno bianco */
+.segno { width: 26px; height: 26px; font-size: 1rem; font-weight: 600; line-height: 1; }
+.segno.si { background: #3f6549; border-color: #3f6549; color: #fff; }   /* bianco su verde 6,9:1 */
+.segno.no { background: #a23e53; border-color: #a23e53; color: #fff; }   /* bianco su rosa 6,3:1 */
