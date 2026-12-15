@@ -35,6 +35,12 @@ const CONTENUTI = {
   },
 
   // Fasce video a tutta larghezza (mute, in loop), ognuna subito dopo la tappa indicata in «dopoTappa»
+  // Avviso meteo: compare sotto i dati dell'itinerario in breve e in cima alle Info utili (togliere dopo il 19 dicembre)
+  avvisoMeteo: {
+    titolo: "Previsto maltempo.",
+    testo: "Per sabato 19 dicembre è prevista pioggia: porta un ombrello o un impermeabile e scarpe chiuse e antiscivolo, perché il lastricato del centro storico bagnato può essere scivoloso."
+  },
+
   fasceVideo: [
     {
       dopoTappa: 2,
@@ -284,7 +290,7 @@ const CONTENUTI = {
     accessibilita: {
       titolo: "Accessibilità del percorso",
       testo: ["L'itinerario si sviluppa prevalentemente lungo le vie del centro storico, con un percorso quasi pianeggiante, lievi variazioni di quota e possibili tratti di pavimentazione irregolare."],
-      voci: ["Difficoltà: facile.", "Dislivello: +40 / −30 m.", "Pendenza massima: circa 8%.", "Altitudine: 385–407 m s.l.m."]
+      voci: ["Difficoltà: facile.", "Dislivello: +40 / −30 m.", "Pendenza massima: circa 8%.", "Altitudine: 385–407 m s.l.m.", "Con la pioggia il lastricato può essere scivoloso."]
     },
     abbigliamento: {
       titolo: "Abbigliamento",
@@ -297,7 +303,7 @@ const CONTENUTI = {
         "Si raccomanda di rispettare la sacralità dei luoghi visitati e le indicazioni degli accompagnatori."
       ]
     },
-    portare: ["Acqua.", "Zaino leggero.", "Smartphone carico o fotocamera.", "Protezione in caso di pioggia."],
+    portare: ["Acqua.", "Zaino leggero.", "Smartphone carico o fotocamera.", "Ombrello o impermeabile."],
     nonPortare: ["Borse e zaini ingombranti.", "Oggetti non necessari.", "Attrezzature inutilmente pesanti.", "Scarpe con il tacco o calzature poco adatte alla camminata."],
     scheda: {
       titolo: "Scheda tecnica dell'itinerario",
@@ -374,6 +380,10 @@ const CONTENUTI_EN = {
     video: { didascalia: "Entering a church in Sulmona, up to the statue of the Madonna" }
   },
 
+  avvisoMeteo: {
+    titolo: "Rain expected.",
+    testo: "Rain is forecast for Saturday 19 December: bring an umbrella or a raincoat and closed, non-slip shoes, because the wet paving of the old town can be slippery."
+  },
   fasceVideo: [
     { didascalia: "The façade and Gothic portal of the Cathedral of San Panfilo" },
     { didascalia: "Entering the church of the Santissima Annunziata, up to the statue of the Madonna" },
@@ -488,7 +498,7 @@ const CONTENUTI_EN = {
     accessibilita: {
       titolo: "Route accessibility",
       testo: ["The itinerary runs mainly through the streets of the old town, on an almost flat route with slight changes in elevation and possibly uneven paving in places."],
-      voci: ["Difficulty: easy.", "Elevation: +40 / −30 m.", "Maximum gradient: about 8%.", "Altitude: 385–407 m a.s.l."]
+      voci: ["Difficulty: easy.", "Elevation: +40 / −30 m.", "Maximum gradient: about 8%.", "Altitude: 385–407 m a.s.l.", "When it rains, the paving can be slippery."]
     },
     abbigliamento: {
       titolo: "Clothing",
@@ -501,7 +511,7 @@ const CONTENUTI_EN = {
         "Please respect the sacred nature of the places visited and follow the guides' instructions."
       ]
     },
-    portare: ["Water.", "A light backpack.", "A charged smartphone or a camera.", "Rain protection."],
+    portare: ["Water.", "A light backpack.", "A charged smartphone or a camera.", "An umbrella or a raincoat."],
     nonPortare: ["Bulky bags and backpacks.", "Unnecessary items.", "Needlessly heavy equipment.", "High heels or footwear unsuitable for walking."],
     scheda: {
       titolo: "Itinerary fact sheet",
@@ -853,6 +863,16 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
     lista(b.testo).map((t) => `<p class="${da(t) ? "da-inserire" : ""}">${esc(t)}</p>`).join("") +
     (lista(b.voci).length ? `<ul>${lista(b.voci).map(voce).join("")}</ul>` : "");
   $("#info-accessibile").innerHTML = blocco(iu.accessibilita);
+  // legenda dei simboli usati nelle tappe
+  $("#info-accessibile").insertAdjacentHTML("beforeend",
+    `<div class="acc-legenda">${acc({ accessibilita: "piena" }, "")}${acc({ accessibilita: "aiuto" }, "")}</div>`);
+  /* ---------- Avviso meteo (ombrello + testo) ---------- */
+  const AM = C.avvisoMeteo;
+  document.querySelectorAll(".avviso-meteo").forEach((box) => {
+    if (!AM || !AM.testo) { box.remove(); return; }
+    box.innerHTML = `<svg class="am-icona" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6.5a2 2 0 0 1-4 0"/><path d="M12 3v-1"/><path d="M8 16.5l-.8 1.4M16 16.5l-.8 1.4M11 20.5l-.8 1.4"/></svg><p><strong>${esc(AM.titolo)}</strong> ${esc(AM.testo)}</p>`;
+    box.hidden = false;
+  });
   $("#info-abbigliamento").innerHTML = blocco(iu.abbigliamento);
   $("#info-escursione").innerHTML = blocco(iu.escursione);
   if (iu.scheda) {
