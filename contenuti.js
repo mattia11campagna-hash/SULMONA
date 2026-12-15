@@ -291,12 +291,12 @@ const CONTENUTI = {
       titolo: "Accessibilità del percorso",
       testo: [
         "L'itinerario si sviluppa prevalentemente lungo le vie del centro storico, con un percorso quasi pianeggiante, lievi variazioni di quota e possibili tratti di pavimentazione irregolare.",
-        "Per chi ha difficoltà motorie, il percorso è accessibile: lo sono tutta la parte pedonale, la Villa Comunale e l'arrivo in piazza. Per ogni tappa è indicato il livello di accessibilità."
+        "Il percorso è accessibile anche a persone con difficoltà motorie: l'intera area pedonale del centro storico, la Villa Comunale e Piazza Garibaldi si percorrono senza barriere. Per le chiese e gli altri luoghi visitati, il livello di accessibilità è indicato in ogni tappa."
       ],
       // spiegazione dei due simboli usati nelle tappe
       legenda: {
-        piena: "Si raggiunge e si visita senza ostacoli.",
-        aiuto: "Ci sono gradini di pochi centimetri o bisogna farsi aprire un ingresso laterale, come la porta laterale della Cattedrale di San Panfilo."
+        piena: "Accesso senza barriere.",
+        aiuto: "Piccoli gradini di pochi centimetri, oppure ingresso da una porta laterale aperta su richiesta, come nella Cattedrale di San Panfilo."
       },
       voci: ["Difficoltà: facile.", "Dislivello: +40 / −30 m.", "Pendenza massima: circa 8%.", "Altitudine: 385–407 m s.l.m.", "Con la pioggia il lastricato può essere scivoloso."]
     },
@@ -533,11 +533,11 @@ const CONTENUTI_EN = {
       titolo: "Route accessibility",
       testo: [
         "The itinerary runs mainly through the streets of the old town, on an almost flat route with slight changes in elevation and possibly uneven paving in places.",
-        "For people with reduced mobility the route is accessible: this includes the whole pedestrian area, the Villa Comunale and the arrival in the square. The accessibility level is shown for each stop."
+        "The route is also accessible to people with reduced mobility: the whole pedestrian area of the old town, the Villa Comunale and Piazza Garibaldi can be walked without barriers. For the churches and other places visited, the accessibility level is shown at each stop."
       ],
       legenda: {
-        piena: "It can be reached and visited without obstacles.",
-        aiuto: "There are steps of a few centimetres, or a side entrance has to be opened on request, such as the side door of the Cathedral of San Panfilo."
+        piena: "Barrier-free access.",
+        aiuto: "Small steps of a few centimetres, or entry through a side door opened on request, as at the Cathedral of San Panfilo."
       },
       voci: ["Difficulty: easy.", "Elevation: +40 / −30 m.", "Maximum gradient: about 8%.", "Altitude: 385–407 m a.s.l.", "When it rains, the paving can be slippery."]
     },
