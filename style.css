@@ -848,3 +848,6 @@ html, body { overflow-x: clip; }
 .social a { font-size: .8rem; }
 .social-icona { width: 20px; height: 20px; }
 @media (max-width: 560px) { .social-nome { font-size: 1.5rem; } }
+
+/* Orario del ritrovo */
+.orario-estremo { display: block; margin: .3rem 0 .2rem; font-family: var(--serif); font-size: 1.35rem; color: var(--accento); }
