@@ -373,7 +373,7 @@ const CONTENUTI = {
   notaProgetto: {
     testo: "Questa pagina è un progetto didattico realizzato per un esame universitario e non è un sito ufficiale.",
     dettaglio: "",          // es. "Corso di … – Università di …" (facoltativo)
-    crediti: "Fotografie © 2026 Mattia Campagna. Tutti i diritti riservati. Per l'uso contattare l'autore.",
+    crediti: "Fotografie e video © 2026 Mattia Campagna. Tutti i diritti riservati. Per l'uso contattare l'autore.",
     video: "Video della tappa VI · Ars: Wallace Multimedia, inserito con il permesso dell'autore.",
     // Partecipanti al progetto: in fondo al sito compaiono in ordine alfabetico per cognome (lo ordina il codice)
     titoloPartecipanti: "Hanno partecipato al progetto",
@@ -610,7 +610,7 @@ const CONTENUTI_EN = {
 
   notaProgetto: {
     testo: "This page is an educational project created for a university exam and is not an official website.",
-    crediti: "Photographs © 2026 Mattia Campagna. All rights reserved. Please contact the author before using them.",
+    crediti: "Photographs and videos © 2026 Mattia Campagna. All rights reserved. Please contact the author before using them.",
     video: "Video of stop VI · Ars: Wallace Multimedia, included with the author's permission.",
     titoloPartecipanti: "Project participants"
   }
