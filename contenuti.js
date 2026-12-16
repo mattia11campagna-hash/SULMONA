@@ -44,26 +44,26 @@ const CONTENUTI = {
   fasceVideo: [
     {
       dopoTappa: 2,
-      file: "video/facciata-cattedrale-san-panfilo-sulmona.mp4",
-      poster: "video/facciata-cattedrale-san-panfilo-sulmona.jpg",
+      file: "video/facciata-cattedrale-san-panfilo-sulmona.mp4?v=2",
+      poster: "video/facciata-cattedrale-san-panfilo-sulmona.jpg?v=2",
       didascalia: "La facciata e il portale gotico della Cattedrale di San Panfilo"
     },
     {
       dopoTappa: 3,
-      file: "video/ingresso-chiesa-madonna-sulmona.mp4",
-      poster: "video/ingresso-chiesa-madonna-sulmona.jpg",
+      file: "video/ingresso-chiesa-madonna-sulmona.mp4?v=2",
+      poster: "video/ingresso-chiesa-madonna-sulmona.jpg?v=2",
       didascalia: "L'ingresso nella chiesa della Santissima Annunziata fino alla statua della Madonna"
     },
     {
       dopoTappa: 5,
-      file: "video/facciata-chiesa-santa-chiara-sulmona.mp4",
-      poster: "video/facciata-chiesa-santa-chiara-sulmona.jpg",
+      file: "video/facciata-chiesa-santa-chiara-sulmona.mp4?v=2",
+      poster: "video/facciata-chiesa-santa-chiara-sulmona.jpg?v=2",
       didascalia: "La facciata della chiesa di Santa Chiara"
     },
     {
       dopoTappa: 7,
-      file: "video/viale-cimitero-monumentale-sulmona.mp4",
-      poster: "video/viale-cimitero-monumentale-sulmona.jpg",
+      file: "video/viale-cimitero-monumentale-sulmona.mp4?v=2",
+      poster: "video/viale-cimitero-monumentale-sulmona.jpg?v=2",
       didascalia: "Un viale del Cimitero Monumentale di Sulmona"
     }
   ],
