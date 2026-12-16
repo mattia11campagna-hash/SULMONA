@@ -851,3 +851,19 @@ html, body { overflow-x: clip; }
 
 /* Orario del ritrovo */
 .orario-estremo { display: block; margin: .3rem 0 .2rem; font-family: var(--serif); font-size: 1.35rem; color: var(--accento); }
+
+/* Brochure scaricabile (prima delle tappe) */
+.brochure { background: #f6f0ee; padding: 0 0 clamp(3rem, 8vw, 6rem); }
+.brochure-interno { border-top: 1px solid var(--linea); padding-top: clamp(3rem, 8vw, 5rem); }
+.brochure-interno { display: grid; grid-template-columns: minmax(140px, 260px) 1fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; max-width: 900px; }
+.brochure-copertina { display: block; box-shadow: 0 18px 40px -18px rgba(0,0,0,.45); transition: transform .5s var(--curva); }
+.brochure-copertina:hover { transform: translateY(-4px); }
+.brochure-copertina img { width: 100%; height: auto; }
+.brochure-titolo { font-size: clamp(2rem, 5vw, 3.4rem); margin-bottom: .6rem; }
+.brochure-invito { font-size: 1.05rem; margin-bottom: .5rem; max-width: 34em; }
+.brochure-meta { color: var(--tenue); font-size: .9rem; margin-bottom: 1.6rem; }
+@media (max-width: 560px) {
+  .brochure-interno { grid-template-columns: 120px 1fr; gap: 1.25rem; }
+  .brochure-titolo { font-size: 1.75rem; }
+  .brochure .bottone { padding-left: .9rem; padding-right: .9rem; letter-spacing: .14em; }
+}

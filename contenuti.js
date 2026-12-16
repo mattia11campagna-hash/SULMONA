@@ -654,7 +654,7 @@ const UI = {
     // testi fissi della pagina (italiano → inglese)
     pagina: {
       "Menu": "Menu", "L'itinerario": "The itinerary", "Scopri": "Discover", "L'itinerario in breve": "The itinerary at a glance",
-      "Info utili": "Useful info", "Il confetto": "Confetti", "Eventi": "Events", "Domande frequenti": "FAQ",
+      "Info utili": "Useful info", "Da scaricare": "To download", "La brochure dell'itinerario": "The itinerary brochure", "PDF · 23 pagine · 10,5 MB": "PDF · 23 pages · 10.5 MB (in Italian)", "Scarica la brochure": "Download the brochure", "Scaricala e portala con te durante l'itinerario per immergerti nell'esperienza.": "Download it and take it with you along the itinerary to immerse yourself in the experience.", "Il confetto": "Confetti", "Eventi": "Events", "Domande frequenti": "FAQ",
       "Apri in Google Maps": "Open in Google Maps", "Scorri": "Scroll", "Benvenuti": "Welcome", "Il percorso": "The route",
       "in breve": "at a glance",
       "Tocca un numero per vedere la tappa. La linea tratteggiata indica l'ordine delle tappe, non il tragitto a piedi.":
