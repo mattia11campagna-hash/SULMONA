@@ -207,7 +207,7 @@ const CONTENUTI = {
       // riquadro sotto il testo della tappa
       focus: {
         titolo: "Focus con l'artigiano",
-        testo: "Il titolare della Confetteria ci guiderà in un racconto sulla nascita e sulla storia del confetto, sui modi in cui viene usato e sui riti di cui è protagonista. Al termine, degustazione di confetti."
+        testo: "Il titolare della Confetteria, Alberto Baboro, ci guiderà in un racconto sulla nascita e sulla storia del confetto, sui modi in cui viene usato e sui riti di cui è protagonista. Al termine, degustazione di confetti."
       },                 // titolo latino della tappa (definitivo)
       pos: [42.0481114, 13.9249979],            // coordinate sulla mappa
       luogo: "Bottega storica",
@@ -506,7 +506,7 @@ const CONTENUTI_EN = {
       luogo: "Historic shop",
       focus: {
         titolo: "Focus with the confectioner",
-        testo: "The owner of the Confetteria will guide us through a talk on the birth and history of the confetto, the ways it is used and the rites in which it plays a central role. It ends with a confetti tasting."
+        testo: "The owner of the Confetteria, Alberto Baboro, will guide us through a talk on the birth and history of the confetto, the ways it is used and the rites in which it plays a central role. It ends with a confetti tasting."
       },
       testo: [
         "Alongside the evolution of taste, one of the most refined expressions of local tradition developed: the making of confetti flowers, born with the Poor Clares of the Monastery of Santa Chiara, who made the first small bouquets by wrapping them in silk threads and shaping flowers, bunches, ears of wheat and rosaries, given as gifts to noblewomen on their wedding day. Made with cotton and silk threads patiently woven together, these composite flowers turn the sweet into an object of art and celebration. Over time new materials and solutions have been added, such as fairy veil or the films used to colour the confetti, further enriching the aesthetic possibilities of the tradition.",
