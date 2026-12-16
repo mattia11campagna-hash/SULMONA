@@ -468,49 +468,49 @@ const CONTENUTI_EN = {
   tappe: [
     {
       nome: "Statue of Ovid",
-      titolo: "The Statue of Ovid and the metamorphoses of humankind in Sulmona",
+      titolo: "Statue of Ovid and the Metamorphoses of Man in Sulmona",
       testo: [
-        "The statue of Publius Ovidius Naso, cast in bronze by Ettore Ferrari, stands in Piazza XX Settembre; it was unveiled on 30 April 1925 in the presence of King Victor Emmanuel III. The statue underlines the deep bond between the poet and his hometown.",
-        "Publius Ovidius Naso was born in Sulmona in 43 BC and died around AD 17–18.",
-        "He studied in Rome, where he moved in cultural and literary circles. His major work is the Metamorphoses. The poem's main theme is the transformation of individual identity, constantly subject to evolution, experience and change. Human beings, too, through the different stages of life – birth, the discovery of the world, of others and of love, maturity, old age and finally death – live through a continuous metamorphosis.",
-        "That is exactly why our journey through Sulmona begins here!"
+        "The bronze statue of Publius Ovidius Naso (Ovid), created by Ettore Ferrari, stands in Piazza XX Settembre; it was unveiled on April 30, 1925, in the presence of King Victor Emmanuel III. The statue highlights the deep bond between the poet and his hometown.",
+        "Publius Ovidius Naso was born in Sulmona in 43 BC and died around 17–18 AD.",
+        "He studied in Rome, where he frequented cultural and literary circles. His masterwork is the Metamorphoses. The poem's central theme is the transformation of individual identity, continuously subject to evolution, experience, and change. Likewise, through the various stages of life—birth, discovering the world, others, and love, maturity, old age, and finally death—human beings undergo a continuous metamorphosis.",
+        "That is precisely why our journey through Sulmona begins right here!"
       ],
       media: { didascalia: "The bronze statue of Ovid in Piazza XX Settembre, with a bell tower and a dome in the background" }
     },
     {
       nome: "Cathedral of San Panfilo",
       luogo: "Episcopal see",
-      titolo: "The Cathedral of San Panfilo: birth, baptism and entry into the community",
+      titolo: "The Cathedral of San Panfilo: Birth, Baptism, and Entry into the Community",
       testo: [
-        "The Cathedral of San Panfilo, built in the 8th century in the northern part of the town, is dedicated to Saint Pamphilus, bishop and patron saint of Sulmona. It is considered the town's oldest place of worship and is the mother church of the Diocese of Sulmona-Valva.",
-        "Because of the earthquakes that struck over the centuries, the Cathedral was rebuilt, keeping its medieval structure and adding Baroque elements. On the outside, in the lower part, is the fine Gothic portal made in 1391 by Nicola Salvitti. Inside is the crypt, one of the oldest and most evocative parts of the Cathedral, where the relics of Saint Pamphilus are kept. The Baptistery dominates the cathedral: it stands at the start of the left aisle and was made in 1757 by the Neapolitan sculptor Giuseppe Bastianelli. Until the early 20th century it was the only place in the diocese where the people of Sulmona celebrated baptism, the first Christian sacrament and an important rite of passage marking the newborn's entry into the community."
+        "The Cathedral of San Panfilo, built in the 8th century and located in the northern part of the town, is dedicated to Saint Pamphilus (San Panfilo), bishop and patron saint of Sulmona. It is considered the town's oldest temple and serves as the mother church of the Diocese of Sulmona-Valva.",
+        "Due to earthquakes over the centuries, the Cathedral was rebuilt while preserving its medieval structure and adding Baroque elements. On the exterior, in the lower section, stands the fine Gothic portal crafted in 1391 by Nicola Salvitti. Inside lies the crypt, one of the oldest and most evocative spaces of the Cathedral, where the relics of Saint Pamphilus are kept. Dominating the interior is the Baptistery, located at the beginning of the left aisle and created in 1757 by the Neapolitan sculptor Giuseppe Bastianelli. For the people of Sulmona, until the early 20th century, it was the only place in the diocese where the sacrament of baptism was celebrated—the first Christian sacrament and an important rite of passage marking the newborn's entry into the community."
       ],
       media: { didascalia: "The baptismal font in the Cathedral of San Panfilo" }
     },
     {
       nome: "Santissima Annunziata Complex",
       luogo: "Civic museums",
-      titolo: "The Santissima Annunziata complex: marriage",
+      titolo: "Complex of the Santissima Annunziata: Marriage",
       testo: [
-        "The Santissima Annunziata complex is made up of the church, founded in 1320, and the adjoining palace. Nothing remains of the original church, since it too was struck by the earthquake of 1706. The façade, entirely rebuilt after 1706, is arranged in two orders of columns; the bell tower, 65.50 metres high, has a square plan and rises over two storeys, each with mullioned windows on every side. The interior has three naves, a shallow transept and three apses; the dome remains visible from outside and serves directly as the building's roof – a unique case in Sulmona. The church of the Santissima Annunziata is much loved by the people of Sulmona, and many of them choose it for the sacrament of marriage. The foundations of Catholic marriage were laid in 1215 at the Fourth Lateran Council, while civil marriage was introduced in France in 1791, during the Revolution."
+        "The complex dedicated to the Santissima Annunziata (Most Holy Annunciation) consists of the church founded in 1320 and the adjoining palace. No traces of the original church remain, as it too was struck by the earthquake of 1706. The façade, completely rebuilt after 1706, is structured on two orders of columns; the bell tower, standing 65.50 meters tall, has a square plan and rises across two tiers, each featuring double-lancet mullioned windows (bifore) on every side. The interior of the church is divided into three naves, with a shallow transept and three apses; the dome remains visible from the outside and directly serves as the roof of the building—a unique case in Sulmona. The Church of the Santissima Annunziata is deeply cherished by the people of Sulmona, and many of them choose it to celebrate the sacrament of marriage. The foundations of Catholic marriage were established in 1215 during the Fourth Lateran Council, whereas civil marriage was instituted in France in 1791 during the Revolution."
       ],
       media: { didascalia: "The Baroque façade, the clock and the bell gable of the Santissima Annunziata" }
     },
     {
       nome: "Piazza Garibaldi",
       luogo: "Formerly the “Market Square”",
-      titolo: "Piazza Garibaldi: generations meeting, communities growing",
+      titolo: "Piazza Garibaldi: Generations Meeting, Communities Growing",
       testo: [
-        "The square has always been a place of meeting, exchange and relationships for every generation; a lively square is a living community. Piazza Garibaldi, Sulmona's main square, is one of the largest in Italy and was once known as the Market Square. Its west side is crossed by the Swabian aqueduct, made up of three sections, which diverted the waters of the Gizio river into the town. The last section is connected to the Fontana del Vecchio, built in 1474, which adjoins Corso Ovidio. The centre of the square is occupied by a large 19th-century monumental fountain, built on an octagonal basin with a tufa rock rising in the middle that supports the shaft of a column. Piazza Garibaldi still hosts the traditional town market every two weeks and the most important religious and traditional events: the Madonna che scappa on Easter Sunday and the Knights' Joust in the last week of July. Piazza Garibaldi tells stories of merchants, knights, religious rites, encounters and ancient traditions, and has always been the beating heart of the town."
+        "The square has always been a place of gathering, exchange, and relationships for all generations; a vibrant square means a thriving community. Piazza Garibaldi, the main square of Sulmona and one of the largest in Italy, was known in the past as Piazza del Mercato (Market Square). The western side of the square is spanned by the Swabian Aqueduct, consisting of three sections built to divert the waters of the Gizio River into the town. Connected to its final section is the Fontana del Vecchio (Fountain of the Old Man), crafted in 1474, which links directly onto Corso Ovidio. The center of the square is occupied by a large 19th-century monumental fountain set within an octagonal basin, from the middle of which rises a tuff rockery supporting the shaft of a column. To this day, Piazza Garibaldi hosts the traditional town market every two weeks as well as Sulmona's most important religious and traditional events: the Madonna che scappa (The Running Madonna) on Easter Sunday, and the Giostra Cavalleresca (Chivalric Joust) during the last week of July. Piazza Garibaldi tells stories of merchants, knights, religious rites, encounters, and ancient traditions, remaining as ever the beating heart of the town."
       ],
       media: { didascalia: "The arches of the medieval aqueduct in Piazza Garibaldi" }
     },
     {
       nome: "Monastery of Santa Chiara",
       luogo: "Diocesan Museum",
-      titolo: "The Monastery and Church of Santa Chiara",
+      titolo: "Monastery and Church of Santa Chiara",
       testo: [
-        "The Monastery of Santa Chiara, on the south-west side of Piazza Garibaldi, was founded between 1260 and 1269. It includes the church, an inner chapel, the bell tower, the two-storey convent, the parlour and some houses. Besides devoting themselves to prayer, the nuns took up crafts such as the artistic making of confetti, which since the 15th century has made Sulmona famous. The façade of the church of Santa Chiara is framed by paired pilasters on a high stone base and finished in plaster; the portal, in stone worked in Baroque forms, is enriched by a curved tympanum with an elliptical stone medallion at its centre; above the portal opens a large rectangular window. Along the side walls are six carved and gilded wooden choir lofts reserved for the cloistered nuns, screened by dense grilles that allowed them to follow the liturgy without being seen by the faithful. Within the walls of the Monastery of Santa Chiara the Poor Clare nuns began working almonds and sugar, inventing the art of making confetti flowers. This tradition is not just part of the past but lives on today: in fact, our itinerary continues to the Confetteria del Corso."
+        "The Monastery of Santa Chiara, located on the southwestern side of Piazza Garibaldi, was founded between 1260 and 1269. The monastery complex comprises the church, an internal chapel, the bell tower, the two-story convent, the parlor, and several adjoining houses. Alongside their devotion to prayer, the nuns engaged in artisanal crafts such as the artistic production of confetti (sugared almonds), which since the 15th century has made the town of Sulmona famous. The façade of the Church of Santa Chiara is framed by paired pilasters set upon a high stone base and finished in plaster; the portal, carved in stone in Baroque style, is enriched by a curved pediment with an elliptical stone medallion at its center, while a large rectangular window opens above the portal. Along the side walls are six carved and gilded wooden choir galleries (coretti), reserved for the cloistered nuns and screened by dense grilles that allowed them to attend liturgical celebrations unseen by the faithful. Within the walls of the Monastery of Santa Chiara, the Poor Clare nuns began working with almonds and sugar, inventing the art of crafting confetto flowers. This tradition belongs not only to the past, but lives on today: indeed, our itinerary continues from here toward the Confetteria del Corso."
       ],
       media: { didascalia: "The former Monastery of Santa Chiara seen through an arch" }
     },
