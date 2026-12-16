@@ -867,3 +867,8 @@ html, body { overflow-x: clip; }
   .brochure-titolo { font-size: 1.75rem; }
   .brochure .bottone { padding-left: .9rem; padding-right: .9rem; letter-spacing: .14em; }
 }
+
+/* Link al sito del corso di laurea (nota del progetto e menu) */
+.link-corso { color: inherit; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.link-corso:hover, .link-corso:focus-visible { color: var(--bianco); }
+.menu-nota .link-corso:hover, .menu-nota .link-corso:focus-visible { color: var(--nero); }

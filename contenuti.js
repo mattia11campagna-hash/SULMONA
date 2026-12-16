@@ -374,6 +374,8 @@ const CONTENUTI = {
     testo: "Questa pagina è un progetto didattico realizzato per un esame universitario e non è un sito ufficiale.",
     insegnamento: "Itinerari culturali e storytelling – Prof. Francesca Fausta Gallo.",
     dettaglio: "Corso di laurea in Turismo sostenibile – Università degli Studi di Teramo.",
+    corso: "Turismo sostenibile",
+    linkCorso: "https://www.unite.it/UniTE/Didattica/Corsi_di_studio/Turismo_Sostenibile_L15",
     crediti: "Fotografie e video © 2026 Mattia Campagna. Tutti i diritti riservati. Per l'uso contattare l'autore.",
     video: "Video della tappa VI · Ars: Wallace Multimedia, inserito con il permesso dell'autore.",
     // Pagine social, in fondo al sito
@@ -625,6 +627,7 @@ const CONTENUTI_EN = {
     titoloSocial: "Follow us",
     insegnamento: "Cultural itineraries and storytelling – Prof. Francesca Fausta Gallo.",
     dettaglio: "Degree course in Sustainable Tourism – University of Teramo.",
+    corso: "Sustainable Tourism",
     testo: "This page is an educational project created for a university exam and is not an official website.",
     crediti: "Photographs and videos © 2026 Mattia Campagna. All rights reserved. Please contact the author before using them.",
     video: "Video of stop VI · Ars: Wallace Multimedia, included with the author's permission.",
@@ -1101,8 +1104,13 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
   window.addEventListener("scroll", mostraInd, { passive: true }); mostraInd();
 
   const np = C.notaProgetto;
+  // il nome del corso diventa un link al sito del corso di laurea
+  const nuovaScheda = LINGUA === "it" ? "si apre in una nuova scheda" : "opens in a new tab";
+  const linkCorso = (x) => (x === np.dettaglio && np.linkCorso && np.corso)
+    ? esc(x).replace(esc(np.corso), `<a class="link-corso" href="${esc(np.linkCorso)}" target="_blank" rel="noopener" aria-label="${esc(np.corso)} (${nuovaScheda})">${esc(np.corso)} ↗</a>`)
+    : esc(x);
   $("#nota-progetto").innerHTML = [np.testo, np.insegnamento, np.dettaglio, np.crediti, np.video].filter((x) => x && x.trim())
-    .map((x) => `<p>${esc(x)}</p>`).join("");
+    .map((x) => `<p>${linkCorso(x)}</p>`).join("");
   // pagine social
   // icone ufficiali scaricate dai kit di Meta (Instagram Glyph White, Facebook Logo Secondary), non modificate
   const ICONE_SOCIAL = { Instagram: "icone/instagram-glyph-white.svg", Facebook: "icone/facebook-logo-secondary.png" };
@@ -1121,6 +1129,6 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
     $("#partecipanti").innerHTML = `<h2 class="part-tit">${esc(np.titoloPartecipanti || "")}</h2><ul class="part-lista">` +
       pp.map((p) => `<li>${esc(p.nome)} <span class="part-cog">${esc(p.cognome)}</span></li>`).join("") + `</ul>`;
   } else { $("#partecipanti").remove(); }
-  $("#menu-nota").innerHTML = [np.testo, np.insegnamento, np.dettaglio].filter((x) => x && x.trim()).map(esc).join("<br>");
+  $("#menu-nota").innerHTML = [np.testo, np.insegnamento, np.dettaglio].filter((x) => x && x.trim()).map(linkCorso).join("<br>");
   $("#anno").textContent = new Date().getFullYear();
 })();
