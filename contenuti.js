@@ -1104,12 +1104,14 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
   $("#nota-progetto").innerHTML = [np.testo, np.insegnamento, np.dettaglio, np.crediti, np.video].filter((x) => x && x.trim())
     .map((x) => `<p>${esc(x)}</p>`).join("");
   // pagine social
+  // icone ufficiali scaricate dai kit di Meta (Instagram Glyph White, Facebook Logo Secondary), non modificate
+  const ICONE_SOCIAL = { Instagram: "icone/instagram-glyph-white.svg", Facebook: "icone/facebook-logo-secondary.png" };
   const SO = (np.social || []).filter((g) => g.link && g.link.length);
   if (SO.length) {
     const nuova = LINGUA === "it" ? "si apre in una nuova scheda" : "opens in a new tab";
     $("#social").innerHTML = `<h2 class="part-tit">${esc(np.titoloSocial || "")}</h2><div class="social-gruppi">` +
       SO.map((g) => `<div class="social-gruppo"><p class="social-nome">${esc(g.gruppo)}</p><ul>` +
-        g.link.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="${esc(l.rete)} – ${esc(g.gruppo)} (${nuova})">${esc(l.rete)} ↗</a></li>`).join("") +
+        g.link.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="${esc(l.rete)} – ${esc(g.gruppo)} (${nuova})">${ICONE_SOCIAL[l.rete] ? `<img class="social-icona" src="${ICONE_SOCIAL[l.rete]}" alt="" width="18" height="18">` : ""}${esc(l.rete)} ↗</a></li>`).join("") +
         `</ul></div>`).join("") + `</div>`;
   } else { $("#social").remove(); }
   // partecipanti in ordine alfabetico per cognome (spazi ignorati: «De Santis» come «DeSantis»)

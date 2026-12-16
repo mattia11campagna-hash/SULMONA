@@ -839,3 +839,12 @@ html, body { overflow-x: clip; }
 .social ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.5rem; }
 .social a { display: inline-block; padding: .4rem 0; font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; color: #f3c9d1; border-bottom: 1px solid currentColor; }
 .social a:hover, .social a:focus-visible { color: #fff; }
+
+.social a { display: inline-flex; align-items: center; gap: .55rem; }
+.social-icona { width: 18px; height: 18px; flex: none; }
+
+/* nomi delle pagine social più grandi */
+.social-nome { font-size: 1.75rem; line-height: 1.2; margin-bottom: .75rem; }
+.social a { font-size: .8rem; }
+.social-icona { width: 20px; height: 20px; }
+@media (max-width: 560px) { .social-nome { font-size: 1.5rem; } }
