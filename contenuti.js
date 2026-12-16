@@ -640,7 +640,7 @@ const UI = {
     descrizione: "Sulmona, the city of Ovid and confetti: a 7-stop itinerary in the heart of the Peligna Valley.",
     // testi fissi della pagina (italiano → inglese)
     pagina: {
-      "Menu": "Menu", "L'itinerario": "The itinerary", "Scopri": "Discover", "Il percorso in breve": "The route at a glance",
+      "Menu": "Menu", "L'itinerario": "The itinerary", "Scopri": "Discover", "L'itinerario in breve": "The itinerary at a glance",
       "Info utili": "Useful info", "Il confetto": "Confetti", "Eventi": "Events", "Domande frequenti": "FAQ",
       "Apri in Google Maps": "Open in Google Maps", "Scorri": "Scroll", "Benvenuti": "Welcome", "Il percorso": "The route",
       "in breve": "at a glance",
@@ -654,7 +654,7 @@ const UI = {
       "Approfondisci": "Discover more", "La città oltre": "The city beyond", "l'itinerario": "the itinerary",
       "Il simbolo della città": "The symbol of the city", "Pronti a partire?": "Ready to go?",
       "Segui il percorso a piedi direttamente dal telefono.": "Follow the walking route straight from your phone.",
-      "Apri il percorso in Google Maps": "Open the route in Google Maps", "Rivedi l'itinerario in breve": "Review the route at a glance",
+      "Apri il percorso in Google Maps": "Open the route in Google Maps", "Rivedi l'itinerario in breve": "Review the itinerary at a glance",
       "Per visualizzare i contenuti di questa pagina è necessario attivare JavaScript.": "Please enable JavaScript to view this page.",
       "Inizia l'itinerario": "Start the itinerary", "Mappa delle tappe": "Map of the stops", "Altre sezioni": "Other sections"
     }
