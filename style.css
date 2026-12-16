@@ -829,3 +829,6 @@ html, body { overflow-x: clip; }
 @media (max-width: 820px) {
   .capitolo-testo > .focus { order: 6; margin-left: 1.25rem; margin-right: 1.25rem; padding-left: 1.1rem; padding-right: 1.1rem; }
 }
+
+/* Nota nel menu: righe intere come nel piè di pagina, con filetto rosa */
+.menu-nota { max-width: none; margin-top: 2.5rem; padding: .9rem 0 .9rem 1.1rem; border-left: 1px solid var(--accento); font-size: .85rem; line-height: 1.7; }
