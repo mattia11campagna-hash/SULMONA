@@ -90,7 +90,7 @@ const CONTENUTI = {
       { etichetta: "Altitudine", valore: "385–407 m s.l.m." }
     ],
     gruppiDati: ["Il percorso", "Altimetria"],   // titoli delle due righe della tabella (4 dati per riga)
-    partenza: { luogo: "Villa Comunale – Viale Roosevelt, 17", orario: "Ore 10:00", pullman: "Per chi parte in pullman da Teramo: ritrovo alle 8:00 in Piazza San Francesco, a Teramo.", guidaPullman: "Federica Pace", nota: "Ritrovo comune per tutto il gruppo: qui scenderà chi arriva in pullman dall'Università di Teramo e qui convergerà chi arriva in auto o in autonomia, da dove partirà l'escursione.", pos: [42.0529098, 13.9210634] },
+    partenza: { luogo: "Villa Comunale – Viale Roosevelt, 17", orario: "Ore 10:00", nota: "Ritrovo comune per tutto il gruppo: qui scenderà chi arriva in pullman dall'Università di Teramo e qui convergerà chi arriva in auto o in autonomia, da dove partirà l'escursione.", pos: [42.0529098, 13.9210634] },
     arrivo: { luogo: "Cimitero Monumentale", nota: "", tempo: "", distanza: "" }, // l'arrivo coincide con l'ultima tappa
     // percorso completo (sul telefono Google apre solo alcune tappe intermedie)
     mapsUrl: "https://www.google.com/maps/dir/Villa+Comunale,+Viale+Roosevelt,+17,+67039+Sulmona+AQ/Statua+di+Ovidio,+Piazza+20+Settembre,+67039+Sulmona+AQ/Cattedrale+di+San+Panfilo,+Viale+Giacomo+Matteotti,+67039+Sulmona+AQ/Complesso+della+Santissima+Annunziata,+Corso+Ovidio,+231,+67039+Sulmona+AQ/Piazza+Garibaldi,+67039+Sulmona+AQ/Uscita+Pedonale+Parcheggio+Coperto+%22Santa+Chiara%22,+Piazza+Giuseppe+Garibaldi,+54,+67039+Sulmona+AQ/Corso+Ovidio,+183,+67039+Sulmona+AQ/Italian+Bar,+Piazza+Santissima+Annunziata,+2,+67039+Sulmona+AQ/Cimitero,+SR487,+1,+67039+Sulmona+AQ/@42.0446953,13.9216606,15z/data=!3m1!4b1!4m58!4m57!1m5!1m1!1s0x133040874fa3826b:0x33f455697cf61564!2m2!1d13.9210634!2d42.0529098!1m5!1m1!1s0x1330407ce600cf33:0xeff0533ba4649be4!2m2!1d13.92421!2d42.0486735!1m5!1m1!1s0x1330408732fe3e7f:0x9e8afeacabeee3af!2m2!1d13.9205357!2d42.0537816!1m5!1m1!1s0x1330407cdb09997f:0x70dc9b48714c9a28!2m2!1d13.9234808!2d42.049282!1m5!1m1!1s0x1330406334e777e7:0x66b0b7778e4832f3!2m2!1d13.9260939!2d42.0479678!1m5!1m1!1s0x13304100695212ef:0xf119497e88f70a77!2m2!1d13.926524!2d42.0477082!1m5!1m1!1s0x1330407cc6fffa3f:0x64213d84da32b34e!2m2!1d13.9249979!2d42.0481114!1m5!1m1!1s0x1330411db1a4fced:0xc30010f332d5ddb4!2m2!1d13.9235152!2d42.049644!1m5!1m1!1s0x133041abef70a13f:0x3e2297018dffcd06!2m2!1d13.9434707!2d42.0355781!2m1!10b1!3e2",
@@ -100,7 +100,6 @@ const CONTENUTI = {
   tappe: [
     {
       nome: "Statua di Ovidio",
-      guida: "Alessia Lazzari",
       accessibilita: "piena",           // "piena" = accessibile, "aiuto" = accessibile con aiuto
       latino: "Metamorphoses",                 // titolo latino della tappa (definitivo)
       pos: [42.0486735, 13.92421],            // coordinate sulla mappa
@@ -123,7 +122,6 @@ const CONTENUTI = {
     },
     {
       nome: "Cattedrale di San Panfilo",
-      guida: "Maria Grazia Dragoni",
       accessibilita: "aiuto",
       latino: "Ortus",                 // titolo latino della tappa (definitivo)
       pos: [42.0537816, 13.9205357],            // coordinate sulla mappa
@@ -145,7 +143,6 @@ const CONTENUTI = {
     },
     {
       nome: "Complesso della Santissima Annunziata",
-      guida: "Anastasia",
       accessibilita: "aiuto",
       latino: "Nuptiae",                 // titolo latino della tappa (definitivo)
       pos: [42.049282, 13.9234808],            // coordinate sulla mappa
@@ -166,7 +163,6 @@ const CONTENUTI = {
     },
     {
       nome: "Piazza Garibaldi",
-      guida: "Riccardo Chiarolla",
       accessibilita: "piena",
       latino: "Humanitas",                 // titolo latino della tappa (definitivo)
       pos: [42.0479678, 13.9260939],            // coordinate sulla mappa
@@ -187,7 +183,6 @@ const CONTENUTI = {
     },
     {
       nome: "Monastero di Santa Chiara",
-      guida: "Federica Andreelli",
       accessibilita: "aiuto",
       latino: "Memoria",                 // titolo latino della tappa (definitivo)
       pos: [42.0477082, 13.926524],            // coordinate sulla mappa
@@ -248,7 +243,6 @@ const CONTENUTI = {
     },
     {
       nome: "Cimitero Monumentale",
-      guida: "Omar Kabunda",
       accessibilita: "piena",
       latino: "Requies",                 // titolo latino della tappa (definitivo)
       pos: [42.0355781, 13.9434707],            // coordinate sulla mappa
@@ -467,7 +461,7 @@ const CONTENUTI_EN = {
       { etichetta: "Altitude", valore: "385–407 m a.s.l." }
     ],
     gruppiDati: ["The route", "Elevation"],
-    partenza: { orario: "10:00 a.m.", pullman: "For those leaving by coach from Teramo: meeting at 8:00 a.m. in Piazza San Francesco, Teramo.", nota: "Common meeting point for the whole group: those arriving by coach from the University of Teramo will get off here, and those arriving by car or on their own will gather here too. The excursion starts from here." },
+    partenza: { orario: "10:00 a.m.", nota: "Common meeting point for the whole group: those arriving by coach from the University of Teramo will get off here, and those arriving by car or on their own will gather here too. The excursion starts from here." },
     arrivo: { luogo: "Monumental Cemetery" }
   },
 
@@ -641,7 +635,7 @@ const CONTENUTI_EN = {
 /* Testi fissi dell'interfaccia (pulsanti, etichette, menu) */
 const UI = {
   it: {
-    successiva: "Tappa successiva", sosta: "Sosta", approfondisci: "Approfondisci", infoUtili: "Info utili", portami: "Portami qui ↗", pausaVideo: "Metti in pausa il video", accPiena: "Accessibile", accAiuto: "Accessibile con aiuto", guida: "Guida", guidaPullman: "Guida in pullman", avviaVideo: "Avvia il video",
+    successiva: "Tappa successiva", sosta: "Sosta", approfondisci: "Approfondisci", infoUtili: "Info utili", portami: "Portami qui ↗", pausaVideo: "Metti in pausa il video", accPiena: "Accessibile", accAiuto: "Accessibile con aiuto", avviaVideo: "Avvia il video",
     orari: "Orari e biglietti ↗", orariMancanti: "Orari: link da inserire", partenza: "Punto di incontro e partenza", arrivo: "Arrivo",
     tappa: "Tappa", leggi: "Leggi la tappa ↓", tutto: "Tutto il percorso", centro: "Centro storico",
     mappaAssente: "La mappa non è disponibile: usa il pulsante qui sotto per aprire il percorso in Google Maps.",
@@ -650,7 +644,7 @@ const UI = {
     descrizione: "Sulmona, la città di Ovidio e dei confetti: un itinerario in 7 tappe nel cuore della Valle Peligna."
   },
   en: {
-    successiva: "Next stop", sosta: "Break", approfondisci: "Discover more", infoUtili: "Useful info", portami: "Take me there ↗", pausaVideo: "Pause the video", accPiena: "Accessible", accAiuto: "Accessible with assistance", guida: "Guide", guidaPullman: "Guide on the coach", avviaVideo: "Play the video",
+    successiva: "Next stop", sosta: "Break", approfondisci: "Discover more", infoUtili: "Useful info", portami: "Take me there ↗", pausaVideo: "Pause the video", accPiena: "Accessible", accAiuto: "Accessible with assistance", avviaVideo: "Play the video",
     orari: "Opening hours & tickets ↗", orariMancanti: "Hours: link to be added", partenza: "Meeting and starting point", arrivo: "Finish",
     tappa: "Stop", leggi: "Read about this stop ↓", tutto: "Whole route", centro: "Old town",
     mappaAssente: "The map is not available: use the button below to open the route in Google Maps.",
@@ -846,7 +840,7 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
     ? `<span class="acc acc-${t.accessibilita} ${classe}">${ICONA_ACC}<span>${t.accessibilita === "piena" ? T.accPiena : T.accAiuto}</span></span>` : "";
 
   $("#percorso-lista").innerHTML =
-    `<li class="estremo"><span class="etichetta-mini">${T.partenza}</span><span class="luogo-estremo">${val(P.partenza.luogo)}</span>${pieno(P.partenza.orario) ? `<span class="orario-estremo">${esc(P.partenza.orario)}</span>` : ""}${pieno(P.partenza.pullman) ? `<span class="pullman-nota">${esc(P.partenza.pullman)}${pieno(P.partenza.guidaPullman) ? ` ${T.guidaPullman}: ${esc(P.partenza.guidaPullman)}.` : ""}</span>` : ""}${pieno(P.partenza.nota) ? `<span class="nota">${esc(P.partenza.nota)}</span>` : ""}</li>` +
+    `<li class="estremo"><span class="etichetta-mini">${T.partenza}</span><span class="luogo-estremo">${val(P.partenza.luogo)}</span>${pieno(P.partenza.orario) ? `<span class="orario-estremo">${esc(P.partenza.orario)}</span>` : ""}${pieno(P.partenza.nota) ? `<span class="nota">${esc(P.partenza.nota)}</span>` : ""}</li>` +
     S.map((t, i) => tratto(t.tempo, t.distanza) +
       `<li ${t.sosta ? `id="${t.id}"` : ""}${t.colore ? ` style="--c:${t.colore}"` : ""} class="fermata ${t.sosta ? "sosta" : ""} ${i === S.length - 1 && P.arrivo.luogo === t.nome ? "ultima" : ""}">${i === S.length - 1 && P.arrivo.luogo === t.nome ? `<span class="etichetta-mini arrivo-mini">${T.arrivo}</span>` : t.sosta ? `<span class="etichetta-mini arrivo-mini">${T.sosta}</span>` : ""}<a href="#${t.id}"><span class="n">${t.rom}</span><span class="t">${t.latino ? `${esc(t.nome)} <span class="luogo-lista">${esc(t.latino)}</span>` : esc(t.nome)}</span></a>${acc(t, "acc-lista")}<span class="azioni">${portami(t)}${linkOrari(t.orari)}</span></li>`).join("") +
     (P.arrivo.luogo === C.tappe[C.tappe.length - 1].nome
@@ -870,7 +864,6 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
           ${acc(t, "acc-capitolo")}
           <h3>${esc(t.latino || t.nome)}</h3>
           ${t.latino ? `<p class="capitolo-luogo">${esc(t.titolo || t.nome)}</p>` : ""}
-          ${t.guida ? `<p class="guida"><span class="guida-et">${T.guida}</span> ${esc(t.guida)}</p>` : ""}
           <div class="capitolo-corpo">${(Array.isArray(t.testo) ? t.testo : [t.testo]).map((x) => `<p class="${da(x) ? "da-inserire" : ""}">${esc(x)}</p>`).join("")}</div>
           ${t.focus && t.focus.testo ? `<aside class="focus"><p class="etichetta">${esc(t.focus.titolo || "")}</p><p>${esc(t.focus.testo)}</p></aside>` : ""}
           <p class="azioni-capitolo">${portami(t)}${linkOrari(t.orari)}</p>
@@ -988,7 +981,7 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
     if (P.partenza.pos) {
       punti.push(P.partenza.pos);
       L.marker(P.partenza.pos, { icon: icona("P", "pin-partenza"), title: T.partenza }).addTo(mappa).on("add", function () { segnaposti.push(this); }).fire("add")
-        .bindPopup(`<p class="pop-et">${T.partenza}</p><p class="pop-t">${esc(P.partenza.luogo)}</p>${pieno(P.partenza.orario) ? `<p class="pop-et">${esc(P.partenza.orario)}</p>` : ""}${pieno(P.partenza.pullman) ? `<p class="pop-nota">${esc(P.partenza.pullman)}</p>` : ""}${pieno(P.partenza.nota) ? `<p class="pop-nota">${esc(P.partenza.nota)}</p>` : ""}${portami(P.partenza, "pop-link")}`);
+        .bindPopup(`<p class="pop-et">${T.partenza}</p><p class="pop-t">${esc(P.partenza.luogo)}</p>${pieno(P.partenza.orario) ? `<p class="pop-et">${esc(P.partenza.orario)}</p>` : ""}${pieno(P.partenza.nota) ? `<p class="pop-nota">${esc(P.partenza.nota)}</p>` : ""}${portami(P.partenza, "pop-link")}`);
     }
     S.forEach((t, i) => {
       if (!t.pos) return;
