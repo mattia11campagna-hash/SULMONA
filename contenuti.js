@@ -1095,6 +1095,6 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
     $("#partecipanti").innerHTML = `<h2 class="part-tit">${esc(np.titoloPartecipanti || "")}</h2><ul class="part-lista">` +
       pp.map((p) => `<li>${esc(p.nome)} <span class="part-cog">${esc(p.cognome)}</span></li>`).join("") + `</ul>`;
   } else { $("#partecipanti").remove(); }
-  $("#menu-nota").textContent = np.testo;
+  $("#menu-nota").innerHTML = [np.testo, np.dettaglio].filter((x) => x && x.trim()).map(esc).join("<br>");
   $("#anno").textContent = new Date().getFullYear();
 })();
