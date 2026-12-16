@@ -376,6 +376,18 @@ const CONTENUTI = {
     dettaglio: "Corso di laurea in Turismo sostenibile – Università degli Studi di Teramo.",
     crediti: "Fotografie e video © 2026 Mattia Campagna. Tutti i diritti riservati. Per l'uso contattare l'autore.",
     video: "Video della tappa VI · Ars: Wallace Multimedia, inserito con il permesso dell'autore.",
+    // Pagine social, in fondo al sito
+    titoloSocial: "Seguici",
+    social: [
+      { gruppo: "Sulmona da scoprire", link: [
+        { rete: "Instagram", url: "https://www.instagram.com/sulmona_da_scoprire/" },
+        { rete: "Facebook", url: "https://www.facebook.com/profile.php?id=61597188596853" }
+      ] },
+      { gruppo: "Turismo sostenibile UniTE", link: [
+        { rete: "Instagram", url: "https://www.instagram.com/turismosostenibile_unite/" },
+        { rete: "Facebook", url: "https://www.facebook.com/turismosostenibileunite" }
+      ] }
+    ],
     // Partecipanti al progetto: in fondo al sito compaiono in ordine alfabetico per cognome (lo ordina il codice)
     titoloPartecipanti: "Hanno partecipato al progetto",
     partecipanti: [
@@ -610,6 +622,7 @@ const CONTENUTI_EN = {
 
 
   notaProgetto: {
+    titoloSocial: "Follow us",
     insegnamento: "Cultural itineraries and storytelling – Prof. Francesca Fausta Gallo.",
     dettaglio: "Degree course in Sustainable Tourism – University of Teramo.",
     testo: "This page is an educational project created for a university exam and is not an official website.",
@@ -1090,6 +1103,15 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
   const np = C.notaProgetto;
   $("#nota-progetto").innerHTML = [np.testo, np.insegnamento, np.dettaglio, np.crediti, np.video].filter((x) => x && x.trim())
     .map((x) => `<p>${esc(x)}</p>`).join("");
+  // pagine social
+  const SO = (np.social || []).filter((g) => g.link && g.link.length);
+  if (SO.length) {
+    const nuova = LINGUA === "it" ? "si apre in una nuova scheda" : "opens in a new tab";
+    $("#social").innerHTML = `<h2 class="part-tit">${esc(np.titoloSocial || "")}</h2><div class="social-gruppi">` +
+      SO.map((g) => `<div class="social-gruppo"><p class="social-nome">${esc(g.gruppo)}</p><ul>` +
+        g.link.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="${esc(l.rete)} – ${esc(g.gruppo)} (${nuova})">${esc(l.rete)} ↗</a></li>`).join("") +
+        `</ul></div>`).join("") + `</div>`;
+  } else { $("#social").remove(); }
   // partecipanti in ordine alfabetico per cognome (spazi ignorati: «De Santis» come «DeSantis»)
   const chiave = (p) => (p.cognome + " " + p.nome).replace(/\s+/g, "").toLocaleLowerCase("it");
   const pp = (np.partecipanti || []).slice().sort((a, b) => chiave(a).localeCompare(chiave(b), "it"));

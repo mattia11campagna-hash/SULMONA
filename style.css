@@ -832,3 +832,10 @@ html, body { overflow-x: clip; }
 
 /* Nota nel menu: righe intere come nel piè di pagina, con filetto rosa */
 .menu-nota { max-width: none; margin-top: 2.5rem; padding: .9rem 0 .9rem 1.1rem; border-left: 1px solid var(--accento); font-size: .85rem; line-height: 1.7; }
+
+/* Piè di pagina: pagine social */
+.social-gruppi { display: flex; flex-wrap: wrap; gap: 1.5rem 4rem; }
+.social-nome { margin: 0 0 .5rem; font-family: var(--serif); font-size: 1.25rem; color: #e8e3dc; }
+.social ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.5rem; }
+.social a { display: inline-block; padding: .4rem 0; font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; color: #f3c9d1; border-bottom: 1px solid currentColor; }
+.social a:hover, .social a:focus-visible { color: #fff; }
