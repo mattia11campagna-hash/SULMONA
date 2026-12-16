@@ -372,6 +372,7 @@ const CONTENUTI = {
   /* ---------- Nota sul progetto ---------- */
   notaProgetto: {
     testo: "Questa pagina è un progetto didattico realizzato per un esame universitario e non è un sito ufficiale.",
+    insegnamento: "Itinerari culturali e storytelling – Prof. Francesca Fausta Gallo.",
     dettaglio: "Corso di laurea in Turismo sostenibile – Università degli Studi di Teramo.",
     crediti: "Fotografie e video © 2026 Mattia Campagna. Tutti i diritti riservati. Per l'uso contattare l'autore.",
     video: "Video della tappa VI · Ars: Wallace Multimedia, inserito con il permesso dell'autore.",
@@ -609,6 +610,7 @@ const CONTENUTI_EN = {
 
 
   notaProgetto: {
+    insegnamento: "Cultural itineraries and storytelling – Prof. Francesca Fausta Gallo.",
     dettaglio: "Degree course in Sustainable Tourism – University of Teramo.",
     testo: "This page is an educational project created for a university exam and is not an official website.",
     crediti: "Photographs and videos © 2026 Mattia Campagna. All rights reserved. Please contact the author before using them.",
@@ -1086,7 +1088,7 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
   window.addEventListener("scroll", mostraInd, { passive: true }); mostraInd();
 
   const np = C.notaProgetto;
-  $("#nota-progetto").innerHTML = [np.testo, np.dettaglio, np.crediti, np.video].filter((x) => x && x.trim())
+  $("#nota-progetto").innerHTML = [np.testo, np.insegnamento, np.dettaglio, np.crediti, np.video].filter((x) => x && x.trim())
     .map((x) => `<p>${esc(x)}</p>`).join("");
   // partecipanti in ordine alfabetico per cognome (spazi ignorati: «De Santis» come «DeSantis»)
   const chiave = (p) => (p.cognome + " " + p.nome).replace(/\s+/g, "").toLocaleLowerCase("it");
@@ -1095,6 +1097,6 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
     $("#partecipanti").innerHTML = `<h2 class="part-tit">${esc(np.titoloPartecipanti || "")}</h2><ul class="part-lista">` +
       pp.map((p) => `<li>${esc(p.nome)} <span class="part-cog">${esc(p.cognome)}</span></li>`).join("") + `</ul>`;
   } else { $("#partecipanti").remove(); }
-  $("#menu-nota").innerHTML = [np.testo, np.dettaglio].filter((x) => x && x.trim()).map(esc).join("<br>");
+  $("#menu-nota").innerHTML = [np.testo, np.insegnamento, np.dettaglio].filter((x) => x && x.trim()).map(esc).join("<br>");
   $("#anno").textContent = new Date().getFullYear();
 })();
