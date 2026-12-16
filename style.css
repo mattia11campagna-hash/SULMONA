@@ -872,3 +872,10 @@ html, body { overflow-x: clip; }
 .link-corso { color: inherit; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 .link-corso:hover, .link-corso:focus-visible { color: var(--bianco); }
 .menu-nota .link-corso:hover, .menu-nota .link-corso:focus-visible { color: var(--nero); }
+
+/* Sezione: scopri il corso di laurea */
+.corso-laurea { background: var(--bianco); padding: clamp(4rem, 10vw, 7rem) 0; border-top: 1px solid var(--linea); }
+.corso-interno { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: end; }
+.corso-laurea h2 { font-size: clamp(2.4rem, 6vw, 4.4rem); }
+.corso-testo p { font-size: 1.1rem; max-width: 30em; margin-bottom: 1.75rem; }
+@media (max-width: 760px) { .corso-interno { grid-template-columns: 1fr; gap: 1.5rem; } }
