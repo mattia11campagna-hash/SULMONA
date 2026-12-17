@@ -316,6 +316,18 @@ const CONTENUTI = {
         "Si raccomanda di rispettare la sacralità dei luoghi visitati e le indicazioni degli accompagnatori."
       ]
     },
+    // In caso di necessità: numeri e luoghi utili (dati verificati dall'autore, dicembre 2026)
+    necessita: {
+      titolo: "In caso di necessità",
+      sottotitolo: "Emergenze, guardia medica, ospedale, farmacie e defibrillatori",
+      voci: [
+        { icona: "emergenza", etichetta: "Emergenze", numero: "112", tel: "112", testo: "Numero unico europeo: ambulanza, carabinieri, polizia, vigili del fuoco. Gratuito, attivo 24 ore su 24." },
+        { icona: "medico", etichetta: "Guardia medica", numero: "116117", tel: "116117", testo: "Per le cure mediche non urgenti. Gratuito, attivo 24 ore su 24. Sede presso l'Ospedale, Viale Mazzini." },
+        { icona: "ospedale", etichetta: "Ospedale e Pronto Soccorso", numero: "0864 4991", tel: "+3908644991", testo: "Ospedale dell'Annunziata, Viale Mazzini 100." },
+        { icona: "farmacia", etichetta: "Farmacie vicine al percorso", elenco: ["Farmacia del Corso, Corso Ovidio 214", "Farmacia Delfino, Piazza Garibaldi 11", "Farmacia del Carmine, Piazza del Carmine 6/9"], testo: "Per i turni, vedi il cartello esposto fuori dalle farmacie." },
+        { icona: "dae", etichetta: "Defibrillatori", elenco: ["Cattedrale di San Panfilo (tappa II), all'interno, presso la canonica", "Piazza Garibaldi, all'ingresso «S. Chiara» del parcheggio coperto", "Comune di Sulmona, all'ingresso principale di Palazzo Mazara", "Scuola primaria Lola Di Stefano", "Stadio comunale F. Pallozzi"], testo: "Utilizzabili solo negli orari di apertura delle strutture. Fonte: mappa dei defibrillatori dell'associazione Diadema, aggiornata al 2021." }
+      ]
+    },
     portare: ["Acqua.", "Zaino leggero.", "Smartphone carico o fotocamera.", "Ombrello o impermeabile."],
     nonPortare: ["Borse e zaini ingombranti.", "Oggetti non necessari.", "Attrezzature inutilmente pesanti.", "Scarpe con il tacco o calzature poco adatte alla camminata."],
     scheda: {
@@ -576,6 +588,17 @@ const CONTENUTI_EN = {
         "Please respect the sacred nature of the places visited and follow the guides' instructions."
       ]
     },
+    necessita: {
+      titolo: "In case of need",
+      sottotitolo: "Emergencies, out-of-hours doctor, hospital, pharmacies and defibrillators",
+      voci: [
+        { icona: "emergenza", etichetta: "Emergencies", numero: "112", tel: "112", testo: "European emergency number: ambulance, police, fire brigade. Free, available 24 hours a day." },
+        { icona: "medico", etichetta: "Out-of-hours doctor", numero: "116117", tel: "116117", testo: "For non-urgent medical care. Free, available 24 hours a day. Based at the hospital, Viale Mazzini." },
+        { icona: "ospedale", etichetta: "Hospital and A&E", numero: "0864 4991", tel: "+3908644991", testo: "Ospedale dell'Annunziata, Viale Mazzini 100." },
+        { icona: "farmacia", etichetta: "Pharmacies near the route", elenco: ["Farmacia del Corso, Corso Ovidio 214", "Farmacia Delfino, Piazza Garibaldi 11", "Farmacia del Carmine, Piazza del Carmine 6/9"], testo: "For the pharmacy on duty, see the notice displayed outside each pharmacy." },
+        { icona: "dae", etichetta: "Defibrillators", elenco: ["Cathedral of San Panfilo (stop II), inside, at the canonry", "Piazza Garibaldi, at the «S. Chiara» entrance of the covered car park", "Town Hall, at the main entrance of Palazzo Mazara", "Lola Di Stefano primary school", "F. Pallozzi municipal stadium"], testo: "Usable only during the opening hours of each building. Source: defibrillator map by the Diadema association, updated in 2021." }
+      ]
+    },
     portare: ["Water.", "A light backpack.", "A charged smartphone or a camera.", "An umbrella or a raincoat."],
     nonPortare: ["Bulky bags and backpacks.", "Unnecessary items.", "Needlessly heavy equipment.", "High heels or footwear unsuitable for walking."],
     scheda: {
@@ -657,7 +680,7 @@ const UI = {
     // testi fissi della pagina (italiano → inglese)
     pagina: {
       "Menu": "Menu", "L'itinerario": "The itinerary", "Scopri": "Discover", "L'itinerario in breve": "The itinerary at a glance",
-      "Info utili": "Useful info", "Il corso di laurea": "The degree course", "Scopri<br>Turismo sostenibile": "Discover<br>Sustainable Tourism", "Questo itinerario è nato nel corso di laurea triennale in Turismo sostenibile (classe L‑15) dell'Università degli Studi di Teramo.": "This itinerary was created within the bachelor's degree course in Sustainable Tourism (class L‑15) at the University of Teramo.", "Scopri il corso ": "Discover the course ", "Da scaricare": "To download", "La brochure dell'itinerario": "The itinerary brochure", "PDF · 23 pagine · 10,5 MB": "PDF · 23 pages · 10.5 MB (in Italian)", "Scarica la brochure": "Download the brochure", "Scaricala e portala con te durante l'itinerario per immergerti nell'esperienza.": "Download it and take it with you along the itinerary to immerse yourself in the experience.", "Il confetto": "Confetti", "Eventi": "Events", "Domande frequenti": "FAQ",
+      "Info utili": "Useful info", "In caso di necessità": "In case of need", "Il corso di laurea": "The degree course", "Scopri<br>Turismo sostenibile": "Discover<br>Sustainable Tourism", "Questo itinerario è nato nel corso di laurea triennale in Turismo sostenibile (classe L‑15) dell'Università degli Studi di Teramo.": "This itinerary was created within the bachelor's degree course in Sustainable Tourism (class L‑15) at the University of Teramo.", "Scopri il corso ": "Discover the course ", "Da scaricare": "To download", "La brochure dell'itinerario": "The itinerary brochure", "PDF · 23 pagine · 10,5 MB": "PDF · 23 pages · 10.5 MB (in Italian)", "Scarica la brochure": "Download the brochure", "Scaricala e portala con te durante l'itinerario per immergerti nell'esperienza.": "Download it and take it with you along the itinerary to immerse yourself in the experience.", "Il confetto": "Confetti", "Eventi": "Events", "Domande frequenti": "FAQ",
       "Apri in Google Maps": "Open in Google Maps", "Scorri": "Scroll", "Benvenuti": "Welcome", "Il percorso": "The route",
       "in breve": "at a glance",
       "Tocca un numero per vedere la tappa. La linea tratteggiata indica l'ordine delle tappe, non il tragitto a piedi.":
@@ -944,6 +967,23 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
     box.innerHTML = `<svg class="am-icona" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6.5a2 2 0 0 1-4 0"/><path d="M12 3v-1"/><path d="M8 16.5l-.8 1.4M16 16.5l-.8 1.4M11 20.5l-.8 1.4"/></svg><p><strong>${esc(AM.titolo)}</strong> ${esc(AM.testo)}</p>`;
     box.hidden = false;
   });
+  /* ---------- In caso di necessità ---------- */
+  if (iu.necessita) {
+    $("#necessita-titolo").textContent = iu.necessita.titolo;
+    $("#necessita-sotto").textContent = iu.necessita.sottotitolo || "";
+    // un link a #necessita (menu) apre la tendina
+    const apriNec = () => { if (location.hash === "#necessita") document.getElementById("necessita").open = true; };
+    window.addEventListener("hashchange", apriNec); apriNec();
+    document.querySelectorAll('a[href="#necessita"]').forEach((a) => a.addEventListener("click", () => { document.getElementById("necessita").open = true; }));
+    const NEC_ICONE = {
+      emergenza: '<path d="M7 18v-5a5 5 0 0 1 10 0v5"/><path d="M5 21h14v-3H5z"/><path d="M12 2v2M4.2 5.2l1.4 1.4M19.8 5.2l-1.4 1.4M2 12h2M20 12h2"/>',
+      medico: '<path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/>',
+      ospedale: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8v8M15 8v8M9 12h6"/>',
+      farmacia: '<path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z"/>',
+      dae: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M12.5 8.5 10.5 12h3l-2 3.5"/>'
+    };
+    $("#necessita-voci").innerHTML = iu.necessita.voci.map((v) => `<div class="nec-voce nec-${esc(v.icona || "")}"><dt>${v.icona && NEC_ICONE[v.icona] ? `<svg class="nec-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${NEC_ICONE[v.icona]}</svg>` : ""}<span>${esc(v.etichetta)}</span></dt><dd>${v.numero ? `<a class="nec-num" href="tel:${esc(v.tel)}">${esc(v.numero)}</a>` : ""}${v.elenco ? `<ul class="nec-elenco">${v.elenco.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}<span>${esc(v.testo)}</span></dd></div>`).join("");
+  } else { const n = document.getElementById("necessita"); if (n) n.remove(); }
   $("#info-abbigliamento").innerHTML = blocco(iu.abbigliamento);
   $("#info-escursione").innerHTML = blocco(iu.escursione);
   if (iu.scheda) {

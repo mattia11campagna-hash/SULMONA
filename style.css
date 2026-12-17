@@ -879,3 +879,56 @@ html, body { overflow-x: clip; }
 .corso-laurea h2 { font-size: clamp(2.4rem, 6vw, 4.4rem); }
 .corso-testo p { font-size: 1.1rem; max-width: 30em; margin-bottom: 1.75rem; }
 @media (max-width: 760px) { .corso-interno { grid-template-columns: 1fr; gap: 1.5rem; } }
+
+/* In caso di necessità (Info utili) */
+.necessita { margin: 0 0 5rem; border: 1px solid var(--linea); border-left: 3px solid var(--accento); background: #fbfaf8; scroll-margin-top: calc(var(--barra) + 1rem); }
+.nec-voci { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 3rem; margin: 0; }
+.nec-voce dt { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: var(--tenue); margin-bottom: .4rem; }
+.nec-voce dd { margin: 0; display: flex; flex-direction: column; gap: .35rem; }
+.nec-num { font-family: var(--serif); font-variant-numeric: lining-nums; font-size: 2.2rem; line-height: 1.05; color: var(--nero); text-decoration: none; border-bottom: 1px solid var(--linea); align-self: flex-start; }
+.nec-num:hover, .nec-num:focus-visible { border-bottom-color: var(--accento); }
+.nec-voce dd span { font-size: .95rem; }
+@media (max-width: 900px) { .nec-voci { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .nec-voci { grid-template-columns: 1fr; gap: 1.5rem; } }
+
+.nec-elenco { list-style: none; margin: 0 0 .2rem; padding: 0; }
+.nec-elenco li { position: relative; padding: 0 0 .45rem 1.1rem; font-size: .95rem; }
+.nec-elenco li::before { content: ""; position: absolute; left: 0; top: .55em; width: .45rem; height: .45rem; border-radius: 50%; background: var(--accento); }
+.nec-voce:has(.nec-elenco) { grid-column: span 1; }
+.nec-voce dd span.nec-nota, .nec-elenco + span { color: var(--tenue); font-size: .88rem; }
+
+/* Tendina «In caso di necessità» */
+.nec-apri { display: flex; align-items: center; gap: 1.1rem; padding: 1.4rem 2rem; cursor: pointer; list-style: none; }
+.nec-apri::-webkit-details-marker { display: none; }
+.nec-apri:hover .nec-tit { color: var(--accento); }
+.nec-apri:focus-visible { outline: 2px solid var(--accento); outline-offset: 2px; }
+.nec-icona { flex: none; width: 2.4rem; height: 2.4rem; padding: .55rem; border-radius: 50%; background: var(--accento); fill: #fff; }
+.nec-testa { flex: 1; display: flex; flex-direction: column; gap: .2rem; }
+.nec-tit { font-family: var(--serif); font-size: 1.7rem; line-height: 1.1; color: var(--nero); transition: color .2s; }
+.nec-sotto { font-size: .9rem; color: var(--tenue); }
+.nec-freccia { flex: none; width: 2.2rem; height: 2.2rem; border: 1px solid var(--nero); border-radius: 50%; position: relative; transition: transform .3s var(--curva); }
+.nec-freccia::before { content: ""; position: absolute; left: 50%; top: 45%; width: .5rem; height: .5rem; border-right: 1.5px solid var(--nero); border-bottom: 1.5px solid var(--nero); transform: translate(-50%, -50%) rotate(45deg); }
+.necessita[open] .nec-freccia { transform: rotate(180deg); }
+.necessita .nec-voci { padding: .5rem 2rem 2.2rem 5.5rem; border-top: 1px solid var(--linea); padding-top: 1.8rem; }
+@media (max-width: 560px) {
+  .nec-apri { padding: 1.1rem 1rem; gap: .8rem; }
+  .nec-tit { font-size: 1.4rem; }
+  .necessita .nec-voci { padding: 1.5rem 1.1rem 1.8rem; }
+}
+
+/* Tendina «In caso di necessità»: riquadri colorati per voce, con simbolo (proposta C) */
+.nec-voce dt { display: flex; align-items: center; gap: .6rem; font-size: .74rem; }
+.nec-ic { display: block; flex: none; width: 2rem; height: 2rem; padding: .4rem; border-radius: 50%; border: 1px solid currentColor; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; color: #a23e53; }
+.nec-medico .nec-ic { color: #3d5a73; }
+.nec-ospedale .nec-ic { color: #8a6a3f; }
+.nec-farmacia .nec-ic { color: #3f6b4e; }
+.necessita .nec-voci { gap: 1rem; padding: 1.8rem 2rem 2.2rem; }
+.nec-voce { padding: 1.4rem 1.5rem 1.5rem; border-top: 3px solid var(--linea); }
+.nec-emergenza { background: #f6e4e7; border-color: #a23e53; }
+.nec-medico { background: #e3eaf0; border-color: #3d5a73; }
+.nec-ospedale { background: #efe6d8; border-color: #8a6a3f; }
+.nec-farmacia { background: #e1eae1; border-color: #3f6b4e; }
+.nec-dae { background: #f3e7ea; border-color: #a23e53; }
+.nec-voce .nec-num { border-bottom-color: rgba(0, 0, 0, .15); }
+.nec-voce dt > span { color: var(--nero); }
+@media (max-width: 560px) { .necessita .nec-voci { padding: 1.2rem .9rem 1.4rem; gap: .8rem; } .nec-voce { padding: 1.2rem 1.1rem 1.3rem; } }

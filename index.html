@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="leaflet.css">
-  <link rel="stylesheet" href="style.css?v=92">
+  <link rel="stylesheet" href="style.css?v=97">
   <!-- HREFLANG:INIZIO -->
   <link rel="alternate" hreflang="it" href="https://mattia11campagna-hash.github.io/SULMONA/">
   <link rel="alternate" hreflang="en" href="https://mattia11campagna-hash.github.io/SULMONA/en.html">
@@ -50,6 +50,7 @@
         <ul class="menu-link">
           <li><a href="#percorso">L'itinerario in breve</a></li>
           <li><a href="#info">Info utili</a></li>
+          <li><a href="#necessita">In caso di necessità</a></li>
           <li><a href="#confetto">Il confetto</a></li>
           <li><a href="#eventi">Eventi</a></li>
           <li><a href="#faq">Domande frequenti</a></li>
@@ -165,6 +166,16 @@
           <div id="info-abbigliamento" class="info-blocco rivela"></div>
           <div id="info-escursione" class="info-blocco rivela"></div>
         </div>
+
+        <!-- In caso di necessità -->
+        <details id="necessita" class="necessita rivela">
+          <summary class="nec-apri">
+            <svg class="nec-icona" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>
+            <span class="nec-testa"><span id="necessita-titolo" class="nec-tit"></span><span id="necessita-sotto" class="nec-sotto"></span></span>
+            <span class="nec-freccia" aria-hidden="true"></span>
+          </summary>
+          <dl id="necessita-voci" class="nec-voci"></dl>
+        </details>
 
         <div class="porta rivela">
           <div>
@@ -387,6 +398,6 @@
 </script>
 <!-- JSONLD:FINE -->
   <script src="leaflet.js"></script>
-  <script src="contenuti.js?v=102"></script>
+  <script src="contenuti.js?v=107"></script>
 </body>
 </html>
