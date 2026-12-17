@@ -426,7 +426,7 @@ const CONTENUTI = {
       { nome: "Djoeomer", cognome: "Kabunda" },
       { nome: "Anastasia", cognome: "Berna" },
       { nome: "Anna", cognome: "Ciutti" },
-      { nome: "Niccolò", cognome: "Mariotti" }
+      { nome: "Riccardo", cognome: "Chiarolla" }
     ]
   }
 };
