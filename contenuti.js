@@ -392,7 +392,8 @@ const CONTENUTI = {
     dettaglio: "Corso di laurea in Turismo sostenibile – Università degli Studi di Teramo.",
     corso: "Turismo sostenibile",
     linkCorso: "https://www.unite.it/UniTE/Didattica/Corsi_di_studio/Turismo_Sostenibile_L15",
-    crediti: "Fotografie e video © 2026 Mattia Campagna. Tutti i diritti riservati. Per l'uso contattare l'autore.",
+    crediti: "Sito web ideato, progettato e realizzato da Mattia Campagna. Fotografie e video © 2026 Mattia Campagna. Tutti i diritti riservati. Per l'uso contattare l'autore.",
+    creditiGruppo: "I testi dell'itinerario e la brochure sono frutto del lavoro collettivo dei partecipanti al progetto.",
     video: "Video della tappa VI · Ars: Wallace Multimedia, inserito con il permesso dell'autore.",
     // Pagine social, in fondo al sito
     titoloSocial: "Seguici",
@@ -657,7 +658,8 @@ const CONTENUTI_EN = {
     dettaglio: "Degree course in Sustainable Tourism – University of Teramo.",
     corso: "Sustainable Tourism",
     testo: "This page is an educational project created for a university exam and is not an official website.",
-    crediti: "Photographs and videos © 2026 Mattia Campagna. All rights reserved. Please contact the author before using them.",
+    crediti: "Website conceived, designed and built by Mattia Campagna. Photographs and videos © 2026 Mattia Campagna. All rights reserved. Please contact the author before using them.",
+    creditiGruppo: "The itinerary texts and the brochure are the collective work of the project participants.",
     video: "Video of stop VI · Ars: Wallace Multimedia, included with the author's permission.",
     titoloPartecipanti: "Project participants"
   }
@@ -1156,7 +1158,7 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
   const linkCorso = (x) => (x === np.dettaglio && np.linkCorso && np.corso)
     ? esc(x).replace(esc(np.corso), `<a class="link-corso" href="${esc(np.linkCorso)}" target="_blank" rel="noopener" aria-label="${esc(np.corso)} (${nuovaScheda})">${esc(np.corso)} ↗</a>`)
     : esc(x);
-  $("#nota-progetto").innerHTML = [np.testo, np.insegnamento, np.dettaglio, np.crediti, np.video].filter((x) => x && x.trim())
+  $("#nota-progetto").innerHTML = [np.testo, np.insegnamento, np.dettaglio, np.crediti, np.creditiGruppo, np.video].filter((x) => x && x.trim())
     .map((x) => `<p>${linkCorso(x)}</p>`).join("");
   // pagine social
   // icone ufficiali scaricate dai kit di Meta (Instagram Glyph White, Facebook Logo Secondary), non modificate
