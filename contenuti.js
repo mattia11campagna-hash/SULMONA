@@ -97,7 +97,7 @@ const CONTENUTI = {
     mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=Villa%20Comunale%2C%20Viale%20Roosevelt%2C%2017%2C%2067039%20Sulmona%20AQ&destination=Italian%20Bar%2C%20Piazza%20Santissima%20Annunziata%2C%202%2C%2067039%20Sulmona%20AQ&waypoints=Statua%20di%20Ovidio%2C%20Piazza%2020%20Settembre%2C%2067039%20Sulmona%20AQ%7CCattedrale%20di%20San%20Panfilo%2C%20Viale%20Giacomo%20Matteotti%2C%2067039%20Sulmona%20AQ%7CComplesso%20della%20Santissima%20Annunziata%2C%20Corso%20Ovidio%2C%20231%2C%2067039%20Sulmona%20AQ%7CPiazza%20Garibaldi%2C%2067039%20Sulmona%20AQ%7CUscita%20Pedonale%20Parcheggio%20Coperto%20%22Santa%20Chiara%22%2C%20Piazza%20Giuseppe%20Garibaldi%2C%2054%2C%2067039%20Sulmona%20AQ%7CCorso%20Ovidio%2C%20183%2C%2067039%20Sulmona%20AQ&travelmode=walking",
     // trasferimento al Cimitero: solo l'arrivo, Google parte dalla posizione del telefono (ognuno parcheggia altrove)
     mapsCimiteroUrl: "https://www.google.com/maps/dir/?api=1&destination=42.0355781,13.9434707&travelmode=driving",
-    mapsNote: ["Chi viaggia in pullman: partenza per il Cimitero da Viale Roosevelt 17.", "Attenzione: Corso Ovidio è zona a traffico limitato (ZTL)."],
+    mapsNote: ["Chi viaggia in pullman: partenza per il Cimitero da Viale Roosevelt 17.", { testo: "Attenzione: Corso Ovidio è zona a traffico limitato (ZTL).", avviso: true }],
   },
 
   /* ---------- Le tappe dell'itinerario ---------- */
@@ -479,7 +479,7 @@ const CONTENUTI_EN = {
       { etichetta: "Altitude", valore: "385–407 m a.s.l." }
     ],
     gruppiDati: ["The route", "Elevation"],
-    mapsNote: ["Travelling by coach: departure for the Cemetery from Viale Roosevelt 17.", "Please note: Corso Ovidio is a restricted traffic zone (ZTL)."],
+    mapsNote: ["Travelling by coach: departure for the Cemetery from Viale Roosevelt 17.", { testo: "Please note: Corso Ovidio is a restricted traffic zone (ZTL).", avviso: true }],
     partenza: { orario: "10:00 a.m.", nota: "Common meeting point for the whole group: those arriving by coach from the University of Teramo will get off here, and those arriving by car or on their own will gather here too. The excursion starts from here." },
     arrivo: { luogo: "Monumental Cemetery" }
   },
@@ -879,7 +879,7 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
       : tratto(P.arrivo.tempo, P.arrivo.distanza) +
         `<li class="estremo"><span class="etichetta-mini">${T.arrivo}</span><span class="luogo-estremo">${val(P.arrivo.luogo)}</span>${pieno(P.arrivo.nota) ? `<span class="nota">${esc(P.arrivo.nota)}</span>` : ""}</li>`);
   document.querySelectorAll(".link-cimitero").forEach((a) => { if (P.mapsCimiteroUrl) a.href = P.mapsCimiteroUrl; else a.remove(); });
-  document.querySelectorAll(".maps-note").forEach((n) => { n.innerHTML = (P.mapsNote || []).filter(pieno).map((x) => `<span>${esc(x)}</span>`).join(""); });
+  document.querySelectorAll(".maps-note").forEach((n) => { n.innerHTML = (P.mapsNote || []).map((x) => (typeof x === "string" ? { testo: x } : x)).filter((x) => pieno(x.testo)).map((x) => x.avviso ? `<strong class="maps-avviso">${esc(x.testo)}</strong>` : `<span>${esc(x.testo)}</span>`).join(""); });
   document.querySelectorAll(".link-maps").forEach((a) => {
     if (P.mapsUrl) { a.href = P.mapsUrl; }
     else { a.removeAttribute("href"); a.classList.add("disattivo"); a.textContent = T.mapsMancante; }

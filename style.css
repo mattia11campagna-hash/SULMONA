@@ -952,3 +952,6 @@ html, body { overflow-x: clip; }
 .maps-note:empty { display: none; }
 .maps-note-chiara { color: rgba(255,255,255,.8); margin-top: 1.2rem; align-items: center; text-align: center; }
 #menu .link-cimitero { margin-top: .6rem; }
+
+.maps-avviso { color: var(--accento); font-weight: 700; }
+.maps-note-chiara .maps-avviso { color: #ff9fb1; }
