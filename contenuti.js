@@ -93,7 +93,11 @@ const CONTENUTI = {
     partenza: { luogo: "Villa Comunale – Viale Roosevelt, 17", orario: "Ore 10:00", nota: "Ritrovo comune per tutto il gruppo: qui scenderà chi arriva in pullman dall'Università di Teramo e qui convergerà chi arriva in auto o in autonomia, da dove partirà l'escursione.", pos: [42.0529098, 13.9210634] },
     arrivo: { luogo: "Cimitero Monumentale", nota: "", tempo: "", distanza: "" }, // l'arrivo coincide con l'ultima tappa
     // percorso completo (sul telefono Google apre solo alcune tappe intermedie)
-    mapsUrl: "https://www.google.com/maps/dir/Villa+Comunale,+Viale+Roosevelt,+17,+67039+Sulmona+AQ/Statua+di+Ovidio,+Piazza+20+Settembre,+67039+Sulmona+AQ/Cattedrale+di+San+Panfilo,+Viale+Giacomo+Matteotti,+67039+Sulmona+AQ/Complesso+della+Santissima+Annunziata,+Corso+Ovidio,+231,+67039+Sulmona+AQ/Piazza+Garibaldi,+67039+Sulmona+AQ/Uscita+Pedonale+Parcheggio+Coperto+%22Santa+Chiara%22,+Piazza+Giuseppe+Garibaldi,+54,+67039+Sulmona+AQ/Corso+Ovidio,+183,+67039+Sulmona+AQ/Italian+Bar,+Piazza+Santissima+Annunziata,+2,+67039+Sulmona+AQ/Cimitero,+SR487,+1,+67039+Sulmona+AQ/@42.0446953,13.9216606,15z/data=!3m1!4b1!4m58!4m57!1m5!1m1!1s0x133040874fa3826b:0x33f455697cf61564!2m2!1d13.9210634!2d42.0529098!1m5!1m1!1s0x1330407ce600cf33:0xeff0533ba4649be4!2m2!1d13.92421!2d42.0486735!1m5!1m1!1s0x1330408732fe3e7f:0x9e8afeacabeee3af!2m2!1d13.9205357!2d42.0537816!1m5!1m1!1s0x1330407cdb09997f:0x70dc9b48714c9a28!2m2!1d13.9234808!2d42.049282!1m5!1m1!1s0x1330406334e777e7:0x66b0b7778e4832f3!2m2!1d13.9260939!2d42.0479678!1m5!1m1!1s0x13304100695212ef:0xf119497e88f70a77!2m2!1d13.926524!2d42.0477082!1m5!1m1!1s0x1330407cc6fffa3f:0x64213d84da32b34e!2m2!1d13.9249979!2d42.0481114!1m5!1m1!1s0x1330411db1a4fced:0xc30010f332d5ddb4!2m2!1d13.9235152!2d42.049644!1m5!1m1!1s0x133041abef70a13f:0x3e2297018dffcd06!2m2!1d13.9434707!2d42.0355781!2m1!10b1!3e2",
+    // percorso a piedi: dalla Villa Comunale all'aperitivo (tappe I–VI)
+    mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=Villa%20Comunale%2C%20Viale%20Roosevelt%2C%2017%2C%2067039%20Sulmona%20AQ&destination=Italian%20Bar%2C%20Piazza%20Santissima%20Annunziata%2C%202%2C%2067039%20Sulmona%20AQ&waypoints=Statua%20di%20Ovidio%2C%20Piazza%2020%20Settembre%2C%2067039%20Sulmona%20AQ%7CCattedrale%20di%20San%20Panfilo%2C%20Viale%20Giacomo%20Matteotti%2C%2067039%20Sulmona%20AQ%7CComplesso%20della%20Santissima%20Annunziata%2C%20Corso%20Ovidio%2C%20231%2C%2067039%20Sulmona%20AQ%7CPiazza%20Garibaldi%2C%2067039%20Sulmona%20AQ%7CUscita%20Pedonale%20Parcheggio%20Coperto%20%22Santa%20Chiara%22%2C%20Piazza%20Giuseppe%20Garibaldi%2C%2054%2C%2067039%20Sulmona%20AQ%7CCorso%20Ovidio%2C%20183%2C%2067039%20Sulmona%20AQ&travelmode=walking",
+    // trasferimento al Cimitero: solo l'arrivo, Google parte dalla posizione del telefono (ognuno parcheggia altrove)
+    mapsCimiteroUrl: "https://www.google.com/maps/dir/?api=1&destination=42.0355781,13.9434707&travelmode=driving",
+    mapsNote: ["Chi viaggia in pullman: partenza per il Cimitero da Viale Roosevelt 17.", "Attenzione: Corso Ovidio è zona a traffico limitato (ZTL)."],
   },
 
   /* ---------- Le tappe dell'itinerario ---------- */
@@ -475,6 +479,7 @@ const CONTENUTI_EN = {
       { etichetta: "Altitude", valore: "385–407 m a.s.l." }
     ],
     gruppiDati: ["The route", "Elevation"],
+    mapsNote: ["Travelling by coach: departure for the Cemetery from Viale Roosevelt 17.", "Please note: Corso Ovidio is a restricted traffic zone (ZTL)."],
     partenza: { orario: "10:00 a.m.", nota: "Common meeting point for the whole group: those arriving by coach from the University of Teramo will get off here, and those arriving by car or on their own will gather here too. The excursion starts from here." },
     arrivo: { luogo: "Monumental Cemetery" }
   },
@@ -680,7 +685,7 @@ const UI = {
     // testi fissi della pagina (italiano → inglese)
     pagina: {
       "Menu": "Menu", "L'itinerario": "The itinerary", "Scopri": "Discover", "L'itinerario in breve": "The itinerary at a glance",
-      "Info utili": "Useful info", "In caso di necessità": "In case of need", "Il corso di laurea": "The degree course", "Scopri<br>Turismo sostenibile": "Discover<br>Sustainable Tourism", "Questo itinerario è nato nel corso di laurea triennale in Turismo sostenibile (classe L‑15) dell'Università degli Studi di Teramo.": "This itinerary was created within the bachelor's degree course in Sustainable Tourism (class L‑15) at the University of Teramo.", "Scopri il corso ": "Discover the course ", "Da scaricare": "To download", "La brochure dell'itinerario": "The itinerary brochure", "PDF · 23 pagine · 10,5 MB": "PDF · 23 pages · 10.5 MB (in Italian)", "Scarica la brochure": "Download the brochure", "Scaricala e portala con te durante l'itinerario per immergerti nell'esperienza.": "Download it and take it with you along the itinerary to immerse yourself in the experience.", "Il confetto": "Confetti", "Eventi": "Events", "Domande frequenti": "FAQ",
+      "Info utili": "Useful info", "Il percorso a piedi": "The walking route", "Al Cimitero da dove ti trovi": "To the Cemetery from where you are", "Scopri l'itinerario": "Discover the itinerary", "In caso di necessità": "In case of need", "Il corso di laurea": "The degree course", "Scopri<br>Turismo sostenibile": "Discover<br>Sustainable Tourism", "Questo itinerario è nato nel corso di laurea triennale in Turismo sostenibile (classe L‑15) dell'Università degli Studi di Teramo.": "This itinerary was created within the bachelor's degree course in Sustainable Tourism (class L‑15) at the University of Teramo.", "Scopri il corso ": "Discover the course ", "Da scaricare": "To download", "La brochure dell'itinerario": "The itinerary brochure", "PDF · 23 pagine · 10,5 MB": "PDF · 23 pages · 10.5 MB (in Italian)", "Scarica la brochure": "Download the brochure", "Scaricala e portala con te durante l'itinerario per immergerti nell'esperienza.": "Download it and take it with you along the itinerary to immerse yourself in the experience.", "Il confetto": "Confetti", "Eventi": "Events", "Domande frequenti": "FAQ",
       "Apri in Google Maps": "Open in Google Maps", "Scorri": "Scroll", "Benvenuti": "Welcome", "Il percorso": "The route",
       "in breve": "at a glance",
       "Tocca un numero per vedere la tappa. La linea tratteggiata indica l'ordine delle tappe, non il tragitto a piedi.":
@@ -873,6 +878,8 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
       ? "" // l'arrivo coincide con l'ultima tappa: niente riga doppia
       : tratto(P.arrivo.tempo, P.arrivo.distanza) +
         `<li class="estremo"><span class="etichetta-mini">${T.arrivo}</span><span class="luogo-estremo">${val(P.arrivo.luogo)}</span>${pieno(P.arrivo.nota) ? `<span class="nota">${esc(P.arrivo.nota)}</span>` : ""}</li>`);
+  document.querySelectorAll(".link-cimitero").forEach((a) => { if (P.mapsCimiteroUrl) a.href = P.mapsCimiteroUrl; else a.remove(); });
+  document.querySelectorAll(".maps-note").forEach((n) => { n.innerHTML = (P.mapsNote || []).filter(pieno).map((x) => `<span>${esc(x)}</span>`).join(""); });
   document.querySelectorAll(".link-maps").forEach((a) => {
     if (P.mapsUrl) { a.href = P.mapsUrl; }
     else { a.removeAttribute("href"); a.classList.add("disattivo"); a.textContent = T.mapsMancante; }
@@ -1110,7 +1117,7 @@ const LINGUA = document.documentElement.lang === "en" ? "en" : "it";
   } else {
     const io = new IntersectionObserver((voci) => voci.forEach((v) => {
       if (v.isIntersecting) { v.target.classList.add("visibile"); io.unobserve(v.target); }
-    }), { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+    }), { threshold: 0.05, rootMargin: "0px 0px 0px 0px" });
     daRivelare.forEach((el) => io.observe(el));
   }
 

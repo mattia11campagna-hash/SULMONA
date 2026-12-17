@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="leaflet.css">
-  <link rel="stylesheet" href="style.css?v=97">
+  <link rel="stylesheet" href="style.css?v=100">
   <!-- HREFLANG:INIZIO -->
   <link rel="alternate" hreflang="it" href="https://mattia11campagna-hash.github.io/SULMONA/">
   <link rel="alternate" hreflang="en" href="https://mattia11campagna-hash.github.io/SULMONA/en.html">
@@ -55,7 +55,8 @@
           <li><a href="#eventi">Events</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
-        <a class="bottone scuro link-maps" href="#" target="_blank" rel="noopener">Open in Google Maps</a>
+        <a class="bottone scuro link-maps" href="#" target="_blank" rel="noopener">The walking route</a>
+        <a class="bottone contorno link-cimitero" href="#" target="_blank" rel="noopener">To the Cemetery from where you are</a>
         <p id="menu-nota" class="menu-nota"></p>
       </div>
     </div>
@@ -82,6 +83,7 @@
         </h1>
         <p id="ap-data" class="ap-data"></p>
         <p id="ap-sottotitolo" class="ap-sottotitolo"></p>
+        <a class="ap-vai" href="#percorso">Discover the itinerary <span aria-hidden="true">↓</span></a>
       </div>
       <a class="scorri" href="#inizio">
         <span>Scroll</span><span class="scorri-linea"></span>
@@ -112,7 +114,9 @@
               <div id="mappa" class="mappa" role="region" aria-label="Map of the stops"></div>
               <figcaption>Tap a number to see the stop. The dashed line shows the order of the stops, not the walking route.</figcaption>
             </figure>
-            <a class="bottone scuro link-maps" href="#" target="_blank" rel="noopener">Full route in Google Maps</a>
+            <a class="bottone scuro link-maps" href="#" target="_blank" rel="noopener">The walking route</a>
+            <a class="bottone contorno link-cimitero" href="#" target="_blank" rel="noopener">To the Cemetery from where you are</a>
+            <p class="maps-note"></p>
             <a class="bottone contorno" href="#info">Useful info <span aria-hidden="true">↓</span></a>
           </div>
         </div>
@@ -304,7 +308,11 @@
       <div class="contenitore rivela">
         <h2>Ready to go?</h2>
         <p>Follow the walking route straight from your phone.</p>
-        <a class="bottone chiaro link-maps" href="#" target="_blank" rel="noopener">Open the route in Google Maps</a>
+        <div class="banda-maps">
+          <a class="bottone chiaro link-maps" href="#" target="_blank" rel="noopener">The walking route</a>
+          <a class="bottone contorno-chiaro link-cimitero" href="#" target="_blank" rel="noopener">To the Cemetery from where you are</a>
+        </div>
+        <p class="maps-note maps-note-chiara"></p>
         <a class="link-sotto" href="#percorso">Review the itinerary at a glance</a>
       </div>
     </section>
@@ -398,6 +406,6 @@
 </script>
 <!-- JSONLD:FINE -->
   <script src="leaflet.js"></script>
-  <script src="contenuti.js?v=108"></script>
+  <script src="contenuti.js?v=110"></script>
 </body>
 </html>
